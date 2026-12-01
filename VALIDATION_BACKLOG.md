@@ -29,3 +29,6 @@ Authored; local execution and GitLab CE pending. Run five scenarios in labs/26-p
 
 ## Lab 27 (2.6, 1.4)
 Authored. Run `python3 labs/27/netbox_transform.py labs/27/vlans.json lab` and `(cd labs/27 && python3 -m unittest -v)` on Python 3.9+. Acceptance: sorted scoped VLANs, all tests pass, invalid input rejected. Live: authorized read-only NetBox token, trusted CA, installed API schema, group/site mapping and bounded pagination; compare all scoped records against generated intent. No execution evidence yet.
+
+## Lab 28 (3.1, 3.3)
+Authored. Run `python3 labs/28/telemetry.py` and `python3 -m unittest discover -s labs/28 -p telemetry.py -v`; acceptance: six tests pass and five expected lines match. Live: isolated IOS XE, trusted collector, supported YANG path; verify two timestamped counter samples and reconnect, then remove subscription. No execution evidence yet.
