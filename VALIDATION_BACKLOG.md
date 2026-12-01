@@ -38,3 +38,6 @@ Authored. Run `python3 labs/29/pagination.py -v` on Python 3.9+; acceptance: six
 
 ## Lab 30 (1.6, 3.6)
 Authored. Run `python3 labs/30/auth_retry.py -v` on Python 3.9+; acceptance: six tests pass, refresh once, reject forbidden requests and excessive delays. Live prerequisites: authorized read-only endpoint, documented auth flow, trusted CA and controlled error fixture. Verify persistent session, redacted logs, bounded retry and no unsafe replay. No execution evidence yet.
+
+## Lab 31 (3.4, 3.3)
+Authored. Extract Python example from labs/31-change-invariants.md and run with `python3 /tmp/autocor31.py -v`; acceptance: five tests pass, missing evidence fails closed. Live prerequisites: isolated IOS XE testbed, verified SSH and installed pyATS/Genie. Capture pre/post OSPF and interface output, implement schema-specific normalization, demonstrate invariant failure on adjacency loss and restore baseline. No execution evidence yet.
