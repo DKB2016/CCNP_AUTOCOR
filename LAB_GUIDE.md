@@ -565,3 +565,5 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 - https://developer.cisco.com/docs/pyats/
 - https://gofastmcp.com/
 - https://docs.ollama.com/
+## Expanded lab 26
+[Pipeline failure diagnosis and four-stage GitLab exercise](labs/26-pipeline-failure.md) (2.2–2.3).
