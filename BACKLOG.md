@@ -21,3 +21,6 @@
 
 - [x] Author lab 27 with deterministic NetBox fixture transformation and negative tests.
 - [ ] Execute lab 27 tests and implement version-specific live pagination adapter.
+
+- [x] Author lab 28 with decoded counter rate, reset and stale-event handling.
+- [ ] Execute six lab 28 tests and capture live collector evidence.
