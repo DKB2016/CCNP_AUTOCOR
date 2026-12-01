@@ -567,3 +567,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 - https://docs.ollama.com/
 ## Expanded lab 26
 [Pipeline failure diagnosis and four-stage GitLab exercise](labs/26-pipeline-failure.md) (2.2–2.3).
+
+## Expanded lab 27
+[NetBox fixture to deterministic VLAN intent](labs/27-netbox-intent.md) (2.6, 1.4).
