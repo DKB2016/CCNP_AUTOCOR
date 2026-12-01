@@ -37,3 +37,5 @@ Blueprint verified 2026-12-01 against [Cisco official v2 PDF](https://learningco
 
 ## Evidence
 Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this does not establish push workflow status. Original five-test result is historical only. Sprint 1 live tests pending.
+
+2026-12-01: Lab 26 expands 2.2 and 2.3 with a four-stage simulator and failure scenarios; authored, execution pending. Official blueprint rechecked; domain weights unchanged.
