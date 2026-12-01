@@ -579,3 +579,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 30
 [Persistent authentication and bounded retries](labs/30-auth-retry.md) (1.6, 3.6).
+
+## Expanded lab 31
+[Structured pre/post change invariants](labs/31-change-invariants.md) (3.4, 3.3).
