@@ -41,3 +41,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-01: Lab 26 expands 2.2 and 2.3 with a four-stage simulator and failure scenarios; authored, execution pending. Official blueprint rechecked; domain weights unchanged.
 
 2026-12-01: Rechecked official v2 PDF; lab 27 expands 2.6 and 1.4 with offline inventory transformation, input rejection and scope filtering. Authored; execution pending. Live adapter remains outstanding.
+
+2026-12-01: Official v2 PDF rechecked; lab 28 expands 3.1 and 3.3 with decoded telemetry counter diagnosis. Authored; execution pending.
