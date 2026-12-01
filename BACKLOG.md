@@ -15,3 +15,6 @@
 - [ ] Execute Git exercise and record actual output; integrate into CI.
 - [ ] Expand GitLab failure fixtures and CML lifecycle next.
 - [ ] Resolve Sprint 1 asset management and full CRUD gaps.
+
+- [x] Author lab 26 with executable simulated pipeline and five scenarios.
+- [ ] Execute lab 26 locally and in disposable GitLab CE; capture evidence.
