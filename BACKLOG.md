@@ -18,3 +18,6 @@
 
 - [x] Author lab 26 with executable simulated pipeline and five scenarios.
 - [ ] Execute lab 26 locally and in disposable GitLab CE; capture evidence.
+
+- [x] Author lab 27 with deterministic NetBox fixture transformation and negative tests.
+- [ ] Execute lab 27 tests and implement version-specific live pagination adapter.
