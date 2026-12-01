@@ -1,0 +1,23 @@
+[
+  {
+    "vid": 20,
+    "name": "SERVERS",
+    "site": {
+      "slug": "lab"
+    }
+  },
+  {
+    "vid": 10,
+    "name": "USERS",
+    "site": {
+      "slug": "lab"
+    }
+  },
+  {
+    "vid": 10,
+    "name": "OTHER",
+    "site": {
+      "slug": "remote"
+    }
+  }
+]
