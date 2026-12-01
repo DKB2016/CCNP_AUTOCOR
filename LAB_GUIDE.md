@@ -570,3 +570,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 27
 [NetBox fixture to deterministic VLAN intent](labs/27-netbox-intent.md) (2.6, 1.4).
+
+## Expanded lab 28
+[Decoded telemetry counter diagnosis](labs/28-telemetry.md) (3.1, 3.3).
