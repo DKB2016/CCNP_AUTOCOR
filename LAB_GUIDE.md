@@ -576,3 +576,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 29
 [Bounded REST pagination and origin checks](labs/29-pagination.md) (1.6, 3.6).
+
+## Expanded lab 30
+[Persistent authentication and bounded retries](labs/30-auth-retry.md) (1.6, 3.6).
