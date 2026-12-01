@@ -30,3 +30,6 @@
 
 - [x] Author lab 30 with bounded refresh and throttling simulator.
 - [ ] Execute lab 30 tests; implement documented controller-specific session adapters.
+
+- [x] Author lab 31 with five synthetic change invariant tests and pyATS CLI extension.
+- [ ] Execute lab 31 tests and implement version-specific Genie normalization; capture live evidence.
