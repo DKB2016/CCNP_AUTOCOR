@@ -43,3 +43,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-01: Rechecked official v2 PDF; lab 27 expands 2.6 and 1.4 with offline inventory transformation, input rejection and scope filtering. Authored; execution pending. Live adapter remains outstanding.
 
 2026-12-01: Official v2 PDF rechecked; lab 28 expands 3.1 and 3.3 with decoded telemetry counter diagnosis. Authored; execution pending.
+
+2026-12-01: Official v2 PDF rechecked; lab 29 expands 1.6 and 3.6 with bounded pagination, duplicate handling and origin checks. Authored; execution pending.
