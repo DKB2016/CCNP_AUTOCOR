@@ -1,0 +1,25 @@
+# Deferred validation backlog
+
+Study-ready and live-validated are independent gates. Status vocabulary: authored (complete material written), reviewed (technical review), offline validated (actual local execution), mock validated (actual simulated execution), live validated (actual target execution). Record evidence and commit for each promotion. Existing workbook entries are starters unless explicitly expanded.
+
+## Infrastructure
+| Scope | Status | Missing evidence / prerequisite | Future test and acceptance |
+|---|---|---|---|
+| RHEL9 runner | reviewed | systemd 203/EXEC permission denied; duplicate ISE session; label/job assignment unresolved | inspect AVC, unit and runner registration; repair without disabling SELinux; private trusted workflow completes |
+| ISE | reviewed | hosted syntax checks passed in separate private project; live job cancelled with no steps | verify runner label, VPN and CA; authenticated ERS/OpenAPI GET then disposable CRUD and cleanup; capture redacted status and idempotency |
+| AUTOCOR runner | authored | acceptance unverified | isolated private trusted repository dispatch; verify runner, dependency install and test evidence |
+| IOS XE 1.1–1.4 | authored | isolated devices, verified SSH/TLS and provider schema | VLAN/interface/OSPF/ACL/asset workflows; pre/post, second run unchanged, rollback |
+| Controllers 1.6 | authored | authorized sandboxes and version-specific credentials | ACI, Meraki, Catalyst Center, SD-WAN, ISE, Webex: authenticated read, pagination and error handling; no credential leakage |
+| GitLab 2.2–2.3 | authored | GitLab CE and runner | four stages, dependency/version/test failures and artifact evidence |
+| CML 2.4 | authored | licensed CML and matching node definitions | import, start, readiness, reachability, stop and delete |
+| Compose 2.5 | authored | Docker Compose | config, DNS, persistence, teardown |
+| NetBox 2.6 | authored | lab NetBox | scoped token, inventory transformation and invalid data rejection |
+| YANG 2.7 | authored | schema tooling | validate valid and invalid instances |
+| Telemetry 3.1 | authored | publisher and collector | capture timestamped counter and reconnect |
+| Logging 3.2–3.3 | authored | receiver | correlate sanitized syslog/webhook events |
+| pyATS 3.4 | authored | device testbed | CLI pre/post and failed invariant |
+| TLS 3.5 | authored | lab CA and target | verify chain and hostname; reject wrong CA |
+| Security 3.6 | authored | local test environment | reject injection, unauthorized calls and secret leakage |
+| AI 4.1–4.5 | authored | FastMCP and local model | tool schema, bounded agent, adversarial fixtures and scored evaluation |
+
+No live validation is claimed. Do not publish private addresses, logs or credentials. Do not run public-repository code on a shared self-hosted runner. Historical five-test result in VALIDATION.md is not current branch evidence.
