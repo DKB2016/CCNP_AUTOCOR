@@ -1,0 +1,56 @@
+name: RHEL9 offline acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    if: github.repository_visibility == 'private' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, autocor, rhel9]
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Runner acceptance
+        run: |
+          set -eu
+          grep -E '^(ID|VERSION_ID)=' /etc/os-release
+          python3 --version
+          git --version
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python tests
+        run: |
+          set -eu
+          venv=$(mktemp -d "${RUNNER_TEMP}/autocor.XXXXXX")
+          trap 'rm -rf "$venv"' EXIT
+          python3 -m venv "$venv"
+          source "$venv/bin/activate"
+          python -m pip install requests pyyaml pytest
+          python -m compileall -q lab.py sprint1
+          python lab.py
+          python -m pytest -q
+      - name: Ansible syntax
+        if: always()
+        run: |
+          set -eu
+          ansible --version
+          ansible-galaxy collection list
+          ansible-inventory -i ansible/inventory.yml --list >/dev/null
+          ansible-playbook -i ansible/inventory.yml ansible/vlans.yml --syntax-check
+      - name: Terraform offline validation
+        if: always()
+        run: |
+          set -eu
+          terraform version
+          terraform -chdir=terraform fmt -check
+          terraform -chdir=terraform init -backend=false -input=false
+          terraform -chdir=terraform validate
+      - name: Docker availability
+        if: always()
+        run: docker version
+      - name: pyATS availability
+        if: always()
+        run: python3 -c 'import pyats; print("pyATS import OK")'
