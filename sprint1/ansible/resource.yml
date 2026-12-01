@@ -1,0 +1,10 @@
+- hosts: all
+  gather_facts: false
+  tasks:
+    - cisco.ios.ios_vlans:
+        config: "{{ [{'vlan_id': 10, 'name': 'USERS'}, {'vlan_id': 20, 'name': 'SERVERS'}] if mode | default('rendered') not in ['gathered','parsed'] else omit }}"
+        running_config: "{{ lookup('file', parsed_file) if mode | default('rendered') == 'parsed' else omit }}"
+        state: "{{ mode | default('rendered') }}"
+      register: result
+    - debug:
+        var: result
