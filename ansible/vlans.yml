@@ -1,0 +1,8 @@
+- hosts: all
+  gather_facts: false
+  tasks:
+    - cisco.ios.ios_vlans:
+        config:
+          - {vlan_id: 10, name: USERS}
+          - {vlan_id: 20, name: SERVERS}
+        state: merged

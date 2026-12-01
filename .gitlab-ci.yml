@@ -1,0 +1,28 @@
+stages: [build, prevalidation, deploy, post-validation]
+default:
+  image: python:3.12-slim
+  before_script:
+    - pip install requests pyyaml pytest
+build:
+  stage: build
+  script:
+    - mkdir -p artifacts
+    - python lab.py > artifacts/intended.txt
+  artifacts:
+    paths: [artifacts/]
+prevalidation:
+  stage: prevalidation
+  script: [pytest -q]
+deploy:
+  stage: deploy
+  when: manual
+  allow_failure: false
+  script:
+    - test -s artifacts/intended.txt
+    - cp artifacts/intended.txt artifacts/simulated-deploy.txt
+  artifacts:
+    paths: [artifacts/]
+post-validation:
+  stage: post-validation
+  script:
+    - diff artifacts/intended.txt artifacts/simulated-deploy.txt

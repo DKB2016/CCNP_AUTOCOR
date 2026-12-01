@@ -1,0 +1,12 @@
+requests
+pytest
+pyyaml
+jinja2
+netmiko
+ansible-core
+pyang
+fastmcp
+ollama
+virl2-client
+pynetbox
+pyats[full]

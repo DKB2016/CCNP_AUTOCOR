@@ -1,0 +1,12 @@
+devices:
+  R1:
+    os: iosxe
+    type: router
+    credentials:
+      default:
+        username: "%ENV{DEVICE_USER}"
+        password: "%ENV{DEVICE_PASSWORD}"
+    connections:
+      cli:
+        protocol: ssh
+        ip: 192.0.2.1

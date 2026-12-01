@@ -1,0 +1,9 @@
+services:
+  api:
+    image: python:3.12-slim
+    command: python -m http.server 8000 --directory /data
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./fixtures:/data:ro"]
+    networks: [lab]
+networks:
+  lab: {}
