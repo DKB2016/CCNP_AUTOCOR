@@ -32,3 +32,6 @@ Authored. Run `python3 labs/27/netbox_transform.py labs/27/vlans.json lab` and `
 
 ## Lab 28 (3.1, 3.3)
 Authored. Run `python3 labs/28/telemetry.py` and `python3 -m unittest discover -s labs/28 -p telemetry.py -v`; acceptance: six tests pass and five expected lines match. Live: isolated IOS XE, trusted collector, supported YANG path; verify two timestamped counter samples and reconnect, then remove subscription. No execution evidence yet.
+
+## Lab 29 (1.6, 3.6)
+Authored. Run `python3 labs/29/pagination.py -v` on Python 3.9+; acceptance: six tests pass, cross-origin URL rejected before request. Live prerequisites: authorized read-only controller token, trusted CA, documented pagination schema and redirect-safe session. Compare complete inventory IDs, verify bounded 429 handling and single refresh on expired token; capture sanitized evidence. No execution evidence yet.
