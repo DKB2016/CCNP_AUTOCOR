@@ -24,3 +24,6 @@
 
 - [x] Author lab 28 with decoded counter rate, reset and stale-event handling.
 - [ ] Execute six lab 28 tests and capture live collector evidence.
+
+- [x] Author lab 29 with bounded pagination and six synthetic tests.
+- [ ] Execute lab 29 and add controller-specific auth, rate-limit and schema adapters.
