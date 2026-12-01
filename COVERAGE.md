@@ -45,3 +45,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-01: Official v2 PDF rechecked; lab 28 expands 3.1 and 3.3 with decoded telemetry counter diagnosis. Authored; execution pending.
 
 2026-12-01: Official v2 PDF rechecked; lab 29 expands 1.6 and 3.6 with bounded pagination, duplicate handling and origin checks. Authored; execution pending.
+
+2026-12-01: Official v2 PDF rechecked; lab 30 expands 1.6 and 3.6 with single refresh, bounded retries and synthetic throttling. Authored; actual session integration pending.
