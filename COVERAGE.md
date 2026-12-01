@@ -1,0 +1,39 @@
+# Objective coverage ledger
+Blueprint verified 2026-12-01 against [Cisco official v2 PDF](https://learningcontent.cisco.com/documents/marketing/exam-topics/350-901-AUTOCOR-v2.0-7-9-2025.pdf). Domain weights 30/30/20/20. Mapping is not proof of mastery. A = authored starter, E = expanded but unverified, V = verified with evidence. No objective is V yet.
+
+| ID | Focus | Existing lab | Status | Missing acceptance evidence |
+|---|---|---|---|---|
+| 1.1 | Ansible | 02–03 | E | asset inventory, live convergence and ACL binding |
+| 1.2 | Terraform | 04 | E | VLAN, OSPF, ACL, asset and interface provider tests |
+| 1.3 | RESTCONF | 05 | E | full CRUD across models |
+| 1.4 | Python | 06 | E | routing, ACL and asset workflows |
+| 1.5 | Approach selection | 07 | E | independent scored scenarios |
+| 1.6 | REST clients | 08–09 | E | controller auth and persistent sessions |
+| 2.1.a | Merge/squash/conflict | 10 | A | repeatable Git exercise |
+| 2.1.b | Cherry-pick | 10 | A | repeatable Git exercise |
+| 2.1.c | Reset | 10 | A | repeatable Git exercise |
+| 2.1.d | Checkout | 10 | A | repeatable Git exercise |
+| 2.1.e | Revert | 10 | A | repeatable Git exercise |
+| 2.2 | Pipeline failures | 11 | A | actual GitLab failure evidence |
+| 2.3.a | build | 11 | A | GitLab execution and real deployment |
+| 2.3.b | prevalidation | 11 | A | GitLab execution and real deployment |
+| 2.3.c | deploy | 11 | A | GitLab execution and real deployment |
+| 2.3.d | post-validation | 11 | A | GitLab execution and real deployment |
+| 2.4 | CML | 12 | A | runnable topology and lifecycle |
+| 2.5 | Compose | 13 | A | service DNS, volumes and links |
+| 2.6 | Source of truth | 14 | A | NetBox integration |
+| 2.7 | YANG encoding | 15 | A | schema validation |
+| 3.1 | Telemetry | 16 | A | collector evidence |
+| 3.2 | Logging | 17 | A | syslog and webhook receiver |
+| 3.3 | Incident diagnosis | 17 | A | graded incident fixtures |
+| 3.4 | pyATS | 18 | A | live pre/post |
+| 3.5 | TLS | 19 | A | deployment and negative tests |
+| 3.6 | Secure coding | 20 | A | auth and secret tests |
+| 4.1 | AI development | 21 | A | review exercises |
+| 4.2 | AI security | 21 | A | adversarial scenarios |
+| 4.3 | MCP | 22 | A | client integration |
+| 4.4 | Agent | 23 | A | MCP-backed agent |
+| 4.5 | AI evaluation | 24 | A | golden dataset and scoring |
+
+## Evidence
+Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this does not establish push workflow status. Original five-test result is historical only. Sprint 1 live tests pending.
