@@ -8,3 +8,10 @@
 - [ ] FastMCP client/server integration and AI security tests.
 - [ ] 300 original practice questions, three timed mock exams, four capstones.
 - [ ] Record evidence and objective-level mastery criteria.
+
+## Iteration 2026-12-01
+- [x] Add objective-level coverage ledger (mapping only, not acceptance).
+- [x] Author disposable Git exercise and manual challenge.
+- [ ] Execute Git exercise and record actual output; integrate into CI.
+- [ ] Expand GitLab failure fixtures and CML lifecycle next.
+- [ ] Resolve Sprint 1 asset management and full CRUD gaps.
