@@ -27,3 +27,6 @@
 
 - [x] Author lab 29 with bounded pagination and six synthetic tests.
 - [ ] Execute lab 29 and add controller-specific auth, rate-limit and schema adapters.
+
+- [x] Author lab 30 with bounded refresh and throttling simulator.
+- [ ] Execute lab 30 tests; implement documented controller-specific session adapters.
