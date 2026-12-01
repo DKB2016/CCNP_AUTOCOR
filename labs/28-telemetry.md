@@ -4,7 +4,7 @@
 Python 3.9+, no external dependencies. A publisher samples a YANG-modeled operational counter; a subscription specifies path, cadence and transport. A collector decodes and stores observations. gNMI Subscribe supports STREAM, ONCE and POLL; STREAM can use SAMPLE or ON_CHANGE where supported. Dial-out is device initiated; dial-in is collector initiated. This exercise models decoded events, not the gNMI wire protocol. Counter deltas are not gauges; a reset must not produce a negative traffic rate.
 
 ## Guided exercise
-From repository root run `python3 labs/28/telemetry.py` and `python3 -m unittest discover -s labs/28 -v`. Read the source and predict each result before running. The fixture represents octet counters sampled every ten seconds, with an out-of-order sample and a reset.
+From repository root run `python3 labs/28/telemetry.py` and `python3 -m unittest discover -s labs/28 -p telemetry.py -v`. Read the source and predict each result before running. The fixture represents octet counters sampled every ten seconds, with an out-of-order sample and a reset.
 
 Illustrative expected output (not captured):
 ```
