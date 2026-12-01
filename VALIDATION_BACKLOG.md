@@ -26,3 +26,6 @@ No live validation is claimed. Do not publish private addresses, logs or credent
 
 ## Lab 26
 Authored; local execution and GitLab CE pending. Run five scenarios in labs/26-pipeline-failure.md; verify expected stage and exit code, then repeat on disposable GitLab CE and retain sanitized logs. No real device deployment is claimed.
+
+## Lab 27 (2.6, 1.4)
+Authored. Run `python3 labs/27/netbox_transform.py labs/27/vlans.json lab` and `(cd labs/27 && python3 -m unittest -v)` on Python 3.9+. Acceptance: sorted scoped VLANs, all tests pass, invalid input rejected. Live: authorized read-only NetBox token, trusted CA, installed API schema, group/site mapping and bounded pagination; compare all scoped records against generated intent. No execution evidence yet.
