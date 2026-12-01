@@ -573,3 +573,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 28
 [Decoded telemetry counter diagnosis](labs/28-telemetry.md) (3.1, 3.3).
+
+## Expanded lab 29
+[Bounded REST pagination and origin checks](labs/29-pagination.md) (1.6, 3.6).
