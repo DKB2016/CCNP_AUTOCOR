@@ -23,3 +23,6 @@ Study-ready and live-validated are independent gates. Status vocabulary: authore
 | AI 4.1–4.5 | authored | FastMCP and local model | tool schema, bounded agent, adversarial fixtures and scored evaluation |
 
 No live validation is claimed. Do not publish private addresses, logs or credentials. Do not run public-repository code on a shared self-hosted runner. Historical five-test result in VALIDATION.md is not current branch evidence.
+
+## Lab 26
+Authored; local execution and GitLab CE pending. Run five scenarios in labs/26-pipeline-failure.md; verify expected stage and exit code, then repeat on disposable GitLab CE and retain sanitized logs. No real device deployment is claimed.
