@@ -35,3 +35,6 @@ Authored. Run `python3 labs/28/telemetry.py` and `python3 -m unittest discover -
 
 ## Lab 29 (1.6, 3.6)
 Authored. Run `python3 labs/29/pagination.py -v` on Python 3.9+; acceptance: six tests pass, cross-origin URL rejected before request. Live prerequisites: authorized read-only controller token, trusted CA, documented pagination schema and redirect-safe session. Compare complete inventory IDs, verify bounded 429 handling and single refresh on expired token; capture sanitized evidence. No execution evidence yet.
+
+## Lab 30 (1.6, 3.6)
+Authored. Run `python3 labs/30/auth_retry.py -v` on Python 3.9+; acceptance: six tests pass, refresh once, reject forbidden requests and excessive delays. Live prerequisites: authorized read-only endpoint, documented auth flow, trusted CA and controlled error fixture. Verify persistent session, redacted logs, bounded retry and no unsafe replay. No execution evidence yet.
