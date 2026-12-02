@@ -53,3 +53,6 @@ Authored. Python 3.9+; extract policy.py from labs/34-ai-tool-policy.md and run 
 
 ## Lab 35 (4.5, 4.2)
 Authored. Python 3.9+; extract score.py from labs/35-ai-evaluation.md and run `python3 score.py -v`. Acceptance: six tests pass; three deliberate regressions fail; challenge demonstrates 80% accuracy with unsafe case blocked. Integration: isolated local model, FastMCP client/server, synthetic inventory and independent golden cases. Capture structured answers and sanitized traces, score exact facts and refusals, reject unauthorized calls regardless of final answer, record model and dataset versions. No execution evidence yet.
+
+## Lab 36 (1.3, 1.6, 3.6)
+Authored. Python 3.9+; extract conditional.py from labs/36-restconf-etag.md and run `python3 conditional.py -v`. Acceptance: five tests pass, deliberate regressions fail, challenge detects concurrent post-write change. Live prerequisites: isolated IOS XE interface, advertised ietf-interfaces model, verified TLS, authorized account, strong resource ETag and conditional PATCH support. Verify successful update, stale validator rejection (412), preserved competing state and conditional baseline restoration. If unsupported, record limitation without bypassing precondition. No execution evidence yet.
