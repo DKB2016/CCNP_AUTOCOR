@@ -615,3 +615,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Labs 47–50
 [Infrastructure change planning](labs/47-50-change-planning.md) (1.1, 1.2, 1.3, 1.4, 1.6).
+
+## Labs 51–55
+[Orchestration and assurance](labs/51-55-orchestration.md) (2.2–2.4, 2.6, 3.4, 4.3).
