@@ -56,3 +56,6 @@ Authored. Python 3.9+; extract score.py from labs/35-ai-evaluation.md and run `p
 
 ## Lab 36 (1.3, 1.6, 3.6)
 Authored. Python 3.9+; extract conditional.py from labs/36-restconf-etag.md and run `python3 conditional.py -v`. Acceptance: five tests pass, deliberate regressions fail, challenge detects concurrent post-write change. Live prerequisites: isolated IOS XE interface, advertised ietf-interfaces model, verified TLS, authorized account, strong resource ETag and conditional PATCH support. Verify successful update, stale validator rejection (412), preserved competing state and conditional baseline restoration. If unsupported, record limitation without bypassing precondition. No execution evidence yet.
+
+## Lab 37 (2.7)
+Authored. Python 3.9+, optional pyang and yanglint. Extract files from labs/37-yang-encoding.md; run `python3 validate.py intent.json`, `python3 validate.py -v`, `pyang -f tree lab-network.yang`, `yanglint -t config lab-network.yang intent.json`. Acceptance: two VLANs, six tests pass, invalid keys and operational leaf rejected, independent schema validation succeeds; challenge operational fixture accepted only as data. Live extension: trusted TLS and advertised target schema; compare read-only response against actual model. No execution evidence yet.
