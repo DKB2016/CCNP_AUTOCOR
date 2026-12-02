@@ -45,3 +45,6 @@
 
 - [x] Author lab 35 with six evaluator tests and independent safety gate.
 - [ ] Execute lab 35 and integrate independently curated model traces; see validation backlog.
+
+- [x] Author lab 36 with five conditional-update simulation tests and concurrent writer challenge.
+- [ ] Execute lab 36 tests and verify target RESTCONF validator support; see validation backlog.
