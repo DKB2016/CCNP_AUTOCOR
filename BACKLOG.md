@@ -39,3 +39,6 @@
 
 - [x] Author lab 33 and execute local certificate verification positive/negative cases.
 - [ ] Expand controller-specific certificate deployment and execute challenge; see validation backlog.
+
+- [x] Author lab 34 with seven deterministic AI policy tests and adversarial break/fix.
+- [ ] Execute lab 34 and integrate caller authorization into FastMCP; complete scored model evaluation.
