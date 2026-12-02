@@ -33,3 +33,6 @@
 
 - [x] Author lab 31 with five synthetic change invariant tests and pyATS CLI extension.
 - [ ] Execute lab 31 tests and implement version-specific Genie normalization; capture live evidence.
+
+- [x] Author lab 32 structured event logging, correlation and loopback syslog exercise.
+- [ ] Expand webhook delivery and production transport; see validation backlog for execution evidence.
