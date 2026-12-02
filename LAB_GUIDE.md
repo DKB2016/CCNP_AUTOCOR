@@ -603,3 +603,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 38
 [Compose service discovery and persistent state](labs/38-compose-persistence.md) (2.5).
+
+## Expanded lab 39
+[Asset inventory reconciliation](labs/39-asset-reconciliation.md) (1.4, 2.6, 3.3).

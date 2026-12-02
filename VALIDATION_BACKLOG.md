@@ -62,3 +62,6 @@ Authored. Python 3.9+, optional pyang and yanglint. Extract files from labs/37-y
 
 ## Lab 38 (2.5)
 Authored. Isolated Docker host, Compose v2 and Python 3.12 image required. Follow labs/38-compose-persistence.md; acceptance: config renders, two client reads succeed across down/up, localhost and missing path fail, volume deletion removes fixture, alias challenge succeeds, cleanup removes project resources. Capture version, image digest and sanitized output. No Docker execution evidence yet.
+
+## Lab 39 (1.4, 2.6, 3.3)
+Authored. Python 3.9+; run `python3 labs/39/reconcile.py -v` and guided/challenge commands. Acceptance: six tests pass, deterministic report, incomplete discovery rejected. Live prerequisites: authorized read-only NetBox and IOS XE, verified transport, stable identity mapping and complete pagination. Compare against independent inventory; no writes. Execution evidence pending.

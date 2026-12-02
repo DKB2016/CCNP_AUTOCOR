@@ -54,3 +54,6 @@
 
 - [x] Author lab 38 with Compose DNS, persistence, healthcheck and alias challenge.
 - [ ] Execute lab 38 on isolated Docker host and capture evidence; lock image digest.
+
+- [x] Author lab 39 read-only asset reconciliation with six tests and completeness challenge.
+- [ ] Execute lab 39 and implement stable-ID live discovery adapters.
