@@ -47,3 +47,6 @@ Authored. Python 3.9+ and free loopback UDP port 15514 required. Run `python3 la
 
 ## Lab 33 (3.5, 3.6)
 Offline validated (guided certificate-file exercise only). Captured OpenSSL 3.5.5 output in labs/33-tls-verification.md: valid hostname OK, wrong hostname rejected, script exit zero. Challenge and RHEL9 reproduction pending. Live prerequisites: disposable authorized controller, documented certificate import/binding procedure, trusted CA and DNS, saved prior binding. Acceptance: verified HTTPS handshake, wrong CA/hostname rejected, previous binding restored; retain sanitized output. No live evidence.
+
+## Lab 34 (4.1, 4.2, 4.4, 4.5)
+Authored. Python 3.9+; extract policy.py from labs/34-ai-tool-policy.md and run `python3 policy.py -v`. Acceptance: seven tests pass, three deliberate regressions fail, restored policy passes, challenge denies over-budget calls. Integration prerequisites: isolated FastMCP client/server and synthetic inventory, authenticated caller identity, local tool-capable model. Verify unknown tool, unauthorized device, injected description and exhausted budget cannot trigger mutation or disclosure; retain sanitized tool traces and scored factual answers. No execution evidence yet.
