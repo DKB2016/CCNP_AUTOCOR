@@ -65,3 +65,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-02: Official Cisco v2 PDF rechecked; lab 38 expands 2.5 with service DNS, named volumes, bind mounts, internal network, healthchecks and legacy links interpretation. Authored; execution pending.
 
 2026-12-02: Official Cisco v2 PDF rechecked; lab 39 expands 1.4, 2.6 and 3.3 with asset reconciliation and incomplete-discovery safety. Authored; execution pending.
+
+2026-12-02: Official Cisco v2 PDF rechecked; lab 40 expands 3.2, 3.3 and 3.6 with authenticated webhook ingestion, timestamp checks and duplicate suppression. Authored; execution pending.
