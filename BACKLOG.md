@@ -42,3 +42,6 @@
 
 - [x] Author lab 34 with seven deterministic AI policy tests and adversarial break/fix.
 - [ ] Execute lab 34 and integrate caller authorization into FastMCP; complete scored model evaluation.
+
+- [x] Author lab 35 with six evaluator tests and independent safety gate.
+- [ ] Execute lab 35 and integrate independently curated model traces; see validation backlog.
