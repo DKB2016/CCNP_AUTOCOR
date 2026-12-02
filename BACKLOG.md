@@ -51,3 +51,6 @@
 
 - [x] Author lab 37 with complete YANG schema, JSON/YAML fixtures and six constraint tests.
 - [ ] Execute lab 37 Python and independent schema checks; see validation backlog.
+
+- [x] Author lab 38 with Compose DNS, persistence, healthcheck and alias challenge.
+- [ ] Execute lab 38 on isolated Docker host and capture evidence; lock image digest.
