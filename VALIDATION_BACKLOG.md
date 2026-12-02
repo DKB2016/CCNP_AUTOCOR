@@ -41,3 +41,6 @@ Authored. Run `python3 labs/30/auth_retry.py -v` on Python 3.9+; acceptance: six
 
 ## Lab 31 (3.4, 3.3)
 Authored. Extract Python example from labs/31-change-invariants.md and run with `python3 /tmp/autocor31.py -v`; acceptance: five tests pass, missing evidence fails closed. Live prerequisites: isolated IOS XE testbed, verified SSH and installed pyATS/Genie. Capture pre/post OSPF and interface output, implement schema-specific normalization, demonstrate invariant failure on adjacency loss and restore baseline. No execution evidence yet.
+
+## Lab 32 (3.2, 3.3)
+Authored. Python 3.9+ and free loopback UDP port 15514 required. Run `python3 labs/32/logging_lab.py -v`; acceptance: five tests pass. Follow loopback receiver exercise and verify JSON and ERROR priority 11. Production validation: authorized syslog collector, trusted TLS configuration and sanitized events; verify correlation and delivery evidence, including missing-stage detection. Webhook extension pending. No execution evidence yet.
