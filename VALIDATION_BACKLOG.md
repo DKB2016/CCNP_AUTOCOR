@@ -44,3 +44,6 @@ Authored. Extract Python example from labs/31-change-invariants.md and run with 
 
 ## Lab 32 (3.2, 3.3)
 Authored. Python 3.9+ and free loopback UDP port 15514 required. Run `python3 labs/32/logging_lab.py -v`; acceptance: five tests pass. Follow loopback receiver exercise and verify JSON and ERROR priority 11. Production validation: authorized syslog collector, trusted TLS configuration and sanitized events; verify correlation and delivery evidence, including missing-stage detection. Webhook extension pending. No execution evidence yet.
+
+## Lab 33 (3.5, 3.6)
+Offline validated (guided certificate-file exercise only). Captured OpenSSL 3.5.5 output in labs/33-tls-verification.md: valid hostname OK, wrong hostname rejected, script exit zero. Challenge and RHEL9 reproduction pending. Live prerequisites: disposable authorized controller, documented certificate import/binding procedure, trusted CA and DNS, saved prior binding. Acceptance: verified HTTPS handshake, wrong CA/hostname rejected, previous binding restored; retain sanitized output. No live evidence.
