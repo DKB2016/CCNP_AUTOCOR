@@ -594,3 +594,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 35
 [Grounded AI recommendation evaluation](labs/35-ai-evaluation.md) (4.5, 4.2).
+
+## Expanded lab 36
+[RESTCONF conditional updates and lost-update prevention](labs/36-restconf-etag.md) (1.3, 1.6, 3.6).
