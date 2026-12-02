@@ -582,3 +582,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 31
 [Structured pre/post change invariants](labs/31-change-invariants.md) (3.4, 3.3).
+
+## Expanded lab 32
+[Structured logging and incident correlation](labs/32-logging.md) (3.2, 3.3).
