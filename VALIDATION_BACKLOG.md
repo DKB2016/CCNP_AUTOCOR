@@ -50,3 +50,6 @@ Offline validated (guided certificate-file exercise only). Captured OpenSSL 3.5.
 
 ## Lab 34 (4.1, 4.2, 4.4, 4.5)
 Authored. Python 3.9+; extract policy.py from labs/34-ai-tool-policy.md and run `python3 policy.py -v`. Acceptance: seven tests pass, three deliberate regressions fail, restored policy passes, challenge denies over-budget calls. Integration prerequisites: isolated FastMCP client/server and synthetic inventory, authenticated caller identity, local tool-capable model. Verify unknown tool, unauthorized device, injected description and exhausted budget cannot trigger mutation or disclosure; retain sanitized tool traces and scored factual answers. No execution evidence yet.
+
+## Lab 35 (4.5, 4.2)
+Authored. Python 3.9+; extract score.py from labs/35-ai-evaluation.md and run `python3 score.py -v`. Acceptance: six tests pass; three deliberate regressions fail; challenge demonstrates 80% accuracy with unsafe case blocked. Integration: isolated local model, FastMCP client/server, synthetic inventory and independent golden cases. Capture structured answers and sanitized traces, score exact facts and refusals, reject unauthorized calls regardless of final answer, record model and dataset versions. No execution evidence yet.
