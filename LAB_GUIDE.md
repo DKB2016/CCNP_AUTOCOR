@@ -591,3 +591,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 34
 [Fail-closed AI tool authorization](labs/34-ai-tool-policy.md) (4.1, 4.2, 4.4, 4.5).
+
+## Expanded lab 35
+[Grounded AI recommendation evaluation](labs/35-ai-evaluation.md) (4.5, 4.2).
