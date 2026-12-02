@@ -57,3 +57,6 @@
 
 - [x] Author lab 39 read-only asset reconciliation with six tests and completeness challenge.
 - [ ] Execute lab 39 and implement stable-ID live discovery adapters.
+
+- [x] Author lab 40 with synthetic HMAC webhook verification, replay handling and six tests.
+- [ ] Execute lab 40 and integrate documented controller sender and durable deduplication.
