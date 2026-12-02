@@ -588,3 +588,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 33
 [CA-signed TLS and hostname verification](labs/33-tls-verification.md) (3.5, 3.6).
+
+## Expanded lab 34
+[Fail-closed AI tool authorization](labs/34-ai-tool-policy.md) (4.1, 4.2, 4.4, 4.5).
