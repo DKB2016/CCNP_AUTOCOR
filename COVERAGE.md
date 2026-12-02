@@ -57,3 +57,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-01: Official Cisco v2 PDF rechecked; lab 34 expands 4.1, 4.2, 4.4 and 4.5 with deterministic tool policy and adversarial tests. Authored; no model or MCP integration evidence. Objective acceptance remains outstanding.
 
 2026-12-02: Official Cisco v2 PDF rechecked; lab 35 expands 4.5 and 4.2 with structured golden answers, accuracy and independent safety gate. Authored; execution and model integration pending.
+
+2026-12-02: Official Cisco v2 PDF rechecked; lab 36 expands 1.3, 1.6 and 3.6 with conditional RESTCONF writes, concurrency and postchecks. Authored; execution and target support pending.
