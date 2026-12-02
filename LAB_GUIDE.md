@@ -600,3 +600,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 37
 [YANG instance encoding and constraints](labs/37-yang-encoding.md) (2.7).
+
+## Expanded lab 38
+[Compose service discovery and persistent state](labs/38-compose-persistence.md) (2.5).
