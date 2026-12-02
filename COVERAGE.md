@@ -49,3 +49,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-01: Official v2 PDF rechecked; lab 30 expands 1.6 and 3.6 with single refresh, bounded retries and synthetic throttling. Authored; actual session integration pending.
 
 2026-12-01: Official v2 PDF rechecked; lab 31 expands 3.4 and 3.3 with structured pre/post invariants and pyATS CLI extension. Authored; execution and Genie adapter pending.
+
+2026-12-01: Official v2 PDF rechecked; lab 32 expands 3.2 and 3.3 with structured logging, run correlation and local syslog. Authored; execution evidence pending.
