@@ -585,3 +585,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 32
 [Structured logging and incident correlation](labs/32-logging.md) (3.2, 3.3).
+
+## Expanded lab 33
+[CA-signed TLS and hostname verification](labs/33-tls-verification.md) (3.5, 3.6).
