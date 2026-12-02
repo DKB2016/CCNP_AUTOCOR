@@ -36,3 +36,6 @@
 
 - [x] Author lab 32 structured event logging, correlation and loopback syslog exercise.
 - [ ] Expand webhook delivery and production transport; see validation backlog for execution evidence.
+
+- [x] Author lab 33 and execute local certificate verification positive/negative cases.
+- [ ] Expand controller-specific certificate deployment and execute challenge; see validation backlog.
