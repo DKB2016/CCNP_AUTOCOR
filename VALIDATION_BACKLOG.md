@@ -65,3 +65,6 @@ Authored. Isolated Docker host, Compose v2 and Python 3.12 image required. Follo
 
 ## Lab 39 (1.4, 2.6, 3.3)
 Authored. Python 3.9+; run `python3 labs/39/reconcile.py -v` and guided/challenge commands. Acceptance: six tests pass, deterministic report, incomplete discovery rejected. Live prerequisites: authorized read-only NetBox and IOS XE, verified transport, stable identity mapping and complete pagination. Compare against independent inventory; no writes. Execution evidence pending.
+
+## Lab 40 (3.2, 3.3, 3.6)
+Authored. Python 3.9+; extract webhook.py from labs/40-webhook-auth.md and run `python3 webhook.py -v`. Acceptance: six tests pass, three regressions fail, challenge accepts 1030 and rejects 1031. Live prerequisites: authorized controller, documented sender authentication, trusted HTTPS, durable atomic deduplication and isolated receiver. Verify valid delivery, tampering and replay rejection, correlation with independent postchecks and sanitized logs. No execution evidence yet.
