@@ -59,3 +59,6 @@ Authored. Python 3.9+; extract conditional.py from labs/36-restconf-etag.md and 
 
 ## Lab 37 (2.7)
 Authored. Python 3.9+, optional pyang and yanglint. Extract files from labs/37-yang-encoding.md; run `python3 validate.py intent.json`, `python3 validate.py -v`, `pyang -f tree lab-network.yang`, `yanglint -t config lab-network.yang intent.json`. Acceptance: two VLANs, six tests pass, invalid keys and operational leaf rejected, independent schema validation succeeds; challenge operational fixture accepted only as data. Live extension: trusted TLS and advertised target schema; compare read-only response against actual model. No execution evidence yet.
+
+## Lab 38 (2.5)
+Authored. Isolated Docker host, Compose v2 and Python 3.12 image required. Follow labs/38-compose-persistence.md; acceptance: config renders, two client reads succeed across down/up, localhost and missing path fail, volume deletion removes fixture, alias challenge succeeds, cleanup removes project resources. Capture version, image digest and sanitized output. No Docker execution evidence yet.
