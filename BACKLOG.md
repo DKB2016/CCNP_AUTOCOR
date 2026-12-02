@@ -48,3 +48,6 @@
 
 - [x] Author lab 36 with five conditional-update simulation tests and concurrent writer challenge.
 - [ ] Execute lab 36 tests and verify target RESTCONF validator support; see validation backlog.
+
+- [x] Author lab 37 with complete YANG schema, JSON/YAML fixtures and six constraint tests.
+- [ ] Execute lab 37 Python and independent schema checks; see validation backlog.
