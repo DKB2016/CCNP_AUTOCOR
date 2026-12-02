@@ -61,3 +61,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-02: Official Cisco v2 PDF rechecked; lab 36 expands 1.3, 1.6 and 3.6 with conditional RESTCONF writes, concurrency and postchecks. Authored; execution and target support pending.
 
 2026-12-02: Official Cisco v2 PDF rechecked; lab 37 expands 2.7 with YANG schema, JSON/YAML representations and configuration constraint tests. Authored; execution pending.
+
+2026-12-02: Official Cisco v2 PDF rechecked; lab 38 expands 2.5 with service DNS, named volumes, bind mounts, internal network, healthchecks and legacy links interpretation. Authored; execution pending.
