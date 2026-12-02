@@ -609,3 +609,9 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Expanded lab 40
 [Authenticated webhook ingestion](labs/40-webhook-auth.md) (3.2, 3.3, 3.6).
+
+## Labs 41–46
+[Controller API workbook](labs/41-46-controller-workbook.md) (1.6, 3.6).
+
+## Labs 47–50
+[Infrastructure change planning](labs/47-50-change-planning.md) (1.1, 1.2, 1.3, 1.4, 1.6).
