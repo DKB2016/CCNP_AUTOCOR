@@ -618,3 +618,6 @@ Record commands, redacted output, failures and resolution in artifacts/lab-25.md
 
 ## Labs 51–55
 [Orchestration and assurance](labs/51-55-orchestration.md) (2.2–2.4, 2.6, 3.4, 4.3).
+
+## Labs 56–60
+[AI and integrated automation](labs/56-60-ai-integration.md) (4.1–4.5, 1.4, 2.6, 3.3–3.6).
