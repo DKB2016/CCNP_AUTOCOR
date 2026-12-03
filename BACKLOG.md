@@ -65,3 +65,7 @@
 - [x] Author numbered entries 41–60 (grouped workbooks).
 - [ ] Expand starter and grouped exercises to full standalone acceptance depth; 60 entries is not 60 accepted labs.
 - [ ] Complete 300 questions, three exams, four capstones and dependency lock.
+
+## December 3 assessment increment
+- [x] Author 30 original explained questions A001–A030 covering 1.1–1.6: [bank A](assessments/network-automation-a.md).
+- [ ] Remaining target: 60 additional network automation, 90 infrastructure as code, 60 operations, 60 AI questions; three timed exams and four capstones.
