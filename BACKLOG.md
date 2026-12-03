@@ -69,3 +69,5 @@
 ## December 3 assessment increment
 - [x] Author 30 original explained questions A001–A030 covering 1.1–1.6: [bank A](assessments/network-automation-a.md).
 - [ ] Remaining target: 60 additional network automation, 90 infrastructure as code, 60 operations, 60 AI questions; three timed exams and four capstones.
+
+- [x] Add A031–A060 in [bank B](assessments/network-automation-b.md); 60/300 authored. Remaining: 30 network, 90 IaC, 60 operations, 60 AI. Short-answer format; mock exams separate.
