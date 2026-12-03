@@ -71,3 +71,5 @@
 - [ ] Remaining target: 60 additional network automation, 90 infrastructure as code, 60 operations, 60 AI questions; three timed exams and four capstones.
 
 - [x] Add A031–A060 in [bank B](assessments/network-automation-b.md); 60/300 authored. Remaining: 30 network, 90 IaC, 60 operations, 60 AI. Short-answer format; mock exams separate.
+
+- [x] Add A061–A090 in [bank C](assessments/network-automation-c.md). Network Automation 90/90 authored; overall 90/300. Remaining: 90 IaC, 60 operations, 60 AI; independent assessment review pending.
