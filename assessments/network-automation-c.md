@@ -1,0 +1,36 @@
+# Network Automation Practice Bank C
+
+Original scenario questions, not actual Cisco exam items. Answer closed-book, then compare explanations. One point each; 27/30 is a practice target, not a pass prediction.
+
+| ID | Objective | Question | Explained answer |
+|---|---|---|---|
+| A061 | 1.1 | A play targets all switches but only access switches support the intended VLAN. How constrain execution? | Use inventory groups and capability assertions before the resource task; a successful connection is not proof of feature support. |
+| A062 | 1.1 | A registered task result is changed=true but a subsequent task fails. Does Ansible automatically undo the first task? | No. Design explicit rollback or recovery using captured pre-state; a rescue block is not an automatic transaction. |
+| A063 | 1.1 | An ios_config task uses abbreviated commands and reports changes on every run. Why? | Text comparison may not match canonical running configuration. Use full canonical commands and correct parent context or a resource module. |
+| A064 | 1.1 | An interface is administratively enabled but remains down/down after convergence. What evidence is missing? | Operational link state and physical/peer readiness. Configuration convergence cannot establish forwarding. |
+| A065 | 1.1 | Why set serial: 1 when changing redundant distribution switches? | It limits concurrent changes and allows per-device verification before proceeding; also check redundancy and abort on failure. |
+| A066 | 1.2 | A plan shows no changes with refresh disabled after an operator edits the device. What can you conclude? | Only that configuration matches the available state snapshot; refresh and independently inspect actual device state before declaring no drift. |
+| A067 | 1.2 | A resource moves from a root module into a child module. How preserve its identity? | Use a moved block or supported state migration, review the plan and avoid unintended destroy/create. |
+| A068 | 1.2 | A Terraform apply fails halfway through a multi-device change. What is the next step? | Inspect state and actual devices, reconcile partial success and generate a fresh plan. Apply is not a distributed atomic transaction. |
+| A069 | 1.2 | A provider marks an attribute computed. Should you hardcode its observed value in desired configuration? | Not unless schema permits configuration; computed values are normally supplied by the provider. Inspect schema and documentation. |
+| A070 | 1.2 | Why might depends_on be needed even when two resources share no expression references? | An implicit operational dependency may exist that Terraform cannot infer. Declare it explicitly only when necessary. |
+| A071 | 1.3 | A RESTCONF GET succeeds with content=nonconfig but the same leaf cannot be PATCHed. Explain. | Operational data can be readable but not writable. YANG config false prevents configuration writes. |
+| A072 | 1.3 | A POST to a list parent attempts to create an existing keyed entry. What should the client expect? | A conflict, typically HTTP 409 with data-exists; reconcile or use an appropriate update method rather than duplicate creation. |
+| A073 | 1.3 | An interface list has two keys. How construct its RESTCONF instance path? | Use list=key1,key2 in schema key order, percent-encoding each value separately; the delimiter comma remains structural. |
+| A074 | 1.3 | A RESTCONF response returns an error body with error-tag invalid-value. What should be logged? | HTTP status, sanitized error-tag and error-path, plus correlation ID; inspect YANG constraints without logging credentials. |
+| A075 | 1.3 | A client wants only selected fields from a large subtree. What mechanism may help? | The RESTCONF fields query parameter if supported; verify capabilities and do not assume every server supports optional query parameters. |
+| A076 | 1.4 | A Python script uses a mutable default argument cache={} for inventory. What bug can occur? | Calls share the same dictionary, leaking prior results. Default to None and create a fresh dictionary inside the function. |
+| A077 | 1.4 | A script receives interface MTU as string '1500' and compares it with integer 1500. What happens? | Equality is false. Validate and normalize types at ingestion before comparing desired and actual values. |
+| A078 | 1.4 | A thread pool returns futures in completion order. How avoid assigning output to the wrong device? | Map each future to its stable device ID and retrieve that mapping when processing completed futures. |
+| A079 | 1.4 | Two devices advertise the same router ID. Should a reconciliation dictionary keyed only by router ID overwrite one? | No. Detect duplicates and report ambiguity; use a stable unique asset identifier and validate routing identity separately. |
+| A080 | 1.4 | A Jinja template silently renders an undefined VLAN variable. How make failure explicit? | Use StrictUndefined in standalone Jinja or appropriate Ansible undefined-variable validation; validate intent before rendering. |
+| A081 | 1.5 | An organization needs continuous drift detection but changes require approval. How divide responsibilities? | Separate read-only detection from approved remediation; detection events create reviewed plans, not automatic unrestricted writes. |
+| A082 | 1.5 | A controller already owns policy for managed switches. Why avoid parallel direct CLI changes? | Competing sources of intent create drift and reconciliation conflicts. Use the authoritative controller API unless an approved exception exists. |
+| A083 | 1.5 | A low-code platform cannot export workflows or provide audit logs. What tradeoff matters? | Vendor lock-in and governance may outweigh delivery speed. Compare portability, access controls and evidence requirements. |
+| A084 | 1.6 | A Webex bot token cannot list a private room it never joined. Is this necessarily an API outage? | No. Bot membership and permissions constrain visibility; verify authorized room membership and token scope. |
+| A085 | 1.6 | An SD-WAN manager returns a session cookie but rejects a configuration request with a CSRF error. What is missing? | The documented anti-CSRF token/header for that release, associated with the authenticated session. |
+| A086 | 1.6 | An APIC query returns totalCount larger than the number of imdata entries. What should the client investigate? | Pagination and query limits; do not treat one page as complete inventory. |
+| A087 | 1.6 | A controller accepts a request with HTTP 202. Can the workflow report configuration success? | Not yet. Poll the documented task endpoint with a deadline and verify final device state; acceptance is not completion. |
+| A088 | 1.6 | A redirect from an HTTPS API points to HTTP on the same hostname. Should a credentialed client follow it? | No. Reject scheme downgrade and validate origin; use the documented HTTPS endpoint. |
+| A089 | 1.6 | A JSON response is valid but lacks a required inventory field. How handle it? | Fail schema validation and mark the result incomplete; valid JSON does not establish semantic correctness. |
+| A090 | 1.6 | A controller reports success for 9 of 10 devices in a bulk operation. What should automation report? | Per-device outcomes and partial failure; reconcile the failed device and verify successful devices before retrying only appropriate operations. |
