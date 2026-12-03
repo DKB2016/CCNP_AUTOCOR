@@ -60,3 +60,8 @@
 
 - [x] Author lab 40 with synthetic HMAC webhook verification, replay handling and six tests.
 - [ ] Execute lab 40 and integrate documented controller sender and durable deduplication.
+
+## December 2 curriculum inventory
+- [x] Author numbered entries 41–60 (grouped workbooks).
+- [ ] Expand starter and grouped exercises to full standalone acceptance depth; 60 entries is not 60 accepted labs.
+- [ ] Complete 300 questions, three exams, four capstones and dependency lock.
