@@ -8,7 +8,7 @@ Original short-answer scenarios; not actual Cisco exam items. One point per corr
 | A152 | 2.1.a | Why can a later merge from a previously squash-merged branch revisit conflicts? | Squashing copies changes without recording the original branch tip as a merge parent; ancestry does not establish that those commits were merged. |
 | A153 | 2.1.b | What does cherry-pick -x add to a backport? | A reference to the original commit in the new commit message, useful for tracing public branch backports. |
 | A154 | 2.1.c | How unstage one file without discarding its edits? | Use git reset HEAD -- path or git restore --staged path; the working tree remains unchanged. |
-| A155 | 2.1.d | Why create a branch before committing from detached HEAD? | A branch gives the new commits a durable named reference rather than leaving them reachable only through transient references. |
+| A155 | 2.1.d | You need to inspect an older release without modifying the current branch. How use checkout safely? | Start with a clean working tree, use git checkout --detach TAG, inspect the release, then return to the original branch. Create a branch if changes must be retained. |
 | A156 | 2.1.e | A revert itself was incorrect. How undo it without rewriting shared history? | Revert the revert commit, review conflicts and test the resulting state. |
 | A157 | 2.2 | A GitLab job reports no matching runner. Is this a Python dependency failure? | No. Check runner eligibility, tags, protected-ref restrictions and availability before debugging job commands. |
 | A158 | 2.2 | pip resolves different transitive versions on two runners. How stabilize? | Use a tested lock or fully pinned constraints, matching Python/platform and verified package sources; test clean installs. |
