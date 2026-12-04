@@ -1,0 +1,36 @@
+# Infrastructure as Code Practice Bank C
+
+Original short-answer scenarios; not actual Cisco exam items. One point per correct explanation. Review missed objectives; 27/30 is a practice target only.
+
+| ID | Objective | Question | Explained answer |
+|---|---|---|---|
+| A151 | 2.1.a | A squash merge is staged but not committed. How abandon it on an initially clean branch? | Inspect status, then reset index and working tree to HEAD using git reset --hard HEAD only after confirming no unrelated work exists. |
+| A152 | 2.1.a | Why can a later merge from a previously squash-merged branch revisit conflicts? | Squashing copies changes without recording the original branch tip as a merge parent; ancestry does not establish that those commits were merged. |
+| A153 | 2.1.b | What does cherry-pick -x add to a backport? | A reference to the original commit in the new commit message, useful for tracing public branch backports. |
+| A154 | 2.1.c | How unstage one file without discarding its edits? | Use git reset HEAD -- path or git restore --staged path; the working tree remains unchanged. |
+| A155 | 2.1.d | Why create a branch before committing from detached HEAD? | A branch gives the new commits a durable named reference rather than leaving them reachable only through transient references. |
+| A156 | 2.1.e | A revert itself was incorrect. How undo it without rewriting shared history? | Revert the revert commit, review conflicts and test the resulting state. |
+| A157 | 2.2 | A GitLab job reports no matching runner. Is this a Python dependency failure? | No. Check runner eligibility, tags, protected-ref restrictions and availability before debugging job commands. |
+| A158 | 2.2 | pip resolves different transitive versions on two runners. How stabilize? | Use a tested lock or fully pinned constraints, matching Python/platform and verified package sources; test clean installs. |
+| A159 | 2.2 | A pytest job exits 5. What does that imply? | Pytest collected no tests. Check discovery paths and naming rather than treating it as a successful test suite. |
+| A160 | 2.2 | A deploy job starts despite a failed optional test. What configuration may explain it? | Inspect allow_failure and dependency rules; mandatory safety checks must fail the pipeline and gate deployment. |
+| A161 | 2.3.a | Should build retrieve live device passwords to render static intent? | No. Render and validate nonsecret intent separately; inject scoped credentials only into authorized runtime jobs. |
+| A162 | 2.3.b | Why check reachability of the management path before applying an ACL? | The proposed change could sever automation access; verify management dependencies and an independent recovery path. |
+| A163 | 2.3.c | How constrain an initial production deployment to one device? | Use an explicit approved canary inventory or limit, validate the resolved targets, and gate expansion on postchecks. |
+| A164 | 2.3.d | A deploy task reports changed but the routing neighbor remains down. Is the release successful? | No. Configuration application is distinct from operational convergence; wait within a bounded interval and evaluate the invariant. |
+| A165 | 2.3.d | Why retain postcheck artifacts even on failure? | They support diagnosis and recovery; configure artifact collection on failure and sanitize sensitive output. |
+| A166 | 2.4 | A CML test assumes interface names from physical hardware. What should be verified? | Inspect virtual node interface mappings and adapt the topology and intent before applying configuration. |
+| A167 | 2.4 | How test automation failure recovery without affecting production? | Use an isolated CML topology, deliberately introduce a controlled fault, assert failure handling, restore baseline and remove the lab. |
+| A168 | 2.4 | Why distinguish API lab-start success from readiness? | Start acceptance is asynchronous; poll node state and then verify management and protocol readiness with a timeout. |
+| A169 | 2.4 | A test creates a CML lab then fails before cleanup. How avoid leaks? | Track the created lab ID and use finally-style cleanup with ownership checks; report any cleanup failure. |
+| A170 | 2.5 | What does a Compose network marked internal do? | It creates an externally isolated network; services attached to other networks may still have external connectivity. |
+| A171 | 2.5 | Why does depends_on alone not guarantee database readiness? | Startup ordering is not application readiness; use a healthcheck with service_healthy where supported and client retries. |
+| A172 | 2.5 | What happens to named volumes after docker compose down without -v? | They normally persist; external volumes are not removed by down even with -v. |
+| A173 | 2.5 | A legacy links entry specifies db:database. What is database? | An alias for reaching the db service on the relevant network; modern shared networks already provide service-name discovery. |
+| A174 | 2.6 | A source-of-truth record changes during deployment. How avoid applying stale intent? | Record a version or digest of the approved snapshot and recheck before writing; stop or reapprove when intent changes. |
+| A175 | 2.6 | Why distinguish NetBox desired VLANs from discovered VLANs? | Intent and observation have different authority; report drift and apply an explicit ownership and remediation policy. |
+| A176 | 2.6 | How handle a paginated inventory request that fails halfway? | Mark the snapshot incomplete, retry within bounds or abort; never interpret missing pages as deletion intent. |
+| A177 | 2.7 | A YANG list uses two key leaves. What makes an entry unique? | The combination of both key values, not either value independently. |
+| A178 | 2.7 | A YANG leaf is config false. Can it appear in a configuration payload? | No. It represents operational data; exclude it from configuration writes. |
+| A179 | 2.7 | A YANG choice permits either static or DHCP addressing. Why reject both in one instance? | Choice cases are mutually exclusive in the applicable data tree; validate against the model. |
+| A180 | 2.7 | A JSON instance uses a module prefix from the YANG import statement instead of the module name. Is that RFC 7951 compliant? | Namespace-qualified JSON member names use the module name, not arbitrary YANG source prefixes; check namespace transitions. |
