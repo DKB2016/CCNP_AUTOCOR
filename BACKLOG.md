@@ -77,3 +77,5 @@
 - [x] Add A091–A120 in [IaC bank A](assessments/infrastructure-as-code-a.md), covering 2.1–2.7. Total 120/300 authored; remaining 60 IaC, 60 operations, 60 AI. Independent review pending.
 
 - [x] Add A121–A150 in [IaC bank B](assessments/infrastructure-as-code-b.md). Total 150/300 authored; remaining 30 IaC, 60 operations, 60 AI. Independent review pending.
+
+- [x] Add A151–A180 in [IaC bank C](assessments/infrastructure-as-code-c.md); 180/300 authored, IaC 90/90. Main read-back verified contiguous IDs. Remaining 60 operations and 60 AI; independent review pending.
