@@ -77,3 +77,6 @@ Authored. Run `python3 labs/08/session_lab.py -v`; eleven tests must pass, inclu
 
 ## Lab 09 extension (1.6, 3.6)
 Reviewed; partial offline evidence: manually transcribed equivalent of the five guided tests ran on Python 3.13.5 on 2026-12-05, `Ran 5 tests in 0.001s`, `OK`. Exact repository source and challenge not executed; do not promote to mock validated yet. Extract first Python block from labs/09-controller-read-contracts.md as contracts.py; run `python3 contracts.py -v` on RHEL9 and verify five passing tests plus challenge cases. Live prerequisites: six authorized controller sandboxes, verified CA, release-specific API schemas and authentication. Acceptance: valid envelopes, complete pagination independently reconciled, negative auth/TLS checks fail safely, no secret leakage. No live evidence.
+
+## Lab 09 ISE pagination extension (1.6, 3.6)
+Authored; run `python3 labs/09/ise_pagination.py -v` from repository root, eight tests must pass; execute challenge and break/fix. Live prerequisite: authorized ISE ERS release with documented page/size support, trusted CA and read-only account. Compare IDs across multiple pages against independent inventory, reject duplicate IDs, changing totals and exhausted budgets. No execution evidence yet; stable totals alone do not guarantee snapshot consistency.
