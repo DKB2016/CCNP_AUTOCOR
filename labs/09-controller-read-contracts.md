@@ -93,3 +93,10 @@ Use an authorized read-only sandbox per controller, verified CA and explicit tim
 
 ## Cleanup
 Delete temporary fixtures and scripts, close sessions and revoke temporary credentials where supported. No device state is changed. Status: authored; execution evidence tracked separately.
+
+## Guided extension: bounded ISE pagination
+From the repository root run `python3 labs/09/ise_pagination.py -v`. The eight synthetic tests exercise page/size requests, total consistency, stable IDs, empty inventory, short pages and bounded execution. Expected (illustrative): eight tests pass. A stable count is not a snapshot guarantee: concurrent replacement can preserve the total. Reconcile against an independent inventory before acting on absence.
+
+Challenge: use page size 1 and three records; the worked solution is `inventory(lambda p,s: fixture(3, str(p)), page_size=1, max_pages=3)`, returning IDs 1, 2, 3. Break/fix: remove duplicate-ID rejection and run the duplicate test; restore the guard. No device writes or temporary files are required.
+
+Live extension: consult the installed ISE ERS API documentation for networkdevice page and size parameters, use a verified TLS session with read-only credentials and explicit timeout, and inject a fetch function that requests only the fixed authorized endpoint with numeric page/size parameters. Do not follow arbitrary next-page URLs. Verify independently that all IDs match and reject drift; this simulator is not a live adapter or snapshot protocol.
