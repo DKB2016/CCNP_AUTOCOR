@@ -3,11 +3,14 @@ from collections import deque
 from urllib.parse import urlsplit
 
 def read_inventory(session, url, refresh, sleep):
+    if not isinstance(url, str) or any(c.isspace() or ord(c) < 32 for c in url) or "\\" in url:
+        raise ValueError("invalid HTTPS endpoint")
     origin = urlsplit(url)
-    if origin.scheme != "https" or not origin.hostname or origin.username or origin.password:
+    port = origin.port
+    if origin.scheme != "https" or not origin.hostname or origin.username is not None or origin.password is not None or origin.fragment or port == 0:
         raise ValueError("invalid HTTPS endpoint")
     refreshed = False
-    for _ in range(4):
+    for attempt in range(4):
         response = session.get(url, timeout=(3, 10), allow_redirects=False)
         status = response.status_code
         if status == 200:
@@ -16,6 +19,8 @@ def read_inventory(session, url, refresh, sleep):
                 raise ValueError("unexpected schema")
             return data["items"]
         if status == 401 and not refreshed:
+            if attempt == 3:
+                break
             refresh(session)
             refreshed = True
             continue
@@ -23,6 +28,8 @@ def read_inventory(session, url, refresh, sleep):
             delay = response.headers.get("Retry-After", "1")
             if not delay.isascii() or not delay.isdecimal() or len(delay) > 2 or int(delay) > 10:
                 raise ValueError("unsupported retry delay")
+            if attempt == 3:
+                break
             sleep(int(delay))
             continue
         raise RuntimeError(f"HTTP {status}")
@@ -81,6 +88,29 @@ class Tests(unittest.TestCase):
     def test_budget(self):
         with self.assertRaisesRegex(RuntimeError, "budget"):
             self.run_case(*[Response(503)] * 4)
+
+    def test_no_wait_after_final_attempt(self):
+        session = FakeSession(*[Response(503)] * 4)
+        waits = []
+        with self.assertRaisesRegex(RuntimeError, "budget"):
+            read_inventory(session, "https://controller.example/api/items", self.fail, waits.append)
+        self.assertEqual(waits, [1, 1, 1])
+        self.assertEqual(len(session.calls), 4)
+
+    def test_no_refresh_after_final_attempt(self):
+        session = FakeSession(Response(503), Response(503), Response(503), Response(401))
+        with self.assertRaisesRegex(RuntimeError, "budget"):
+            read_inventory(session, "https://controller.example/api/items", self.fail, lambda _: None)
+
+    def test_invalid_endpoints(self):
+        for url in ("http://controller.example", "https://@controller.example",
+                    "https://controller.example:bad", "https://controller.example:0",
+                    "https://controller.example/#fragment", "https://controller.example/\n"):
+            with self.subTest(url=url):
+                session = FakeSession()
+                with self.assertRaises(ValueError):
+                    read_inventory(session, url, self.fail, self.fail)
+                self.assertEqual(session.calls, [])
 
     def test_schema(self):
         with self.assertRaisesRegex(ValueError, "schema"):
