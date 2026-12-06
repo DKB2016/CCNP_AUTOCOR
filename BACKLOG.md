@@ -83,3 +83,7 @@
 2026-12-04: Completed authored assessment inventory A001–A300 across ten banks. Main readback count 300; contiguous IDs true. Independent technical and semantic duplication review pending. Three timed mocks, four capstones and lab acceptance remain outstanding. No validation status promoted.
 
 2026-12-04: Official Cisco v2 blueprint rechecked (120 minutes; 30/30/20/20). Three bank-derived timed forms and separate explained keys now authored; readback verified 100 questions and matching numbered objective entries per form, domain weights and 300 unique source IDs. Independent unseen forms and technical review remain pending. No live or lab validation promoted.
+
+## December 5 controller extensions
+- [x] Author [Lab 08 session extension](labs/08-rest-session.md) and [Lab 09 response contracts](labs/09-controller-read-contracts.md).
+- [ ] Execute exact Lab 08 and 09 source on RHEL9; implement controller-specific pagination and authentication adapters. A manually transcribed equivalent of Lab 09 passed five synthetic tests on Python 3.13.5; this is not exact-source or live acceptance.
