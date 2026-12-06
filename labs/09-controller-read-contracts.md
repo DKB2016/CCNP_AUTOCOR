@@ -1,0 +1,95 @@
+# Lab 09 extension: controller response contracts (1.6, 3.6)
+
+## Theory and prerequisites
+Python 3.9+, no network or packages required for the guided exercise. Controller APIs differ in authentication, envelope and pagination; a successful HTTP status does not prove inventory completeness. Normalize only documented response fields and reject malformed data. This exercise uses synthetic fixtures, not captured controller responses.
+
+| Controller | Documented read example | Authentication | Envelope |
+|---|---|---|---|
+| Catalyst Center | GET /dna/intent/api/v1/network-device | X-Auth-Token from POST /dna/system/api/v1/auth/token | response |
+| ISE ERS | GET /ers/config/networkdevice | Basic over verified TLS | SearchResult.resources |
+| Meraki | GET /api/v1/organizations | Bearer API key | array |
+| ACI | GET /api/node/class/fabricNode.json | APIC-cookie from aaaLogin | imdata |
+| SD-WAN | GET /dataservice/device | session cookie; token where required | data |
+| Webex | GET /v1/rooms | Bearer access token | items |
+
+References: https://developer.cisco.com/docs/dna-center/ ; https://developer.cisco.com/docs/identity-services-engine/ ; https://developer.cisco.com/meraki/api-v1/ ; https://developer.cisco.com/docs/aci/ ; https://developer.cisco.com/docs/sdwan/ ; https://developer.webex.com/docs/api/v1/rooms/list-rooms . Verify installed release before live requests. These are first-page contracts, not complete pagination implementations.
+
+## Guided exercise
+Create a temporary directory, save the following as contracts.py, and run python3 contracts.py -v. No credentials are needed.
+
+```python
+import unittest
+
+PATHS = {
+    "catalyst": ("response",),
+    "ise": ("SearchResult", "resources"),
+    "meraki": (),
+    "aci": ("imdata",),
+    "sdwan": ("data",),
+    "webex": ("items",),
+}
+
+def records(controller, payload):
+    if controller not in PATHS:
+        raise ValueError("unknown controller")
+    for key in PATHS[controller]:
+        if not isinstance(payload, dict) or key not in payload:
+            raise ValueError("missing envelope")
+        payload = payload[key]
+    if not isinstance(payload, list) or any(
+        not isinstance(row, dict) for row in payload
+    ):
+        raise ValueError("invalid records")
+    return payload
+
+class Contracts(unittest.TestCase):
+    def test_all_envelopes(self):
+        row = {"synthetic": True}
+        for name, path in PATHS.items():
+            payload = [row]
+            for key in reversed(path):
+                payload = {key: payload}
+            with self.subTest(name=name):
+                self.assertEqual(records(name, payload), [row])
+
+    def test_empty(self):
+        self.assertEqual(records("webex", {"items": []}), [])
+
+    def test_missing(self):
+        with self.assertRaises(ValueError):
+            records("ise", {"SearchResult": {}})
+
+    def test_bad_type(self):
+        with self.assertRaises(ValueError):
+            records("meraki", ["not an object"])
+
+    def test_unknown(self):
+        with self.assertRaises(ValueError):
+            records("other", [])
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+Expected (illustrative, not captured): Ran 5 tests; OK. An empty array is a valid page, not necessarily proof that the complete inventory is empty.
+
+## Independent challenge and worked solution
+Add an ISE completeness check for a single page. If SearchResult.total is larger than the returned record count, return False rather than treating absent devices as deleted.
+
+```python
+def ise_single_page_complete(payload):
+    rows = records("ise", payload)
+    total = payload["SearchResult"].get("total")
+    return type(total) is int and total >= 0 and total == len(rows)
+```
+
+Verify with total=2 and one resource (False), total=1 and one resource (True), and missing total (False). A complete multi-page implementation must additionally deduplicate stable IDs and validate pagination metadata.
+
+## Break/fix
+Change the ISE envelope path to ("resources",); the all-envelopes test must fail. Restore it. Change the Meraki fixture to an object; expect ValueError, not silent empty inventory. Explain why retrying a 403 is not an authentication refresh strategy.
+
+## Live extension and acceptance
+Use an authorized read-only sandbox per controller, verified CA and explicit timeout. Obtain credentials through the documented flow; never print tokens or cookies. Capture only status, envelope keys and record count. Compare against an independent inventory and implement API-specific pagination (including Link headers where applicable), bounded throttling and same-origin checks before declaring completeness. Use the Lab 08 session extension and Lab 29 pagination exercise. Reject unexpected redirects and invalid TLS. No writes are required. Live acceptance: all six documented reads return valid envelopes, negative auth/TLS tests fail safely, complete inventory reconciles independently. Record release and sanitized evidence separately.
+
+## Cleanup
+Delete temporary fixtures and scripts, close sessions and revoke temporary credentials where supported. No device state is changed. Status: authored; execution evidence tracked separately.
