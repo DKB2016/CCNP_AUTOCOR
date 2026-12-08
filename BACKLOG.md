@@ -88,5 +88,5 @@
 - [x] Author [Lab 08 session extension](labs/08-rest-session.md) and [Lab 09 response contracts](labs/09-controller-read-contracts.md).
 - [ ] Execute exact Lab 08 and 09 source on RHEL9; implement controller-specific pagination and authentication adapters. A manually transcribed equivalent of Lab 09 passed five synthetic tests on Python 3.13.5; this is not exact-source or live acceptance.
 
-- [x] Author standalone Lab 09 ISE pagination simulator with eight tests and guided challenge.
+- [x] Author standalone Lab 09 ISE pagination simulator with twelve tests and two guided challenges.
 - [ ] Execute exact source, challenge and break/fix; implement release-specific authenticated live fetch separately.
