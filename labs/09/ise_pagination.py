@@ -50,9 +50,35 @@ class PaginationTests(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(inventory(lambda p, s: fixture(0)), [])
 
-    def test_duplicate(self):
+    def test_duplicate_across_pages(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             inventory(lambda p, s: fixture(4, "a", "b"))
+
+    def test_duplicate_within_page(self):
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            inventory(lambda p, s: fixture(2, "a", "a"))
+
+    def test_invalid_id(self):
+        for key in ("", " ", None, 7):
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, "ID"):
+                    inventory(lambda p, s: fixture(1, key))
+
+    def test_invalid_limits_before_transport(self):
+        def fetch(page, size):
+            self.fail("transport must not be called")
+        for size in (0, 101, True, 2.5):
+            with self.subTest(size=size):
+                with self.assertRaisesRegex(ValueError, "size"):
+                    inventory(fetch, page_size=size)
+        for budget in (0, True, 1.5):
+            with self.subTest(budget=budget):
+                with self.assertRaisesRegex(ValueError, "budget"):
+                    inventory(fetch, max_pages=budget)
+
+    def test_oversized_page(self):
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            inventory(lambda p, s: fixture(3, "a", "b", "c"))
 
     def test_drift(self):
         with self.assertRaisesRegex(ValueError, "inconsistent"):
