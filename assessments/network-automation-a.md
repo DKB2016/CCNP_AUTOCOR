@@ -59,15 +59,69 @@ Reference: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vla
 
 Status: authored rewrite; independent review pending.
 
-## Legacy questions A006–A030
+## Terraform scenario assessment (A006–A010)
+
+Choose one answer unless indicated. Assume Terraform CLI 1.7+ and a provider that supports import and refresh for the resource in question. Plan excerpts are illustrative, not captured output.
+
+### A006 (1.2)
+An engineer renames the HCL resource label from `edge` to `branch` without changing its arguments. The plan shows one create and one destroy. Which change preserves the existing resource association?
+A. Delete the lock file.
+B. Add a moved block mapping the old resource address to the new one.
+C. Run apply with refresh disabled.
+D. Add depends_on to the renamed resource.
+
+### A007 (1.2)
+A provider reports:
+```text
+-/+ resource "example_interface" "uplink" {
+      ~ name = "Gi1" -> "Gi2" # forces replacement
+    }
+Plan: 1 to add, 0 to change, 1 to destroy.
+```
+The resource type is fictional; interpret Terraform's plan notation. Which conclusion is justified?
+A. The provider will perform an in-place rename.
+B. The plan has already deleted Gi1.
+C. The replacement is guaranteed to preserve traffic.
+D. Applying the plan proposes destruction followed by creation; assess disruption before approval.
+
+### A008 (1.2)
+A VLAN already exists on a lab switch. An engineer writes a matching resource block but has never imported the object. Which TWO actions are appropriate before the first apply?
+A. Import the existing object using the provider-documented ID.
+B. Delete the VLAN to ensure a clean state.
+C. Inspect the subsequent plan and reconcile differences before applying.
+D. Disable refresh to prevent discovery.
+E. Copy the VLAN name into the provider lock file.
+
+### A009 (1.2)
+Two pipelines share a backend that supports locking. Pipeline B receives an error acquiring the state lock while pipeline A is applying. What should B do?
+A. Retry after A completes, with a bounded lock timeout and a fresh plan.
+B. Force-unlock A immediately.
+C. Set -lock=false to allow parallel writes.
+D. Copy the state to a new file and apply independently to the same device.
+
+### A010 (1.2)
+A colleague runs terraform init on a clean checkout containing a committed .terraform.lock.hcl. Which statement is correct?
+A. The lock file pins the Terraform CLI executable.
+B. The lock file prevents all device-side configuration drift.
+C. Terraform normally selects the recorded provider versions subject to configuration constraints and verifies package checksums.
+D. The lock file contains the current remote resource state.
+
+## Explained key: A006–A010
+
+- **A006 B.** A changes provider selection metadata, not resource identity. B records an address migration. C does not resolve address mismatch. D changes dependency ordering, not state identity. Review the resulting plan before applying.
+- **A007 D.** A contradicts the replacement marker. B confuses plan with apply. C assumes operational continuity without evidence. D correctly interprets -/+ as destroy then create. The opposite +/− ordering may appear with create-before-destroy.
+- **A008 A and C.** A associates the remote object with the declared address. B needlessly disrupts the network. C checks whether configuration matches the imported object. D hides observations rather than reconciling them. E confuses dependency metadata with resource state. Import support and ID format depend on the provider.
+- **A009 A.** A preserves serialization and accounts for state changes. B is unsafe while the lock owner is active. C disables protection. D creates competing state ownership. Locking does not prevent manual device changes.
+- **A010 C.** A requires separate CLI version constraints and installation controls. B is unrelated to dependency selection. C describes normal initialization; incompatible constraints or explicit upgrades require resolution. D belongs to state, not the dependency lock.
+
+References: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring ; https://developer.hashicorp.com/terraform/language/import ; https://developer.hashicorp.com/terraform/language/state/locking ; https://developer.hashicorp.com/terraform/language/files/dependency-lock
+
+Review status: authored and editorially checked; independent technical review pending. No provider execution claimed.
+
+## Legacy questions A011–A030
 
 | ID | Objective | Question | Answer and explanation |
 |---|---|---|---|
-| A006 | 1.2 | What does Terraform state associate with a resource address? | A managed remote object and tracked attributes; it is not merely a copy of HCL. |
-| A007 | 1.2 | A plan reports delete then create for an interface. What should the reviewer investigate? | Replacement and resulting disruption, including dependencies and provider schema; do not assume an in-place update. |
-| A008 | 1.2 | Why import an existing VLAN before managing it? | To associate the existing object with the Terraform resource address and avoid unintended duplicate creation; matching configuration is still needed. |
-| A009 | 1.2 | Two engineers apply against the same state concurrently. What protects state consistency? | A backend supporting state locking, plus serialized approved changes. Locking does not prevent unrelated out-of-band device edits. |
-| A010 | 1.2 | Why commit the provider dependency lock file? | It records selected provider versions and checksums, improving repeatability; it does not lock every external system version. |
 | A011 | 1.3 | Which HTTP method retrieves a RESTCONF resource without modifying it? | GET; use the advertised model path and appropriate Accept header. |
 | A012 | 1.3 | Which media type represents YANG-modeled JSON data? | application/yang-data+json, as defined for RESTCONF. |
 | A013 | 1.3 | A list key contains a slash. How should it appear in a RESTCONF resource identifier? | Percent-encode the slash within the key value; do not treat it as a path separator. |
