@@ -118,15 +118,62 @@ References: https://developer.hashicorp.com/terraform/language/modules/develop/r
 
 Review status: authored and editorially checked; independent technical review pending. No provider execution claimed.
 
-## Legacy questions A011–A030
+## RESTCONF scenario assessment (A011–A015)
+
+Assume RFC 8040 RESTCONF, JSON encoding per RFC 7951, and a server advertising the relevant model. HTTP exchanges are illustrative. Choose one answer unless specified.
+
+### A011 (1.3)
+A read-only inventory script must retrieve interface configuration without changing it. Which request is appropriate?
+- A. POST /restconf/data/ietf-interfaces:interfaces
+- B. PUT /restconf/data/ietf-interfaces:interfaces
+- C. GET /restconf/data/ietf-interfaces:interfaces
+- D. DELETE /restconf/data/ietf-interfaces:interfaces
+
+### A012 (1.3)
+A GET returns 406 Not Acceptable when the client sends Accept: application/xml. The server supports YANG JSON. Which header should the engineer change?
+- A. Accept: application/yang-data+json
+- B. Content-Type: application/yang-data+json
+- C. Authorization: application/json
+- D. Accept-Encoding: application/yang-data+json
+
+### A013 (1.3)
+The interface list key is GigabitEthernet1/0/2. Which resource path correctly identifies this single list entry?
+- A. /restconf/data/ietf-interfaces:interfaces/interface/GigabitEthernet1/0/2
+- B. /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1/0/2
+- C. /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1%252F0%252F2
+- D. /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1%2F0%2F2
+
+### A014 (1.3)
+A configured interface has a description, enabled flag and IPv4 address. The engineer wants to change only the description. Which TWO approaches avoid replacing the entire interface entry? Assume the description leaf exists and is writable.
+- A. PUT the interface entry with only its name and description.
+- B. PATCH the interface entry with a correctly encoded partial representation containing the key and new description.
+- C. PUT the description leaf resource with its correctly encoded new value.
+- D. DELETE the interface entry and POST a new entry containing only its description.
+- E. GET the interface with the desired description in the request body.
+
+### A015 (1.3)
+A server supporting strong ETags returns ETag: "v7" on GET. An approved PATCH uses If-Match: "v7" but receives 412 Precondition Failed. What should happen next?
+- A. Remove If-Match and repeat the same write.
+- B. Retrieve current state, reconcile the concurrent change, and obtain approval for a revised conditional write.
+- C. Replace If-Match with If-None-Match: "v7" and retry blindly.
+- D. Treat 412 as success because the server received the request.
+
+## Explained key: A011–A015
+
+- **A011 C.** A creates data; B replaces or creates the target; C retrieves data; D removes data. GET is the appropriate safe method.
+- **A012 A.** A negotiates the response representation. B describes a request body and does not fix response negotiation. C is not a credential. D negotiates content codings such as gzip, not media types.
+- **A013 D.** A uses the wrong list addressing syntax. B leaves reserved slashes unescaped. C double-encodes percent signs, changing the decoded key. D uses the list name, equals delimiter and individually percent-encoded key value.
+- **A014 B and C.** A replaces the entry and risks losing omitted configuration. B uses plain RESTCONF PATCH merge semantics. C replaces only the addressed leaf. D unnecessarily destroys configuration. E is not a configuration operation. Validate the actual model and read back all preserved attributes.
+- **A015 B.** A discards the concurrency guard. B preserves it while accounting for changed state. C reverses the condition without reconciliation. D misinterprets a failed precondition as success. ETag availability and granularity must be checked on the target server.
+
+References: RFC 8040 sections 3.5.3, 3.4.1, 4.3–4.6 and 5.2 (https://www.rfc-editor.org/rfc/rfc8040); RFC 7951 (https://www.rfc-editor.org/rfc/rfc7951); RFC 9110 conditional requests (https://www.rfc-editor.org/rfc/rfc9110).
+
+Review status: authored and editorially checked; independent technical review and live server verification pending.
+
+## Legacy questions A016–A030
 
 | ID | Objective | Question | Answer and explanation |
 |---|---|---|---|
-| A011 | 1.3 | Which HTTP method retrieves a RESTCONF resource without modifying it? | GET; use the advertised model path and appropriate Accept header. |
-| A012 | 1.3 | Which media type represents YANG-modeled JSON data? | application/yang-data+json, as defined for RESTCONF. |
-| A013 | 1.3 | A list key contains a slash. How should it appear in a RESTCONF resource identifier? | Percent-encode the slash within the key value; do not treat it as a path separator. |
-| A014 | 1.3 | Why prefer a narrowly scoped PATCH over replacing a parent container with PUT? | PATCH can modify selected data while preserving unrelated siblings; PUT replaces the target resource representation. |
-| A015 | 1.3 | A conditional write with a stale ETag returns 412. What next? | Re-read, reconcile and seek approval for a new plan. Blind retry defeats concurrency protection. |
 | A016 | 1.4 | A Python inventory loop silently catches every exception and returns an empty list. What is the risk? | Failed discovery is indistinguishable from zero devices, potentially causing destructive reconciliation. Fail closed. |
 | A017 | 1.4 | How can Python test whether 192.0.2.10 belongs to 192.0.2.0/24? | Use ip_address and ip_network from ipaddress with membership testing; avoid string-prefix matching. |
 | A018 | 1.4 | An ACL has a /24 deny before a /32 permit within that subnet. Which rule wins? | The earlier deny for matching traffic; ACL processing is first-match, not longest-prefix routing. |
