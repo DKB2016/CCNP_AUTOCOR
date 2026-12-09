@@ -1,4 +1,4 @@
-# Practice bank A: Network automation (30 original questions; mixed format during overhaul)
+# Practice bank A: Network automation (30 original questions; scenario-based overhaul)
 Closed-book first, then explain your reasoning aloud. One point per correct answer; no partial credit unless stated. These are original study questions, not actual Cisco exam items.
 
 ## Ansible scenario assessment (A001–A005)
@@ -170,24 +170,153 @@ References: RFC 8040 sections 3.5.3, 3.4.1, 4.3–4.6 and 5.2 (https://www.rfc-e
 
 Review status: authored and editorially checked; independent technical review and live server verification pending.
 
-## Legacy questions A016–A030
+## Python, automation design and controller API scenarios (A016–A030)
 
-| ID | Objective | Question | Answer and explanation |
-|---|---|---|---|
-| A016 | 1.4 | A Python inventory loop silently catches every exception and returns an empty list. What is the risk? | Failed discovery is indistinguishable from zero devices, potentially causing destructive reconciliation. Fail closed. |
-| A017 | 1.4 | How can Python test whether 192.0.2.10 belongs to 192.0.2.0/24? | Use ip_address and ip_network from ipaddress with membership testing; avoid string-prefix matching. |
-| A018 | 1.4 | An ACL has a /24 deny before a /32 permit within that subnet. Which rule wins? | The earlier deny for matching traffic; ACL processing is first-match, not longest-prefix routing. |
-| A019 | 1.4 | Why normalize interface names before comparing inventory? | Different representations may identify the same interface. Use platform-aware normalization, not arbitrary string truncation. |
-| A020 | 1.4 | How should a script verify an OSPF change? | Compare expected neighbors, state and routes against independent post-change observations; command success alone is insufficient. |
-| A021 | 1.5 | A team needs repeatable declarative changes across hundreds of switches. Why consider Ansible resource modules? | Structured intent, reusable inventory and convergence reduce custom orchestration burden; verify platform support first. |
-| A022 | 1.5 | When might a custom application be preferable to a low-code workflow? | When complex state, specialized validation or integration requirements exceed the workflow platform; weigh maintenance cost. |
-| A023 | 1.5 | A business requires auditable approval and reproducible plans. Which design property matters more than tool branding? | Versioned intent, reviewed plans, controlled deployment and independent evidence. |
-| A024 | 1.6 | What advantage does requests.Session provide over independent calls? | Connection pooling and persistent cookies/headers, useful for multi-step authentication; it does not refresh tokens automatically. |
-| A025 | 1.6 | A next-page URL points to a different host. What should the client do? | Reject or explicitly validate against an authorized origin before sending credentials, preventing token leakage. |
-| A026 | 1.6 | HTTP 429 includes Retry-After. How should the client respond? | Respect the delay within bounded retries and an overall deadline; avoid immediate retry storms. |
-| A027 | 1.6 | Catalyst Center token exchange succeeds but inventory returns 403. Why? | Authentication succeeded but authorization for the resource may be absent; check roles/scopes rather than endlessly refreshing. |
-| A028 | 1.6 | Why avoid automatically retrying every POST after a timeout? | The server may have applied the request before the response was lost. Reconcile state or use documented idempotency support. |
-| A029 | 1.6 | What distinguishes ACI class queries from managed-object queries? | Class queries retrieve instances of a class; MO queries address an object by distinguished name, optionally including related data. |
-| A030 | 1.6 | Why reject HTML when expecting a controller JSON inventory response? | A login page or proxy error may return HTTP 200; validate content and schema before treating it as successful discovery. |
+Assume Python 3.9+ and requests 2.x; controller examples are illustrative and release-specific permissions must be checked. Choose one answer unless TWO is specified.
+
+### A016 (1.4)
+A reconciliation job runs the following code. The inventory API times out. What is the safest correction?
+```python
+try:
+    observed = discover()
+except TimeoutError:
+    observed = []
+remove = intended - set(observed)
+```
+- A. Return an empty set instead.
+- B. Abort reconciliation on discovery failure and report incomplete evidence.
+- C. Retry deletion until successful.
+- D. Catch Exception instead.
+
+### A017 (1.4)
+Predict the output under Python 3.9+.
+```python
+from ipaddress import ip_address, ip_network
+n = ip_network('192.0.2.0/25')
+print(ip_address('192.0.2.127') in n, ip_address('192.0.2.128') in n)
+```
+- A. False False
+- B. True True
+- C. False True
+- D. True False
+
+### A018 (1.4)
+An ACL evaluator sorts rules by descending prefix length before matching. The configured order is deny 192.0.2.0/24, then permit 192.0.2.10/32. What correction models IOS ACL behavior for source 192.0.2.10?
+- A. Preserve configured sequence and stop at the first matching rule.
+- B. Sort by longest prefix and permit.
+- C. Evaluate all matches and prefer permit.
+- D. Ignore the deny because it overlaps a host rule.
+
+### A019 (1.4)
+What does this Python code print?
+```python
+ports = [{'name':'Gi1','up':True}, {'name':'Gi2','up':False}]
+print([p['name'] for p in ports if p.get('up', False)])
+```
+- A. ['Gi1', 'Gi2']
+- B. [True]
+- C. ['Gi1']
+- D. []
+
+### A020 (1.4)
+Before an OSPF change, the expected neighbor set is {'R2','R3'}. The configuration API returns success; a post-check reports {'R2','R4'}, both FULL. Which check detects the regression?
+- A. Compare only neighbor counts.
+- B. Compare only HTTP status.
+- C. Check whether any neighbor is FULL.
+- D. Compare expected and observed neighbor identities and required adjacency states.
+
+### A021 (1.5)
+A team manages 400 IOS XE switches with per-site VLAN intent. It requires repeatable changes and preservation of unrelated VLANs. Which approach best fits?
+- A. Ansible inventory and ios_vlans merged with independent post-checks.
+- B. Send a fixed full configuration to every device.
+- C. Use overridden with a partial VLAN list.
+- D. Run CLI commands manually on each switch.
+
+### A022 (1.5)
+A workflow must reconcile multiple paginated APIs, validate cross-system invariants and persist resumable transaction state. The available low-code platform cannot implement these requirements. What is the best design?
+- A. Ignore incomplete pages.
+- B. Use a custom tested service for reconciliation, optionally orchestrated by the workflow platform.
+- C. Replace all APIs with screen scraping.
+- D. Assume retries provide transaction atomicity.
+
+### A023 (1.5)
+A pipeline renders a change plan, receives approval, then renders again using a mutable inventory. Which control closes the approval gap?
+- A. Approve the branch name only.
+- B. Disable post-validation.
+- C. Store the approved artifact and digest, verify identity at deployment and recheck preconditions.
+- D. Always deploy the newest render without review.
+
+### A024 (1.6)
+A Python requests 2.x client uses Session, sets an Authorization header, then issues two GETs to the same HTTPS origin. Which TWO statements are correct?
+- A. The session can reuse pooled connections.
+- B. The session automatically refreshes expired OAuth tokens.
+- C. Session-level headers apply to requests unless overridden.
+- D. The session guarantees every GET returns 200.
+- E. The session disables TLS verification by default.
+
+### A025 (1.6)
+An authenticated inventory response contains next=https://other.example/page2. The approved controller origin is https://controller.example. The client explicitly attaches a bearer token to each request. What should it do?
+- A. Follow any HTTPS URL.
+- B. Strip TLS verification.
+- C. Send the token because the link came from JSON.
+- D. Reject the unexpected origin before issuing the request.
+
+### A026 (1.6)
+A read-only GET returns 429 with Retry-After: 15. The overall deadline has 40 seconds remaining. Which policy is appropriate?
+- A. Retry in a tight loop.
+- B. Wait at least 15 seconds, then retry within bounded attempts and the remaining deadline.
+- C. Treat the response as an empty inventory.
+- D. Immediately issue parallel requests.
+
+### A027 (1.6)
+A Catalyst Center token request succeeds. An inventory GET with that token returns 403. What should the engineer investigate first?
+- A. Authorization roles and endpoint permissions, including the error body.
+- B. Assume the controller is unreachable.
+- C. Disable certificate verification.
+- D. Repeatedly create tokens without inspecting permissions.
+
+### A028 (1.6)
+A POST creating a network device times out after the request was transmitted. The API does not document idempotency keys. What is the safest next step?
+- A. Retry indefinitely.
+- B. Assume creation failed.
+- C. Query by a documented unique identifier and reconcile before deciding whether to retry.
+- D. Send DELETE against every matching name.
+
+### A029 (1.6)
+An ACI APIC client needs the tenant named LAB, whose DN is uni/tn-LAB. Which request targets that managed object directly?
+- A. GET /api/class/fvTenant.json
+- B. GET /api/mo/uni/tn-LAB.json
+- C. POST /api/mo/uni/tn-LAB.json
+- D. GET /api/class/uni/tn-LAB.json
+
+### A030 (1.6)
+An inventory GET returns HTTP 200, Content-Type: text/html and a login form. The client expects JSON. Which TWO checks prevent treating this as successful discovery?
+- A. Check only status_code == 200.
+- B. Disable redirects and accept any body.
+- C. Validate the expected response media type and parse JSON safely.
+- D. Return [] on parsing failure.
+- E. Validate required schema fields and fail closed on mismatch.
+
+## Explained key: A016–A030
+
+- **A016: B.** A still represents failure as absence. B prevents an invalid change plan. C acts on unreliable data. D broadens the failure masking.
+- **A017: D.** A excludes a valid member; membership includes the broadcast address. B ignores the /25 boundary. C reverses the boundary. D matches the network range.
+- **A018: A.** A models ordered first-match evaluation. B confuses routing with ACLs. C invents permit precedence. D incorrectly discards an applicable rule.
+- **A019: C.** A ignores the filter. B returns the condition rather than the selected expression. C selects the name of the sole up port. D incorrectly rejects a true value.
+- **A020: D.** A misses substitutions. B proves only request success. C misses loss of R3. D detects missing and unexpected peers; use stable router IDs in production.
+- **A021: A.** A supports scoped declarative convergence. B ignores site differences. C risks deleting omitted VLANs. D does not meet repeatability at scale.
+- **A022: B.** A loses evidence. B addresses the stated capability gap while preserving orchestration. C introduces brittle interfaces. D confuses retries with transactions.
+- **A023: C.** A does not identify exact content. B removes evidence. C binds approval to the artifact and guards against stale state. D bypasses approval.
+- **A024: A and C.** A is a Session feature. B requires explicit token handling. C describes merged session defaults. D is not guaranteed. E is false; verification defaults to enabled.
+- **A025: D.** A ignores credential scope. B weakens authentication. C trusts unvalidated response data. D prevents cross-origin credential disclosure; validate scheme, host and effective port.
+- **A026: B.** A worsens throttling. B respects server guidance and the client budget. C confuses error with data. D increases load.
+- **A027: A.** A addresses a likely authorization failure without assuming the exact cause. B contradicts receipt of an HTTP response. C does not resolve permissions. D may not change authorization.
+- **A028: C.** A risks duplicate creation. B ignores ambiguous completion. C establishes observed state before retry. D risks deleting unrelated resources.
+- **A029: B.** A queries instances of a class. B addresses the known DN. C is a write-oriented request, not the required GET. D uses a DN where a class name is expected.
+- **A030: C and E.** A misses application errors. B does not validate the body. C checks representation. D hides failure. E checks semantic structure and prevents false empty inventory.
+
+References: https://docs.python.org/3/library/ipaddress.html ; https://docs.python.org/3/tutorial/datastructures.html ; https://requests.readthedocs.io/en/latest/user/advanced/ ; https://www.rfc-editor.org/rfc/rfc9110 ; https://developer.cisco.com/docs/apic-rest-api-configuration-guide/ ; https://developer.cisco.com/docs/dna-center/ ; https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html
+
+Status: authored rewrite; independent technical review and execution pending.
 
 Review target: 27/30 is a study benchmark only, not a predicted exam score. For every missed question, reproduce the relevant lab and write a counterexample. References: official AUTOCOR v2 blueprint; RFC 8040; Ansible network resource module documentation; Terraform state and dependency lock documentation.
