@@ -1,13 +1,68 @@
-# Practice bank A: Network automation (30 original short-answer questions)
+# Practice bank A: Network automation (30 original questions; mixed format during overhaul)
 Closed-book first, then explain your reasoning aloud. One point per correct answer; no partial credit unless stated. These are original study questions, not actual Cisco exam items.
+
+## Ansible scenario assessment (A001–A005)
+
+Choose one answer per question. Assume a supported cisco.ios release and successful connectivity for online operations. Answers follow the questions.
+
+### A001 (1.1)
+Existing VLANs: 10 SERVERS and 20 DATA.
+```yaml
+- cisco.ios.ios_vlans:
+    config:
+      - vlan_id: 20
+        name: USERS
+```
+What happens?
+A. VLAN 10 is removed and 20 renamed.
+B. VLAN 10 is preserved and 20 renamed.
+C. Missing state causes failure.
+D. Existing VLAN 20 cannot change.
+
+### A002 (1.1)
+CI must convert structured VLAN intent into IOS commands without connecting to a device. Which state?
+A. gathered
+B. parsed
+C. merged
+D. rendered
+
+### A003 (1.1)
+A shared switch contains user VLANs 20 and 30. An overridden task supplies only VLAN 20. What risk exists?
+A. VLAN 30 may be removed.
+B. Only VLAN 20 can change.
+C. The operation is read-only.
+D. Omitted VLANs are automatically restored.
+
+### A004 (1.1)
+Two consecutive identical configuration runs report changed=true, although the desired VLAN name is present. What should the engineer do?
+A. Set changed_when: false.
+B. Disable comparison.
+C. Inspect generated commands and actual configuration, correct matching or normalization, and retest.
+D. Declare convergence because the name matches.
+
+### A005 (1.1)
+Yesterday's running configuration is available, but the device is unreachable today. Which state converts the supplied CLI snapshot to structured VLAN data?
+A. gathered
+B. rendered
+C. replaced
+D. parsed
+
+## Explained key
+
+- **A001 B.** A is broad replacement behavior, not merge. B follows the default merged state. C is incorrect because state has a default. D confuses resource identity with matching attributes.
+- **A002 D.** A retrieves live state; B consumes CLI text; C applies intent; D generates CLI from structured intent offline.
+- **A003 A.** A identifies the destructive scope of overridden. B incorrectly narrows its scope; C is false because overridden configures the device; D invents automatic recovery. Reserved VLANs are outside this scenario.
+- **A004 C.** A masks reporting; B removes comparison; C diagnoses the actual convergence failure; D ignores repeated changes. Independently verify resulting state.
+- **A005 D.** A retrieves live data; B converts structured intent to CLI; C changes configuration; D parses supplied running_config. The snapshot cannot establish current device state.
+
+Reference: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html
+
+Status: authored rewrite; independent review pending.
+
+## Legacy questions A006–A030
 
 | ID | Objective | Question | Answer and explanation |
 |---|---|---|---|
-| A001 | 1.1 | An ios_vlans task uses merged with VLAN 47. VLAN 48 already exists. What happens to 48? | It is preserved; merged adds or updates specified resources rather than replacing the entire resource set. |
-| A002 | 1.1 | Which resource state produces CLI without connecting? | rendered; it transforms structured intent into platform commands. |
-| A003 | 1.1 | Why is overridden dangerous on a shared switch? | Unspecified resources can be removed; incomplete intent becomes destructive. |
-| A004 | 1.1 | How do you demonstrate idempotency after adding an interface address? | Run the same play again and require no change, then independently read the address. A successful first run alone proves neither. |
-| A005 | 1.1 | Which state converts supplied running configuration text into structured data? | parsed; gathered instead retrieves resource state from a device. |
 | A006 | 1.2 | What does Terraform state associate with a resource address? | A managed remote object and tracked attributes; it is not merely a copy of HCL. |
 | A007 | 1.2 | A plan reports delete then create for an interface. What should the reviewer investigate? | Replacement and resulting disruption, including dependencies and provider schema; do not assume an in-place update. |
 | A008 | 1.2 | Why import an existing VLAN before managing it? | To associate the existing object with the Terraform resource address and avoid unintended duplicate creation; matching configuration is still needed. |
