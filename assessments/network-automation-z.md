@@ -235,3 +235,83 @@ A. Apply the plan because the unchanged name guarantees continuity.
 B. Do not apply; restore the declared identifier to 210, inspect a new plan, and design a separate migration.
 C. Run terraform refresh to convert replacement into an in-place update.
 D. Add create_before_destroy and apply immediately; this guarantees no traffic loss.
+
+## Z010
+Refer to the exhibit. Python 3.12, Requests 2.32.x. A controller inventory API enforces uniqueness of serialNumber and provides an authoritative lookup by that field. The change window permits creation of exactly one record. The following trace is illustrative.
+
+```python
+payload = {"serialNumber": "LAB-001", "name": "EDGE1"}
+try:
+    response = session.post(url, json=payload, timeout=(3, 10))
+    response.raise_for_status()
+except requests.exceptions.ReadTimeout:
+    queue_for_retry(payload)
+```
+
+```text
+POST /devices
+Request body transmitted
+ReadTimeout: response not received within 10 seconds
+```
+
+The API does not document an idempotency key. Which change best addresses the uncertain outcome? (Choose one.)
+
+A. Retry POST immediately because ReadTimeout proves the server did not commit.
+B. Change the request to PUT on the collection URL without consulting its contract.
+C. Query the authoritative serial-number lookup, compare the returned record with intent, and retry only after confirming absence and applying the documented conflict-handling policy.
+D. Disable the read timeout so that every future request is guaranteed to succeed.
+
+## Z011
+Refer to the exhibit. Ansible core 2.19. A controller-side preflight utility returns zero for success, one for an existing reservation, and other nonzero values for errors. The reservation is a prerequisite for switch deployment.
+
+```yaml
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Reserve change slot
+      ansible.builtin.command: /opt/lab/reserve-slot
+      register: probe
+      changed_when: probe.rc == 0
+      failed_when: probe.rc != 0 and 'already exists' not in probe.stderr
+    - name: Authorize deployment
+      ansible.builtin.debug:
+        msg: Reservation accepted
+```
+
+Illustrative utility result:
+```json
+{"rc": 3, "stdout": "", "stderr": "permission denied: already exists check unavailable"}
+```
+
+Which replacement for failed_when rejects this error while accepting only the documented success and existing-reservation exit codes? (Choose one.)
+
+A. failed_when: probe.rc not in [0, 1]
+B. failed_when: probe.rc != 0 and probe.rc != 3
+C. failed_when: probe.stderr == ''
+D. failed_when: probe.rc == 1
+
+## Z012
+Refer to the exhibit. Ansible core 2.19. A controller-side validation utility reports failure either through a nonzero exit code or an ERROR marker in stdout. Both conditions independently prohibit deployment.
+
+```yaml
+- name: Validate generated ACL
+  ansible.builtin.command: /opt/lab/check-acl
+  register: result
+  changed_when: false
+  failed_when:
+    - result.rc != 0
+    - "'ERROR' in result.stdout"
+```
+
+Illustrative utility result:
+```json
+{"rc": 2, "stdout": "validation incomplete", "stderr": ""}
+```
+
+Which two statements are correct? (Choose two.)
+
+A. The current task fails because a list of conditions is evaluated with OR.
+B. The current task is not marked failed by these conditions.
+C. Removing changed_when makes the failure conditions use OR.
+D. Replacing the list with failed_when: result.rc != 0 or 'ERROR' in result.stdout enforces the stated policy.
+E. Setting ignore_errors: true enforces the stated policy.
