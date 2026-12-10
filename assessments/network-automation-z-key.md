@@ -52,3 +52,21 @@ A: the replacement marker and summary explicitly show destruction and creation. 
 
 Reference: https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle
 https://developer.hashicorp.com/terraform/cli/commands/plan
+
+## Z010 — C (1.6)
+
+A: ReadTimeout occurs while awaiting a response and cannot establish whether the server committed. B: PUT semantics depend on the documented resource URI; changing verbs arbitrarily is unsafe. C: Correct. Reconcile the stable identity and desired attributes before deciding whether another creation is necessary; handle a concurrent creation conflict according to the API contract. D: Waiting indefinitely cannot guarantee success and removes a useful bound.
+
+References: https://requests.readthedocs.io/en/latest/user/advanced/#timeouts ; https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
+
+## Z011 — A (1.1, 3.3)
+
+A: Correct. Only documented codes 0 and 1 are accepted, and code 3 fails regardless of diagnostic text. B: Explicitly accepts code 3 and rejects code 1. C: Tests empty diagnostics rather than the exit-code contract. D: Rejects the documented existing-reservation code while accepting code 3. The original substring condition accidentally accepts the supplied error; changed_when does not control failure.
+
+Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html#defining-failure
+
+## Z012 — B, D (1.1, 3.3)
+
+A: List entries are implicitly ANDed. B: Correct. The nonzero condition is true but the marker condition is false, so the conjunction is false. C: changed_when controls change reporting independently. D: Correct. A single expression with explicit OR fails on either signal. E: ignore_errors permits continuation after failure; it does not repair detection or enforce a deployment gate.
+
+Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html#defining-failure
