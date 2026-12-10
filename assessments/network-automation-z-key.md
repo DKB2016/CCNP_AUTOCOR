@@ -98,3 +98,7 @@ Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_c
 A: Both an omitted key and explicit false are falsey, so the second interface would be shut down; true also receives no command. B: The default True turns omitted intent into an unauthorized enable command. C: Correct. Membership distinguishes omission from presence; the Boolean selects shutdown or no shutdown only for present keys. D: Both Boolean values are non-None, so explicit false incorrectly enables the first interface. Expected command suffixes are shutdown, no additional command, and no shutdown respectively. No device execution is implied.
 
 Reference: https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict ; https://docs.python.org/3.12/library/stdtypes.html#truth-value-testing
+
+## Z019 — C, D (1.4, 3.3)
+
+A: Incorrect. The global observed union contains both IDs. B: Incorrect. Both unions are identical, so symmetric difference is also empty. C: Correct. The global aggregation discards router identity. D: Correct. For each router r, compute expected[r] - observed[r]; edge-a then reports 10.0.0.1 and edge-b reports no missing neighbors. E: Incorrect. Sorting cannot recover information discarded by union. Reference: https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset (retrieved 2026-12-10). Exhibit is synthetic; no device output is claimed.
