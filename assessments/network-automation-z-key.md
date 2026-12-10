@@ -70,3 +70,19 @@ Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_e
 A: List entries are implicitly ANDed. B: Correct. The nonzero condition is true but the marker condition is false, so the conjunction is false. C: changed_when controls change reporting independently. D: Correct. A single expression with explicit OR fails on either signal. E: ignore_errors permits continuation after failure; it does not repair detection or enforce a deployment gate.
 
 Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html#defining-failure
+
+## Z013 — B, D (1.1, 3.3)
+
+A: parsed does not retrieve live state. B: Correct; the archived native text is the parser input. C: rendered translates structured intent to native commands, not live discovery. D: Correct; freshness is a separate evidence property. E: changed_when affects change reporting, not input acquisition. Reference: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html
+
+## Z014 — A (1.6)
+
+A: Correct; the documented continuation pointer, not item count, defines completion. B: discards URL validation and mishandles null. C: contradicts the permitted empty intermediate page. D: risks repeated requests without advancing. Reference: https://requests.readthedocs.io/en/latest/user/quickstart/#json-response-content ; https://docs.python.org/3.12/library/urllib.parse.html#urllib.parse.urljoin . Pagination contract is fictional, not a Requests default.
+
+## Z015 — C (1.2)
+
+A: refresh reconciles tracked resources, not arbitrary unmanaged inventory. B: removes an unrelated binding and does not adopt VLAN 210. C: Correct; import binds the remote identity to the declared address; a subsequent plan reveals any configuration mismatch. D: disabling refresh does not turn creation into adoption. Reference: https://developer.hashicorp.com/terraform/cli/commands/import
+
+## Z016 — D (1.3, 3.6)
+
+A: wildcard checks existence rather than matching the previously read version. B: stale replacement can overwrite the concurrent enabled change. C: 412 indicates the precondition failed, not successful application. D: Correct; re-read, reconcile, and conditionally update only authorized intent. Reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1 ; https://www.rfc-editor.org/rfc/rfc8040.html#section-3.4.1 ; https://www.rfc-editor.org/rfc/rfc8072.html
