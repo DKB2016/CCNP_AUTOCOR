@@ -166,3 +166,72 @@ A. Set gather_facts: true.
 B. Add tags: [verify] to the assertion in verify.yml.
 C. Add run_once: true to the include.
 D. Add --check to the command without changing the playbook.
+
+## Z007
+Refer to the exhibit. Python 3.12. A change planner must maintain a separate command list for each switch.
+
+```python
+def plan(host, commands=[]):
+    commands.append(f"hostname {host}")
+    return {"host": host, "commands": commands}
+
+edge = plan("EDGE1")
+core = plan("CORE1")
+print(edge["commands"])
+```
+
+Which modification prevents commands from one switch leaking into another plan? (Choose one.)
+
+A. Return dict(host=host, commands=commands) instead.
+B. Replace append with commands.extend([f"hostname {host}"]).
+C. Change the default to None and initialize commands = [] inside the function when commands is None.
+D. Add commands = list(commands) immediately after append.
+
+## Z008
+Refer to the exhibit. Python 3.12. A controller inventory collector must reject conflicting records for the same stable device ID rather than silently overwrite them.
+
+```python
+pages = [
+    [{"id": 7, "name": "EDGE1"}],
+    [{"id": 7, "name": "EDGE2"}],
+]
+inventory = {}
+for page in pages:
+    for device in page:
+        inventory[device["id"]] = device
+print(inventory[7]["name"])
+```
+
+Which two statements are correct? (Choose two.)
+
+A. The printed name is EDGE2.
+B. Python raises KeyError on the second assignment.
+C. Using setdefault alone detects conflicting names.
+D. Checking whether the ID already exists and comparing its stored record before assignment can detect the conflict.
+E. Changing the outer loop to enumerate prevents overwrites.
+
+## Z009
+Refer to the exhibit. Terraform 1.5.7, illustrative provider schema. A production VLAN resource has an immutable identifier; no lifecycle overrides are configured.
+
+```hcl
+resource "example_vlan" "users" {
+  vlan_id = 220
+  name    = "USERS"
+}
+```
+
+Illustrative plan:
+```text
+-/+ resource "example_vlan" "users" {
+      ~ vlan_id = 210 -> 220 # forces replacement
+        name    = "USERS"
+    }
+Plan: 1 to add, 0 to change, 1 to destroy.
+```
+
+The engineer must preserve the existing VLAN until a separately approved migration. Which action meets that requirement? (Choose one.)
+
+A. Apply the plan because the unchanged name guarantees continuity.
+B. Do not apply; restore the declared identifier to 210, inspect a new plan, and design a separate migration.
+C. Run terraform refresh to convert replacement into an in-place update.
+D. Add create_before_destroy and apply immediately; this guarantees no traffic loss.
