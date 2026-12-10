@@ -62,131 +62,107 @@ D. The second run rolled back the first run.
 
 
 ## Z004
-Refer to the exhibit. (Choose one.)
+Refer to the exhibit. Ansible core 2.19, default handler settings, IOS XE 17.x. The switch remains reachable. The maintenance objective is to persist a VLAN only after its postcheck succeeds.
 
-A maintenance task uses `notify: save config` after changing a VLAN. The next task fails on the same host. No `force_handlers` setting is present. The handler uses `ios_config: {save_when: always}`. Which outcome is expected?
+```yaml
+- hosts: access
+  gather_facts: false
+  tasks:
+    - name: Configure VLAN
+      cisco.ios.ios_vlans:
+        config:
+          - vlan_id: 210
+            name: VOICE
+      notify: save config
+    - name: Verify upstream readiness
+      ansible.builtin.assert:
+        that: upstream_ready | bool
+  handlers:
+    - name: save config
+      cisco.ios.ios_config:
+        save_when: always
+```
 
-A. The handler normally does not run on that failed host.
-B. The handler runs immediately after notification.
-C. The failed task rolls back the VLAN.
-D. The handler runs because save_when overrides handler scheduling.
+Illustrative output:
+```text
+TASK [Configure VLAN]
+changed: [sw01]
+TASK [Verify upstream readiness]
+fatal: [sw01]: FAILED! => {"evaluated_to": false}
+```
+
+No other tasks save or roll back configuration. Which outcome should the engineer expect? (Choose one.)
+
+A. The VLAN change remains in running configuration; the notified handler is normally suppressed on sw01.
+B. Notification immediately saves the VLAN before the assertion executes.
+C. The failed assertion automatically restores the previous running configuration.
+D. The handler executes because save_when overrides failed-host handler suppression.
 
 
 ## Z005
-Refer to the exhibit. (Choose one.)
+Refer to the exhibit. Ansible core 2.19, linear strategy, six reachable switches. The change system requires exactly one ticket per maintenance window.
 
-A play has `serial: 2` and targets six switches. A task uses `run_once: true` to obtain a change ticket. All hosts succeed. How many times is the task executed?
+```yaml
+- hosts: access
+  gather_facts: false
+  serial: 2
+  tasks:
+    - name: Allocate change ticket
+      ansible.builtin.command:
+        cmd: /opt/change/bin/new-ticket
+      delegate_to: localhost
+      run_once: true
+      register: ticket
+    - name: Record ticket
+      ansible.builtin.debug:
+        var: ticket.stdout
+```
 
-A. One
-B. Six
-C. Three
-D. Two
+```ini
+[access]
+sw01
+sw02
+sw03
+sw04
+sw05
+sw06
+```
+
+Assume the fictional ticket utility creates a distinct ticket per invocation and all tasks succeed. Which modification reliably allocates one ticket before any switch batch starts? (Choose one.)
+
+A. Add throttle: 1 to the ticket task.
+B. Add delegate_facts: true to the ticket task.
+C. Move ticket allocation into a preceding localhost-only play and reference its registered result through hostvars['localhost'].
+D. Remove delegate_to while retaining run_once.
 
 
 ## Z006
-Refer to the exhibit. (Choose one.)
+Refer to the exhibit. Ansible core 2.19. The engineer wants the verification assertion to execute during a tagged run without selecting unrelated configuration tasks.
 
-An engineer runs `ansible-playbook site.yml --tags verify`. A dynamic `include_tasks: verify.yml` is tagged `verify`, but the included assertion has no tags. No apply option is configured. What happens?
+```yaml
+# site.yml
+- hosts: access
+  gather_facts: false
+  tasks:
+    - name: Load verification tasks
+      ansible.builtin.include_tasks: verify.yml
+      tags: [verify]
+```
 
-A. All included tasks inherit verify automatically.
-B. The include is selected but the untagged assertion is skipped.
-C. The include is skipped because it is dynamic.
-D. The assertion runs only if check mode is enabled.
+```yaml
+# verify.yml
+- name: Verify management reachability
+  ansible.builtin.assert:
+    that: management_reachable | bool
+```
 
+```bash
+ansible-playbook site.yml --tags verify
+```
 
-## Z007
-Refer to the exhibit. (Choose one.)
+Assume management_reachable is defined. Which change makes the assertion execute while retaining the dynamic include? (Choose one.)
 
-A Python 3.12 inventory script contains `def add(host, hosts=[]): hosts.append(host); return hosts`. It calls `a = add('sw1')` and then `b = add('sw2')`. What does `a` contain after both calls?
-
-A. ['sw1']
-B. ['sw2']
-C. []
-D. ['sw1', 'sw2']
-
-
-## Z008
-Refer to the exhibit. (Choose one.)
-
-A Python 3.12 REST inventory script executes `for device in payload['items']: inventory[device['id']] = device` against two pages. Page 1 contains ID 7 with name EDGE1; page 2 contains ID 7 with name EDGE2. No duplicate checks exist. What is the resulting value at key 7?
-
-A. The EDGE2 object
-B. A list of both objects
-C. The EDGE1 object
-D. A KeyError
-
-
-## Z009
-Refer to the exhibit. (Choose one.)
-
-A Terraform 1.5+ plan shows `-/+ resource "example_vlan" "users"` and `# forces replacement` next to an immutable attribute. The provider supports delete/create and no lifecycle overrides exist. What should the engineer infer?
-
-A. Terraform will update the resource in place.
-B. Terraform will only modify state.
-C. Terraform plans destruction followed by creation; assess outage before apply.
-D. Terraform has already deleted the resource.
-
-
-## Z010
-Refer to the exhibit. (Choose one.)
-
-A REST client sends a POST to create a network device. The connection times out after the request body is transmitted. The API has no documented idempotency key. Which action best avoids duplicate creation?
-
-A. Repeat POST immediately with a longer timeout.
-B. Query using the intended unique identifier and reconcile before deciding whether to retry.
-C. Assume timeout means the server rolled back.
-D. Send DELETE against the collection endpoint.
-
-## Z011
-
-Ansible core 2.19, linear strategy. A task registers `probe` and has `failed_when: probe.rc != 0 and 'already exists' not in probe.stderr`. The command returns rc=1 and stderr='permission denied'. What happens? (Choose one.)
-
-A. Task succeeds because rc is nonzero.
-B. Task fails.
-C. Task is skipped.
-D. Task retries automatically.
-
-## Z012
-
-Ansible core 2.19. A task has two failed_when list entries: `result.rc != 0` and `'ERROR' in result.stdout`. The result is rc=2, stdout='warning'. What is the task failure status under these conditions? (Choose one.)
-
-A. Failed because either condition suffices.
-B. Unreachable.
-C. Failed because stdout is nonempty.
-D. Not failed because the list uses implicit AND.
-
-## Z013
-
-Cisco IOS VLAN resource module. A saved native configuration contains VLAN 10 USERS. The live switch now has VLAN 10 STAFF. An offline runner passes the saved configuration as running_config with state: parsed. What should the returned parsed name be? (Choose one.)
-
-A. USERS.
-B. STAFF.
-C. Both names.
-D. No result until SSH succeeds.
-
-## Z014
-
-Python 3.12 requests 2.x. A controller returns HTTP 200 and JSON `{"items": [], "next": "/devices?page=2"}`. The documented contract says next=null terminates pagination. The client breaks when items is empty. Which correction is appropriate? (Choose one.)
-
-A. Treat every empty page as HTTP failure.
-B. Restart from page one.
-C. Follow the documented next pointer with origin and loop checks.
-D. Change GET to POST.
-
-## Z015
-
-Terraform 1.5+ with a configured provider. A VLAN exists remotely but is absent from state. Configuration declares it at `example_vlan.users`. A plan proposes creation. The provider supports import using ID 210. Which action adopts the existing object without intentionally creating another? (Choose one.)
-
-A. Run terraform apply twice.
-B. Import ID 210 to example_vlan.users, then inspect plan.
-C. Remove the resource from configuration.
-D. Run terraform state rm example_vlan.users.
-
-## Z016
-
-RESTCONF server supports strong ETags and conditional PATCH. GET returns ETag `"v7"`; another writer updates the resource to `"v8"`. Client sends PATCH with If-Match: "v7" and receives 412. What is the safest next step? (Choose one.)
-
-A. Remove If-Match and resend.
-B. Change PATCH to PUT with the old body.
-C. Treat 412 as success.
-D. Read fresh state and reconcile intended changes before a new conditional request.
+A. Set gather_facts: true.
+B. Add tags: [verify] to the assertion in verify.yml.
+C. Add run_once: true to the include.
+D. Add --check to the command without changing the playbook.
