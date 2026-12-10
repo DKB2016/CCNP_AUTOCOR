@@ -90,3 +90,7 @@
 
 - [x] Author standalone Lab 09 ISE pagination simulator with twelve tests and two guided challenges.
 - [ ] Execute exact source, challenge and break/fix; implement release-specific authenticated live fetch separately.
+
+## Bank Z quality reset
+
+Quality accepted: 0/300. Legacy banks retained, excluded from acceptance. Z001–Z003 authored, separate key committed; independent review and execution pending. Question commit 3a9795146dd9790b5450f109992244625c3762af; key commit fe5771e1646e4f63feec99d570ee5436a88cc02b. Remaining pilot: 27 questions. Remaining acceptance: 300 questions. No live validation claimed.
