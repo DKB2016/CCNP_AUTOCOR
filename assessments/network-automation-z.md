@@ -437,3 +437,55 @@ A. Repeat the same request with If-Match: * to bypass version comparison.
 B. Send a PUT containing the original GET body with the new description.
 C. Record success because the server received the patch.
 D. Retrieve fresh state and its validator, reassess the description change, and if still authorized submit a new conditional patch limited to that attribute.
+
+## Z017
+Refer to the exhibit. Ansible core 2.19, linear strategy. A maintenance pipeline invokes a playbook in check mode to preview an ACL deployment. The controller-side executable shown below reserves a change window in an external system whenever executed; it has no dry-run option.
+
+```yaml
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Reserve change window
+      ansible.builtin.command: /opt/lab/reserve-window ACL-210
+      check_mode: false
+      changed_when: false
+    - name: Display preview notice
+      ansible.builtin.debug:
+        msg: Preview complete
+```
+
+```bash
+ansible-playbook acl-preview.yml --check
+```
+
+The requirement is that preview runs never reserve a window, but ordinary runs still execute the reservation. Which two statements are correct? (Choose two.)
+
+A. The explicit check_mode setting permits the reservation command to execute during preview.
+B. changed_when: false prevents the external reservation from being created.
+C. Removing --check from the invocation makes the reservation read-only.
+D. Adding when: not ansible_check_mode to the reservation task prevents execution during preview.
+E. Adding register: reservation prevents execution during preview.
+
+## Z018
+Refer to the exhibit. Python 3.12. A network change planner consumes normalized interface records from a source of truth. The schema permits an omitted enabled field, which means leave administrative state unchanged; explicit false means shut down the interface. Input validation has already rejected non-Boolean values for this field.
+
+```python
+def plan(record):
+    commands = [f"interface {record['name']}"]
+    if record.get("enabled"):
+        commands.append("no shutdown")
+    return commands
+
+records = [
+    {"name": "GigabitEthernet1", "enabled": False},
+    {"name": "GigabitEthernet2"},
+    {"name": "GigabitEthernet3", "enabled": True},
+]
+```
+
+The planner must preserve the distinction between omitted and explicitly disabled interfaces. Which replacement for the if block satisfies all three records? (Choose one.)
+
+A. `if not record.get("enabled"): commands.append("shutdown")`
+B. `commands.append("no shutdown" if record.get("enabled", True) else "shutdown")`
+C. `if "enabled" in record: commands.append("no shutdown" if record["enabled"] else "shutdown")`
+D. `if record.get("enabled") is not None: commands.append("no shutdown")`
