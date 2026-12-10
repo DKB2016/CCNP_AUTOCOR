@@ -56,3 +56,39 @@ Reference: https://developer.hashicorp.com/terraform/language/meta-arguments/lif
 A: the first request may have succeeded. B: reconcile uncertain outcome through documented lookup; if lookup is inconclusive, stop rather than blindly retry. C: transport timeout does not prove rollback. D: destructive collection operation is unjustified.
 
 Reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
+
+## Z011 — B
+
+A: nonzero is not success here. B: both predicates are true. C: failed_when is not when. D: retries require separate configuration.
+
+Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html
+
+## Z012 — D
+
+A: list entries are ANDed. B: transport failure is not shown. C: nonempty stdout is not the predicate. D: second condition is false, so conjunction is false.
+
+Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html
+
+## Z013 — A
+
+A: parsing consumes supplied text. B: live state is not queried. C: no reconciliation occurs. D: parsed works offline.
+
+Reference: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html
+
+## Z014 — C
+
+A: empty page is allowed by the stated contract. B: restarting can loop. C: termination is based on next, with safety bounds. D: method change is unrelated.
+
+Reference: https://docs.python.org/3.12/library/urllib.parse.html
+
+## Z015 — B
+
+A: creation may conflict or duplicate. B: import associates the remote object with the address; subsequent plan reveals drift. C: does not adopt it. D: removes a binding, not adds one.
+
+Reference: https://developer.hashicorp.com/terraform/cli/commands/import
+
+## Z016 — D
+
+A: bypasses concurrency protection. B: can overwrite competing changes. C: precondition failed. D: refresh and reconcile before using a current validator.
+
+Reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1
