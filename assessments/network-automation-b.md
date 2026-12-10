@@ -1,14 +1,69 @@
 # Network Automation Practice Bank B
 
-Original short-answer exercises, not actual Cisco exam items. Answer before revealing the explanation. Objectives follow the official v2 blueprint.
+Original study exercises, not actual Cisco exam items. Answer before revealing the explanation. Objectives follow the official v2 blueprint.
+
+## Ansible execution and precedence (A031–A035)
+
+Assume ansible-core 2.19, ordinary role variables and the linear strategy unless explicitly changed. Select one answer per item.
+
+### A031 (1.1)
+A role defines vlan_name: USERS in defaults/main.yml. Inventory group_vars defines vlan_name: STAFF. The operator runs ansible-playbook site.yml -e vlan_name=VOICE. What value is used?
+A. USERS
+B. STAFF
+C. VOICE
+D. The play fails because three definitions exist.
+
+### A032 (1.1)
+A play targets ten switches with serial: 2 and strategy: linear. A configuration task is followed by a verification task. What is the normal execution order when all tasks succeed?
+A. Configure and verify the first two switches before starting the next batch.
+B. Configure all ten before verifying any.
+C. Run both tasks concurrently on each switch.
+D. Execute only on the first two switches.
+
+### A033 (1.1)
+A task returns changed=true and notifies a handler. A later task fails on the same host before handlers run. With default force_handlers behavior, what happens?
+A. The handler executes immediately on notification.
+B. The handler executes twice.
+C. Ansible automatically rolls back the changed task.
+D. The notified handler normally does not run on the failed host.
+
+### A034 (1.1)
+A role contains the following task:
+```yaml
+- ansible.builtin.include_tasks: configure.yml
+  when: enable_change | bool
+```
+enable_change is false at the inclusion point. What happens?
+A. The included tasks execute but cannot report changes.
+B. The dynamic include is skipped and its tasks are not executed.
+C. The file is statically imported and every task runs.
+D. The play fails because include_tasks cannot accept when.
+
+### A035 (1.1)
+An engineer runs a read-only diagnostic command using a module that does not support check mode. The playbook uses --check, but the diagnostic must execute. Which task keyword explicitly requests normal execution?
+A. check_mode: false
+B. changed_when: false
+C. ignore_errors: true
+D. diff: true
+
+## Explained key: A031–A035
+
+- **A031 C.** A is the role fallback; B overrides role defaults but loses to extra vars; C is the extra-var value; D is false because precedence resolves the definitions.
+- **A032 A.** A describes serial batching; B ignores the batch boundary; C contradicts linear task sequencing; D confuses batch size with host selection.
+- **A033 D.** A confuses notification with execution; B invents duplicate execution; C assumes nonexistent automatic rollback; D describes default failure behavior. force_handlers can alter this, subject to reachability.
+- **A034 B.** A invents check-mode semantics; B correctly describes a conditional dynamic include; C confuses include with import; D is false because conditional includes are supported.
+- **A035 A.** A overrides check mode for the task; B changes reporting only; C changes failure handling; D requests diff output. Use this override only after verifying the diagnostic is genuinely read-only.
+
+References: https://docs.ansible.com/ansible/core/2.19/reference_appendices/general_precedence.html ; https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_strategies.html ; https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html ; https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_conditionals.html ; https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_checkmode.html
+
+Status: authored; independent review and execution pending.
+
+## Legacy items A036–A060
+
+
 
 | ID | Objective | Question | Explained answer |
 |---|---|---|---|
-| A031 | 1.1 | A gathered VLAN has a name different from intent. Which state reads without changing it? | gathered; it retrieves structured resource configuration, unlike merged which can modify it. |
-| A032 | 1.1 | A role must remove one ACL entry but preserve other entries. Why avoid overridden? | Its scope may include other resources; use a narrowly scoped deletion supported by the module and review rendered commands. |
-| A033 | 1.1 | Why is a second changed=false result insufficient to prove correctness? | An incorrect desired state can converge too; compare independent operational and configuration invariants. |
-| A034 | 1.1 | An OSPF resource module is absent for the target release. What is a safe fallback? | Use reviewed platform-specific configuration with explicit pre/post checks and document the loss of structured resource semantics. |
-| A035 | 1.1 | What does parsed state consume? | Previously captured native configuration text; it converts it into structured data without connecting to a device. |
 | A036 | 1.2 | A VLAN exists before Terraform adoption. What must happen before managing it? | Import using the provider's documented ID and reconcile configuration with state before applying. |
 | A037 | 1.2 | Why protect a saved Terraform plan? | It may contain sensitive values and encodes a specific proposed change; restrict access and apply only the reviewed plan. |
 | A038 | 1.2 | A provider upgrade changes a resource schema. What should be reviewed? | Lockfile diff, migration notes, refreshed state and plan actions; version changes can alter behavior. |
