@@ -489,3 +489,23 @@ A. `if not record.get("enabled"): commands.append("shutdown")`
 B. `commands.append("no shutdown" if record.get("enabled", True) else "shutdown")`
 C. `if "enabled" in record: commands.append("no shutdown" if record["enabled"] else "shutdown")`
 D. `if record.get("enabled") is not None: commands.append("no shutdown")`
+
+## Z019
+Refer to the exhibit. Python 3.12. A change planner must detect missing OSPF neighbors on each router independently. Router IDs can repeat across isolated routing domains. All observations are complete.
+
+```python
+expected = {"edge-a": {"10.0.0.1", "10.0.0.2"},
+            "edge-b": {"10.0.0.1"}}
+observed = {"edge-a": {"10.0.0.2"},
+            "edge-b": {"10.0.0.1"}}
+missing = set().union(*expected.values()) - set().union(*observed.values())
+print(missing)
+```
+
+Which two statements explain the defect and its correction? (Choose two.)
+
+A. The output contains 10.0.0.1 because edge-a lacks it.
+B. Replacing subtraction with symmetric difference on the two global unions detects the missing adjacency.
+C. The output is an empty set because the observation on edge-b masks the missing adjacency on edge-a.
+D. Comparing expected and observed sets separately for each router preserves the required scope.
+E. Sorting both global unions before comparison restores router identity.
