@@ -315,3 +315,125 @@ B. The current task is not marked failed by these conditions.
 C. Removing changed_when makes the failure conditions use OR.
 D. Replacing the list with failed_when: result.rc != 0 or 'ERROR' in result.stdout enforces the stated policy.
 E. Setting ignore_errors: true enforces the stated policy.
+
+## Z013
+Refer to the exhibit. Ansible core 2.19, cisco.ios 11.x. A compliance pipeline runs on a controller with no device connectivity. The archived file was captured before a subsequent VLAN rename.
+
+```text
+! artifacts/sw01-vlans.cfg
+vlan 210
+ name VOICE
+```
+
+```yaml
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - cisco.ios.ios_vlans:
+        running_config: "{{ lookup('ansible.builtin.file', 'artifacts/sw01-vlans.cfg') }}"
+        state: parsed
+      register: audit
+    - ansible.builtin.debug:
+        var: audit.parsed
+```
+
+The current switch configuration is known independently to contain VLAN 210 named UC. The audit must certify current compliance, not historical compliance. Which two statements are correct? (Choose two.)
+
+A. The parsed result reflects UC because the resource module automatically retrieves current configuration.
+B. The parsed result reflects VOICE because the supplied file is the input.
+C. Changing state to rendered retrieves the current VLAN name without connectivity.
+D. A fresh authenticated collection is required before this evidence can certify current configuration.
+E. Setting changed_when: false causes the parser to refresh the archived file.
+
+## Z014
+Refer to the exhibit. Python 3.12, Requests 2.32.x. A fictional controller documents that next is either an origin-relative path or null. Empty intermediate pages are permitted. The collector already rejects repeated URLs and cross-origin redirects, and has a fixed request budget.
+
+```python
+url = "https://controller.example/devices?page=1"
+while url is not None:
+    page = checked_get(url).json()
+    if not page["items"]:
+        break
+    inventory.extend(page["items"])
+    url = checked_next(url, page["next"])
+```
+
+Illustrative responses:
+```json
+{"items": [], "next": "/devices?page=2"}
+```
+```json
+{"items": [{"id": "edge-01"}], "next": null}
+```
+
+Assume checked_next validates the documented path and returns None for null. Which modification preserves complete discovery without weakening the existing safeguards? (Choose one.)
+
+A. Remove the empty-items break and retain checked_next as the termination mechanism.
+B. Replace checked_next with unconditional string concatenation of the origin and next.
+C. Terminate when the number of returned items is below the requested page size.
+D. Retry the same URL whenever items is empty until a nonempty response arrives.
+
+## Z015
+Refer to the exhibit. Terraform 1.5.7, illustrative provider with documented import ID 210. An existing remote VLAN must be brought under management without creating a duplicate. The selected workspace and provider target have been verified.
+
+```hcl
+resource "example_vlan" "voice" {
+  vlan_id = 210
+  name    = "VOICE"
+}
+```
+
+Illustrative terminal output:
+```text
+$ terraform state list
+example_vlan.management
+$ terraform plan
+  # example_vlan.voice will be created
+  + resource "example_vlan" "voice" {
+      + vlan_id = 210
+      + name    = "VOICE"
+    }
+Plan: 1 to add, 0 to change, 0 to destroy.
+```
+
+Which action should precede any configuration apply? (Choose one.)
+
+A. Run terraform refresh and assume it discovers all unmanaged VLANs.
+B. Run terraform state rm example_vlan.management to release the existing VLAN ID.
+C. Run terraform import example_vlan.voice 210, then inspect a fresh plan for drift.
+D. Apply with -refresh=false to prevent the provider from detecting the duplicate.
+
+## Z016
+Refer to the exhibit. A RESTCONF server supports strong ETags and conditional YANG Patch. Two automation clients manage different attributes of the same interface. The following HTTP exchanges are illustrative; the server uses a resource-wide validator.
+
+```http
+GET /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1 HTTP/1.1
+Host: router.example
+Accept: application/yang-data+json
+
+HTTP/1.1 200 OK
+ETag: "v7"
+Content-Type: application/yang-data+json
+
+{"ietf-interfaces:interface":[{"name":"GigabitEthernet1","description":"OLD","enabled":true}]}
+```
+
+Another authorized client disables the interface, advancing the validator to v8. The first client submits:
+
+```http
+PATCH /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1 HTTP/1.1
+Host: router.example
+If-Match: "v7"
+Content-Type: application/yang-patch+json
+
+{"ietf-yang-patch:yang-patch":{"patch-id":"p1","edit":[{"edit-id":"e1","operation":"replace","target":"/description","value":{"ietf-interfaces:description":"UPLINK"}}]}}
+
+HTTP/1.1 412 Precondition Failed
+```
+
+The change authorization covers only the description. Which response preserves concurrent changes and the authorization boundary? (Choose one.)
+
+A. Repeat the same request with If-Match: * to bypass version comparison.
+B. Send a PUT containing the original GET body with the new description.
+C. Record success because the server received the patch.
+D. Retrieve fresh state and its validator, reassess the description change, and if still authorized submit a new conditional patch limited to that attribute.
