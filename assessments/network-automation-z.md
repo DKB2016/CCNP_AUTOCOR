@@ -579,3 +579,26 @@ B. Moving the rollback into always guarantees that the success task is skipped.
 C. Adding ignore_errors: true to the assertion preserves the required rollback behavior.
 D. Adding an ansible.builtin.fail task after the restore task inside rescue makes the recovered change fail the pipeline while always still executes.
 E. Setting changed_when: false on the restore task makes the original assertion failure propagate.
+
+## Z022
+
+Refer to the exhibit. Python 3.12. An ACL deployment service receives validated rules in ascending sequence order. Each rule is a dictionary containing an integer sequence and a string action. The approved baseline must remain unchanged in memory until the candidate passes review.
+
+```python
+baseline = [
+    {"seq": 10, "action": "permit"},
+    {"seq": 20, "action": "deny"},
+]
+candidate = baseline.copy()
+candidate[0]["action"] = "deny"
+candidate.append({"seq": 30, "action": "deny"})
+print(baseline)
+```
+
+Which two statements correctly describe the resulting state and a correction that isolates candidate edits for this schema? (Choose two.)
+
+A. The baseline now contains three rules.
+B. The baseline still contains two rules, but sequence 10 now has action deny.
+C. Replacing the copy with list(baseline) isolates the rule dictionaries.
+D. Replacing the copy with [rule.copy() for rule in baseline] isolates the rule dictionaries.
+E. Sorting candidate by sequence before editing prevents the baseline mutation.
