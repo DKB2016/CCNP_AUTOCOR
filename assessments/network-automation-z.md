@@ -662,3 +662,51 @@ B. Replace overlaps with allocation.subnet_of(candidate).
 C. Compare only candidate.network_address membership in allocation.
 D. Replace overlaps with candidate.subnet_of(allocation).
 E. Catch TypeError instead of ValueError.
+
+## Z025
+
+Refer to the exhibit. Terraform 1.9, built-in terraform_data resource used as an offline stand-in for a network provisioning object. Existing state contains two objects keyed by switch name. The engineer must rename the inventory key for the first switch without replacing its existing managed object; the second switch must remain untouched. No other inputs change.
+
+```hcl
+locals {
+  switches = {
+    access-a = "192.0.2.10"
+    access-b = "192.0.2.11"
+  }
+}
+resource "terraform_data" "switch" {
+  for_each = local.switches
+  input    = each.value
+}
+```
+
+After changing the key access-a to access-east, Terraform produces this illustrative plan excerpt:
+
+```text
+# terraform_data.switch["access-a"] will be destroyed
+# terraform_data.switch["access-east"] will be created
+Plan: 1 to add, 0 to change, 1 to destroy.
+```
+
+Which additional configuration achieves the requirement on the next plan? (Choose one.)
+
+A. Add lifecycle { create_before_destroy = true } to the resource.
+B. Add the following block:
+
+```hcl
+moved {
+  from = terraform_data.switch["access-a"]
+  to   = terraform_data.switch["access-east"]
+}
+```
+
+C. Add the following block:
+
+```hcl
+moved {
+  from = terraform_data.switch["access-east"]
+  to   = terraform_data.switch["access-a"]
+}
+```
+
+D. Add lifecycle { ignore_changes = [input] } to the resource.
