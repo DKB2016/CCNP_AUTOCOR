@@ -1050,3 +1050,346 @@ A. Divide the octet delta by elapsed seconds and display `12.5 Mb/s`.
 B. Convert the octet delta to bits but divide by the raw nanosecond delta, displaying `0.0000001 Mb/s`.
 C. Use the second counter reading, convert to bits, divide by elapsed seconds and display `820 Mb/s`.
 D. Convert the octet delta to bits, divide by elapsed seconds and by 1,000,000, and display `100 Mb/s`.
+
+## Z041
+
+Refer to the exhibit. cisco.ios 11.4.1 on IOS XE 17.15. The task owns VLAN 20 only; ordinary VLAN 30 carries an unrelated service. Neither VLAN is reserved.
+
+```yaml
+# Before: VLAN 20 DATA, VLAN 30 VOICE
+- cisco.ios.ios_vlans:
+    config:
+      - vlan_id: 20
+        name: USERS
+    state: overridden
+```
+
+Which change preserves VLAN 30 while making the requested change to VLAN 20? (Choose one.)
+
+A. Keep overridden and add check_mode: false.
+
+B. Change state to merged.
+
+C. Change state to rendered and deploy nothing.
+
+D. Set changed_when: false without changing state.
+
+## Z042
+
+Refer to the exhibit. Terraform 1.9. Two CI jobs manage the same backend and workspace. The backend supports state locking. Job A is still applying an approved change.
+
+```text
+job-A: terraform apply approved.tfplan
+job-A: example_vlan.users: Modifying...
+job-B: terraform plan
+Error: Error acquiring the state lock
+Lock Info:
+  Operation: OperationTypeApply
+  Who: runner-a
+  ID: 1728b4c0-0000-4000-8000-000000000001
+```
+
+Which action should job B take before making its own change? (Choose one.)
+
+A. Force-unlock the displayed ID and rerun plan.
+
+B. Run plan and apply with -lock=false.
+
+C. Copy the state into a separate workspace and apply to the same VLAN.
+
+D. Wait using a bounded -lock-timeout; generate and review a fresh plan after A releases the lock.
+
+## Z043
+
+Refer to the exhibit. Terraform 1.9. The registry offers provider releases 3.2.1 and 3.3.0. Both satisfy the requirement. The committed lock entry records 3.2.1 and a valid checksum for the runner platform.
+
+```hcl
+# main.tf
+terraform {
+  required_providers {
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.2"
+    }
+  }
+}
+# .terraform.lock.hcl (hashes omitted from exhibit)
+provider "registry.terraform.io/hashicorp/random" {
+  version     = "3.2.1"
+  constraints = "~> 3.2"
+}
+# CI command: terraform init
+```
+
+Which result should a clean checkout produce under normal initialization without -upgrade? (Choose one.)
+
+A. Select 3.3.0 because the registry has a newer compatible version.
+
+B. Install Terraform CLI version 3.2.1.
+
+C. Select provider 3.2.1 and verify its package against the recorded checksums.
+
+D. Read VLAN device state from the lock file.
+
+## Z044
+
+Refer to the exhibit. RFC 8040 RESTCONF. The server supports only YANG JSON for this resource. Authentication and TLS succeed. The HTTP exchange is illustrative.
+
+```http
+GET /restconf/data/ietf-interfaces:interfaces HTTP/1.1
+Host: router.example
+Accept: application/xml
+
+HTTP/1.1 406 Not Acceptable
+Content-Length: 0
+```
+
+Which change corrects response representation negotiation without turning the request into a write? (Choose one.)
+
+A. Set Accept: application/yang-data+json.
+
+B. Set Content-Type: application/yang-data+json but retain the current Accept.
+
+C. Set Accept-Encoding: application/yang-data+json.
+
+D. Change GET to PUT and retain the Accept header.
+
+## Z045
+
+Refer to the exhibit. RFC 8040 plain PATCH and RFC 7951 JSON supported. The interface description is writable and no concurrent change occurs. Each option is a separate proposed transaction, with appropriate YANG JSON Content-Type for writes.
+
+```json
+{
+  "ietf-interfaces:interface": [
+    {
+      "name": "GigabitEthernet1",
+      "description": "OLD",
+      "type": "iana-if-type:ethernetCsmacd",
+      "enabled": true
+    }
+  ]
+}
+```
+
+Which two transactions change only the description to CORE without replacing the entire interface entry? (Choose two.)
+
+A. PUT /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1 with only name and description.
+
+B. PATCH /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1 with {"ietf-interfaces:interface":[{"name":"GigabitEthernet1","description":"CORE"}]}.
+
+C. DELETE the interface entry, then recreate it with the new description.
+
+D. GET the interface entry with a JSON body containing the new description.
+
+E. PUT /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1/description with {"ietf-interfaces:description":"CORE"}.
+
+## Z046
+
+Refer to the exhibit. Python 3.12. A simplified IPv4 standard ACL evaluator models IOS ordered first-match behavior. The rules contain contiguous masks, no other match conditions, and an implicit deny.
+
+```python
+from ipaddress import ip_address, ip_network
+
+rules = [(10, "deny", "192.0.2.0/24"),
+         (20, "permit", "192.0.2.10/32")]
+def evaluate(source):
+    for seq, action, prefix in sorted(
+            rules, key=lambda r: ip_network(r[2]).prefixlen,
+            reverse=True):
+        if ip_address(source) in ip_network(prefix):
+            return action
+    return "deny"
+
+print(evaluate("192.0.2.10"))
+```
+
+Which change makes this evaluator produce the correct decision for the exhibit and preserve configured ACL order? (Choose one.)
+
+A. Keep the sort and change the default action to permit.
+
+B. Evaluate every rule and prefer permit whenever any rule matches.
+
+C. Sort by sequence descending and return the first match.
+
+D. Sort by sequence ascending and return the first match.
+
+## Z047
+
+Refer to the exhibit. Python 3.12, Requests 2.32. An authorized HTTPS inventory endpoint returns complete non-streaming responses. No custom auth adapter, retry handler or token refresh callback is installed.
+
+```python
+import requests
+
+with requests.Session() as s:
+    s.headers.update({"Authorization": "Bearer " + token})
+    a = s.get("https://controller.example/api/devices", timeout=5)
+    b = s.get("https://controller.example/api/sites", timeout=5)
+    a.raise_for_status()
+    b.raise_for_status()
+```
+
+Which two statements describe the session behavior? (Choose two.)
+
+A. The session can reuse a connection to the same origin.
+
+B. A 401 response automatically obtains a new bearer token.
+
+C. The Authorization header is included in both requests unless overridden.
+
+D. Creating a session makes HTTP error responses impossible.
+
+E. TLS certificate verification is disabled by default.
+
+## Z048
+
+Refer to the exhibit. Python 3.12, Requests 2.32. The client is authorized only for https://controller.example:443. Redirects are disabled and token forwarding to any other origin is forbidden. The response body is untrusted.
+
+```python
+import requests
+
+url = "https://controller.example/api/devices"
+while url:
+    r = requests.get(url, headers={"Authorization": f"Bearer {token}"},
+                     timeout=5, allow_redirects=False)
+    r.raise_for_status()
+    page = r.json()
+    process(page["results"])
+    url = page["next"]
+
+# Example page["next"]:
+# https://controller.example.attacker.example/api/devices?page=2
+```
+
+Which guard prevents the next request from disclosing the credential while allowing valid same-origin pagination? (Choose one.)
+
+A. Require url.startswith('https://controller.example').
+
+B. Resolve relative links against the approved origin, parse the URL, reject userinfo and compare HTTPS scheme, normalized host and effective port against the approved origin before each request.
+
+C. Require only the https scheme.
+
+D. Check that the response contains a nonempty results array.
+
+## Z049
+
+Refer to the exhibit. Git 2.43. Clean working tree; feature has three commits not present on main, with no merge conflicts. The team wants one reviewed commit on main without recording the feature branch as a merge parent.
+
+```text
+$ git switch main
+$ git log --oneline --graph --all
+* c3c3333 (feature) fix VLAN schema
+* b2b2222 add VLAN validation
+* a1a1111 add VLAN intent
+* 1111111 (HEAD -> main) baseline
+```
+
+Which operation produces the desired history? (Choose one.)
+
+A. git merge --no-ff feature
+
+B. git cherry-pick a1a1111 b2b2222 c3c3333
+
+C. git merge --squash feature; review the staged diff, then git commit
+
+D. git merge --ff-only feature
+
+## Z050
+
+Refer to the exhibit. Git 2.43. The fix commit is independent of the preceding development changes and applies cleanly to release. Both branches have a common baseline. The current branch is release with a clean tree.
+
+```text
+$ git log --oneline development
+f00d123 fix inventory timeout
+ab12000 add experimental controller
+e120000 baseline
+$ git log --oneline release
+c120000 release metadata
+e120000 baseline
+```
+
+Which action brings only the timeout fix onto release as a new commit? (Choose one.)
+
+A. git merge development
+
+B. git reset --hard development
+
+C. git checkout development
+
+D. git cherry-pick f00d123
+
+## Z051
+
+Refer to the exhibit. Git 2.43. Local feature branch, no push and no uncommitted changes. The last commit modifies only vlans.yml. The engineer wants to amend the contents before creating a replacement commit, retaining the changes staged.
+
+```text
+$ git log --oneline -2
+a120001 (HEAD -> vlan-intent) add VLAN 210
+a120000 baseline
+$ git status --short
+# no output
+$ git show --stat HEAD
+ vlans.yml | 2 ++
+```
+
+Which command moves HEAD to the baseline while leaving the last commit's changes staged? (Choose one.)
+
+A. git reset --soft HEAD~1
+
+B. git reset --mixed HEAD~1
+
+C. git reset --hard HEAD~1
+
+D. git revert --no-edit HEAD
+
+## Z052
+
+Refer to the exhibit. Git 2.43. Main has already been pushed and colleagues have based work on it. The tip introduces an incorrect VLAN intent. No later commit depends on that change. The team prohibits rewriting shared history.
+
+```text
+$ git log --oneline -2
+b120001 (HEAD -> main, origin/main) change voice VLAN to 999
+b120000 approved voice VLAN 30
+$ git status --short
+# no output
+```
+
+Which action restores the prior intent while preserving the shared commit history? (Choose one.)
+
+A. git reset --hard HEAD~1; git push --force
+
+B. git reset --soft HEAD~1; git push
+
+C. git revert --no-edit b120001; review and push the new commit
+
+D. git checkout b120000; git push origin main
+
+## Z053
+
+Refer to the exhibit. Docker Compose v2.30. The API exits if Redis is not ready at startup. Both services use the default Compose network. Redis can take several seconds to accept commands; the redis image includes redis-cli.
+
+```yaml
+services:
+  cache:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 1s
+      retries: 15
+  api:
+    image: lab-api:1.0
+    environment:
+      REDIS_HOST: cache
+    depends_on:
+      - cache
+```
+
+Which replacement of the API depends_on field requires Compose to wait for the cache health check before starting the API? (Choose one.)
+
+A. depends_on: {cache: {condition: service_started}}
+
+B. depends_on: {cache: {condition: service_healthy}}
+
+C. depends_on: {cache: {condition: service_completed_successfully}}
+
+D. Remove depends_on and add restart: unless-stopped to cache.
