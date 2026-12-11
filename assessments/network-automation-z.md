@@ -509,3 +509,36 @@ B. Replacing subtraction with symmetric difference on the two global unions dete
 C. The output is an empty set because the observation on edge-b masks the missing adjacency on edge-a.
 D. Comparing expected and observed sets separately for each router preserves the required scope.
 E. Sorting both global unions before comparison restores router identity.
+
+## Z020
+Refer to the exhibit. Python 3.12. A read-only predeployment collector checks ACL presence on three switches concurrently. A failed collection must be reported against its own switch and must prevent deployment. The collector returns a Boolean or raises TimeoutError; all other exceptions must propagate.
+
+```python
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+devices = ["access-01", "access-02", "access-03"]
+results = {}
+with ThreadPoolExecutor(max_workers=3) as pool:
+    pending = {pool.submit(check_acl, host): host for host in devices}
+    for host, future in zip(devices, as_completed(pending)):
+        try:
+            results[host] = future.result()
+        except TimeoutError:
+            results[host] = False
+deploy_allowed = all(results.values())
+```
+
+Illustrative completion trace (in yield order):
+
+```text
+access-03: True
+access-01: TimeoutError
+access-02: True
+```
+
+Which modification preserves concurrent collection, correct device attribution and the failure gate? (Choose one.)
+
+A. Replace the loop header with `for future in as_completed(pending):` and set `host = pending[future]` before the try block.
+B. Sort devices alphabetically before submitting the futures.
+C. Replace future.result() with future.done() and remove the exception handler.
+D. Skip timed-out futures and retain all(results.values()) as the only deployment gate.
