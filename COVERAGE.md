@@ -89,3 +89,19 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-11: Bank Z026–Z040 convert existing sources across Network Automation (1.1, 1.2, 1.3), Infrastructure as Code (2.1.c, 2.3.c, 2.5, 2.7) and Operations (3.1, 3.2, 3.4, 3.5, 3.6). The [Bank Z key](assessments/network-automation-z-key.md#z026--c-13) records the source and objective for each item. Author-reviewed and checked offline where applicable. Independent review and live execution pending. Quality accepted 0/300.
 
 2026-12-11: Z041–Z053 authored conversions: Z041 ← A003 (1.1); Z042 ← A009 (1.2); Z043 ← A010 (1.2); Z044 ← A012 (1.3); Z045 ← A014 (1.3); Z046 ← A018 (1.4); Z047 ← A024 (1.6); Z048 ← A025 (1.6); Z049 ← A091 (2.1.a); Z050 ← A094 (2.1.b); Z051 ← A096 (2.1.c); Z052 ← A100 (2.1.e); Z053 ← A114 (2.5). Cisco AUTOCOR v2 official PDF rechecked (120 minutes; 30/30/20/20). Source existence, duplicate source IDs, exhibit labels and key option counts checked programmatically during assembly. Independent review and runtime evidence pending; no objective promotion.
+
+## Network Automation assessment depth (2026-12-11)
+
+The following counts use the primary objective of each Bank Z item. Cross-objective questions are counted once. The blueprint does not assign weights to individual objectives. [Cisco AUTOCOR v2 blueprint](https://learningcontent.cisco.com/documents/marketing/exam-topics/350-901-AUTOCOR-v2.0-7-9-2025.pdf)
+
+| Objective | Before | After | What the exhibits ask learners to do |
+|---|---:|---:|---|
+| 1.1 Ansible | 13 | 16 | Choose resource ownership and execution boundaries. Trace handlers, batches and failure gates. Validate interface addressing, OSPF behavior and ACL attachment. |
+| 1.2 Terraform | 7 | 11 | Interpret drift, replacement and adoption. Diagnose locking, partial applies and computed fields. Review an exact saved plan and Cisco IOS XE provider configuration. |
+| 1.3 RESTCONF | 5 | 7 | Select representation and URI encoding. Distinguish retrieval and writes, merge and replacement, and conditional updates. Separate configured and operational state and handle unsupported query features. |
+| 1.4 Python | 9 | 11 | Trace intent validation, identity, concurrency and isolation. Normalize discovered state and enforce template input contracts. |
+| 1.5 Automation approaches | 0 | 4 | Evaluate low-code fit, transactional workflows, platform adapters and ownership of existing state. |
+| 1.6 REST API consumers | 4 | 18 | Interpret authentication, retries, task status and pagination. Apply the behavior to ACI APIC, Meraki, Catalyst Center, Catalyst SD-WAN, ISE and Webex. |
+| **Network Automation** | **38** | **67** | **All six objectives have direct exhibit practice.** |
+
+Author and spot-review evidence supports practice coverage. Independent acceptance and live execution remain pending. The long-term authored target is 90 Network Automation questions.

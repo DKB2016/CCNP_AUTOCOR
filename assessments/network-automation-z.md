@@ -1,25 +1,41 @@
 # Bank Z — exhibit-driven assessment pilot
 
-Original questions; illustrative exhibits. Ansible core 2.19, Cisco IOS resource module documented defaults. Choose one unless specified. Answers in separate key.
+Exhibit-driven AUTOCOR practice with illustrative inputs and output. Use the versions and assumptions in each question. [Open the answer key](network-automation-z-key.md) after answering.
 
 ## Z001
-Refer to the exhibit.
+
+Refer to the exhibit. Assume ansible-core 2.19, cisco.ios 11.4.1, and IOS XE 17.15. The switch is in the `access` inventory group. The role is executed by `site.yml`. No other variables or tasks affect these VLANs.
+
 ```yaml
-# role defaults
+# roles/vlans/defaults/main.yml
 vlan_id: 100
 vlan_name: USERS
+```
+
+```yaml
 # group_vars/access.yml
 vlan_id: 200
 vlan_name: STAFF
+```
+
+```yaml
 # host_vars/sw01.yml
 vlan_name: ENGINEERING
-# task
+```
+
+```yaml
+# roles/vlans/tasks/main.yml
 - cisco.ios.ios_vlans:
     config:
       - vlan_id: '{{ vlan_id }}'
         name: '{{ vlan_name }}'
 ```
-Command: `ansible-playbook site.yml -e vlan_id=300 --limit sw01`. Existing VLANs: 100 USERS, 200 STAFF, 300 LEGACY, 400 MGMT. Which two outcomes occur? (Choose two.)
+
+```console
+$ ansible-playbook site.yml -e '{"vlan_id": 300}' --limit sw01
+```
+
+Existing VLANs are 100 USERS, 200 STAFF, 300 LEGACY, and 400 MGMT. Which two outcomes occur? (Choose two.)
 
 A. VLAN 200 becomes ENGINEERING.
 B. VLAN 300 becomes ENGINEERING.
@@ -29,16 +45,25 @@ E. Unrelated VLANs remain unchanged.
 F. Missing state causes failure.
 
 ## Z002
-Refer to the exhibit.
+
+Refer to the exhibit. Assume ansible-core 2.19 and cisco.ios 11.4.1. The controller needs the IOS interface addressing commands for a change proposal while the switch is unreachable.
+
 ```yaml
-- cisco.ios.ios_vlans:
-    config:
-      - vlan_id: 210
-        name: VOICE
-    state: rendered
-  register: result
+# preview.yml
+- hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - cisco.ios.ios_l3_interfaces:
+        config:
+          - name: GigabitEthernet0/0/0
+            ipv4:
+              - address: 192.0.2.2/30
+        state: rendered
+      register: result
 ```
-The controller cannot reach the switch. The engineer needs a command preview without connecting. Which result should be consumed? (Choose one.)
+
+Which registered field contains the command preview? (Choose one.)
 
 A. result.gathered
 B. result.parsed
@@ -46,14 +71,29 @@ C. result.rendered
 D. result.after
 
 ## Z003
-Refer to the exhibit.
+
+Refer to the exhibit. Assume ansible-core 2.19, cisco.ios 11.4.1 and IOS XE 17.15. The interface must be able to forward traffic after the change.
+
 ```yaml
+# tasks/uplink.yml
 - cisco.ios.ios_config:
     parents: interface GigabitEthernet1/0/1
     lines:
       - description UPLINK
 ```
-Run 1: changed=true. Run 2: changed=false. Independent verification: Gi1/0/1 is administratively down. The intended uplink must forward traffic. Which conclusion is supported? (Choose one.)
+
+The two successful runs report `changed=true` and then `changed=false`. No other actor edits the interface between the runs and the postcheck. An independent postcheck returns the following illustrative output.
+
+```text
+sw01# show running-config interface GigabitEthernet1/0/1
+interface GigabitEthernet1/0/1
+ description UPLINK
+ shutdown
+sw01# show interfaces GigabitEthernet1/0/1
+GigabitEthernet1/0/1 is administratively down, line protocol is down (disabled)
+```
+
+Which conclusion is supported? (Choose one.)
 
 A. Description converged, but operational intent remains unmet.
 B. The second run proves the uplink is operational.
@@ -317,33 +357,36 @@ D. Replacing the list with failed_when: result.rc != 0 or 'ERROR' in result.stdo
 E. Setting ignore_errors: true enforces the stated policy.
 
 ## Z013
-Refer to the exhibit. Ansible core 2.19, cisco.ios 11.x. A compliance pipeline runs on a controller with no device connectivity. The archived file was captured before a subsequent VLAN rename.
+
+Refer to the exhibit. Assume ansible-core 2.19, cisco.ios 11.4.1, and IOS XE 17.15. A compliance pipeline runs on an isolated controller. The interface excerpt was captured before a subsequent OSPF area change.
 
 ```text
-! artifacts/sw01-vlans.cfg
-vlan 210
- name VOICE
+! artifacts/r01-interfaces.cfg
+interface GigabitEthernet0/0/0
+ ip ospf 10 area 30
 ```
 
 ```yaml
+# audit.yml
 - hosts: localhost
+  connection: local
   gather_facts: false
   tasks:
-    - cisco.ios.ios_vlans:
-        running_config: "{{ lookup('ansible.builtin.file', 'artifacts/sw01-vlans.cfg') }}"
+    - cisco.ios.ios_ospf_interfaces:
+        running_config: "{{ lookup('ansible.builtin.file', 'artifacts/r01-interfaces.cfg') }}"
         state: parsed
       register: audit
     - ansible.builtin.debug:
         var: audit.parsed
 ```
 
-The current switch configuration is known independently to contain VLAN 210 named UC. The audit must certify current compliance, not historical compliance. Which two statements are correct? (Choose two.)
+An operator independently reports that the interface is now in area 40 for process 10. The audit gate requires a fresh authenticated configuration snapshot as input. Which two statements are correct? (Choose two.)
 
-A. The parsed result reflects UC because the resource module automatically retrieves current configuration.
-B. The parsed result reflects VOICE because the supplied file is the input.
-C. Changing state to rendered retrieves the current VLAN name without connectivity.
-D. A fresh authenticated collection is required before this evidence can certify current configuration.
-E. Setting changed_when: false causes the parser to refresh the archived file.
+A. The parsed result reflects area 40 because the module retrieves current configuration.
+B. The parsed result reflects area 30 because the supplied file is the parser input.
+C. Changing to `state: rendered` retrieves the current area without connectivity.
+D. The audit gate needs a newly collected, authenticated snapshot before using parser output to certify current configuration.
+E. Setting `changed_when: false` causes the parser to refresh the archived file.
 
 ## Z014
 Refer to the exhibit. Python 3.12, Requests 2.32.x. A fictional controller documents that next is either an origin-relative path or null. Empty intermediate pages are permitted. The collector already rejects repeated URLs and cross-origin redirects, and has a fixed request budget.
@@ -404,7 +447,7 @@ C. Run terraform import example_vlan.voice 210, then inspect a fresh plan for dr
 D. Apply with -refresh=false to prevent the provider from detecting the duplicate.
 
 ## Z016
-Refer to the exhibit. A RESTCONF server supports strong ETags and conditional YANG Patch. Two automation clients manage different attributes of the same interface. The following HTTP exchanges are illustrative; the server uses a resource-wide validator.
+Refer to the exhibit. An RFC 8040 and RFC 8072 RESTCONF server supports strong ETags and conditional YANG Patch. Two automation clients manage different attributes of the same interface. The following HTTP exchanges are illustrative; the server uses a resource-wide validator.
 
 ```http
 GET /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1 HTTP/1.1
@@ -415,7 +458,7 @@ HTTP/1.1 200 OK
 ETag: "v7"
 Content-Type: application/yang-data+json
 
-{"ietf-interfaces:interface":[{"name":"GigabitEthernet1","description":"OLD","enabled":true}]}
+{"ietf-interfaces:interface":[{"name":"GigabitEthernet1","description":"OLD","type":"iana-if-type:ethernetCsmacd","enabled":true}]}
 ```
 
 Another authorized client disables the interface, advancing the validator to v8. The first client submits:
@@ -431,7 +474,7 @@ Content-Type: application/yang-patch+json
 HTTP/1.1 412 Precondition Failed
 ```
 
-The change authorization covers only the description. Which response preserves concurrent changes and the authorization boundary? (Choose one.)
+The change authorizes only the description. The deployment gate requires review of the current representation and a match on its exact strong ETag. Which response satisfies both requirements? (Choose one.)
 
 A. Repeat the same request with If-Match: * to bypass version comparison.
 B. Send a PUT containing the original GET body with the new description.
@@ -605,7 +648,7 @@ E. Sorting candidate by sequence before editing prevents the baseline mutation.
 
 ## Z023
 
-Refer to the exhibit. Python 3.12. A source-of-truth export contains IPv4 interface assignments for two routed switch ports. The deployment gate must preserve each assigned host address, reject malformed input, and reject overlapping connected networks within the same VRF. Overlap across different VRFs is permitted.
+Refer to the exhibit. Python 3.12. A source-of-truth export contains IPv4 interface assignments for three routed switch ports. The deployment gate must preserve each assigned host address, reject malformed input, and reject overlapping connected networks within the same VRF. Overlap across different VRFs is permitted.
 
 ```python
 from ipaddress import ip_network
@@ -628,12 +671,12 @@ Which modification satisfies the gate and preserves the intended address in the 
 
 A. Set strict=False on ip_network and print net.network_address.
 B. Replace ip_network with ip_address(cidr) and compare address equality.
-C. Parse each CIDR with ip_interface(cidr), use its network attribute for the existing overlap check, and print the interface object instead of net.
-D. Parse with ip_interface(cidr), but maintain a single global list of networks regardless of VRF.
+C. Parse each CIDR with IPv4Interface(cidr), use its network attribute for the existing overlap check, and print the interface object instead of net.
+D. Parse with IPv4Interface(cidr), but maintain a single global list of networks regardless of VRF.
 
 ## Z024
 
-Refer to the exhibit. Python 3.12. An ACL preflight service accepts only canonical IPv4 network prefixes, not interface addresses. The approved allocation is 198.51.100.0/25. A requested prefix must be entirely contained within that allocation; malformed or noncanonical input must be rejected before any device operation.
+Refer to the exhibit. Python 3.12. An ACL preflight service accepts only canonical IPv4 network prefixes, not interface addresses. An upstream syntax check already requires dotted-quad IPv4 followed by a decimal prefix length. The approved allocation is 198.51.100.0/25. A requested prefix must be entirely contained within that allocation; malformed or noncanonical input must be rejected before any device operation.
 
 ```python
 from ipaddress import IPv4Network
@@ -1008,7 +1051,7 @@ Refer to the exhibit. A webhook adapter runs Python 3.12 and uses a durable inci
 14:03:14.000 receiver restarted durable_queue_depth=0
 ```
 
-Which change closes the loss window in the trace? (Choose one.)
+Which change closes the loss window and lets the sender stop retrying after durable acceptance? (Choose one.)
 
 A. Return 202 as soon as the signature verifies and shorten the in-memory worker queue.
 B. Wait for the background thread to read the event into memory, then return 202.
@@ -1215,7 +1258,7 @@ D. Sort by sequence ascending and return the first match.
 
 ## Z047
 
-Refer to the exhibit. Python 3.12, Requests 2.32. An authorized HTTPS inventory endpoint returns complete non-streaming responses. No custom auth adapter, retry handler or token refresh callback is installed.
+Refer to the exhibit. Python 3.12, Requests 2.32. An authorized HTTPS inventory endpoint returns complete non-streaming responses. Assume `token` is a valid bearer token, neither request redirects and no local credential source overrides the header. No custom auth adapter, retry handler or token refresh callback is installed.
 
 ```python
 import requests
@@ -1264,7 +1307,7 @@ Which guard prevents the next request from disclosing the credential while allow
 
 A. Require url.startswith('https://controller.example').
 
-B. Resolve relative links against the approved origin, parse the URL, reject userinfo and compare HTTPS scheme, normalized host and effective port against the approved origin before each request.
+B. Resolve relative links against the current response URL, parse the destination, reject userinfo, and verify HTTPS, normalized host, and effective port against the approved origin before sending each request.
 
 C. Require only the https scheme.
 
@@ -1393,3 +1436,798 @@ B. depends_on: {cache: {condition: service_healthy}}
 C. depends_on: {cache: {condition: service_completed_successfully}}
 
 D. Remove depends_on and add restart: unless-stopped to cache.
+
+## Z054
+
+Refer to the exhibit. Python 3.12, Requests 2.32 and Meraki Dashboard API v1. A read-only organization collector permits one more attempt before its deadline. The times below use the caller’s monotonic clock. A scheduler enforces the hard deadline. Treat the trace as illustrative.
+
+```text
+t=27.0  GET /api/v1/organizations/667540/devices -> 429
+        Retry-After: 12
+t=27.0  request_budget_remaining=1 deadline=45.0
+```
+
+Which retry policy respects the response and the deadline? (Choose one.)
+
+A. Retry at t=27 with a 12-second read timeout.
+B. Retry at t=32 and cancel at t=45 if the response stalls.
+C. Wait until t=39 and allow the attempt to finish even if it exceeds the deadline.
+D. Wait until t=39 and allow one GET under the remaining six-second hard deadline.
+
+## Z055
+
+Refer to the exhibit. Cisco Catalyst Center 2.3.7.9. An authorized inventory job gets a fresh token for its service account. A second approved account on the same runner can use the inventory endpoint. The abbreviated HTTP transcript is illustrative and all secrets are redacted.
+
+```http
+POST /dna/system/api/v1/auth/token HTTP/1.1
+Authorization: Basic [redacted]
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"Token":"[redacted]"}
+
+GET /dna/intent/api/v1/network-device HTTP/1.1
+X-Auth-Token: [redacted]
+
+HTTP/1.1 403 Forbidden
+```
+
+Which investigation best explains the evidence and preserves least privilege? (Choose one.)
+
+A. Increase the token refresh frequency until the request returns 200.
+B. Inspect the service account’s effective roles and applicable authorization policy for the inventory endpoint, then request the required read privilege through the approved role.
+C. Change the inventory call to POST and keep the current token.
+D. Treat the 403 as an empty inventory because authentication already succeeded.
+
+## Z056
+
+Refer to the exhibit. Cisco ACI APIC 6.0. A read-only audit already has a trusted APIC session and the distinguished name of a tenant. It must retrieve that tenant and its immediate bridge-domain children in one response. A similarly named application profile exists in a different tenant. The earlier result below is illustrative.
+
+```json
+{
+  "totalCount": "1",
+  "imdata": [
+    {"fvTenant": {"attributes": {"dn": "uni/tn-LAB", "name": "LAB"}}}
+  ]
+}
+```
+
+Which request meets the audit scope? (Choose one.)
+
+A. `GET /api/class/fvBD.json?query-target=self`
+B. `GET /api/mo/uni/tn-LAB.json?query-target=children&target-subtree-class=fvBD`
+C. `GET /api/mo/uni/tn-LAB.json?rsp-subtree=children&rsp-subtree-class=fvBD`
+D. `GET /api/mo/uni/tn-LAB.json?rsp-subtree=full&rsp-subtree-class=fvAp`
+
+## Z057
+
+Refer to the exhibit. Python 3.12 and Requests 2.32. A fictional inventory API documents a JSON object with a required `devices` array. The deployment gateway redirects unauthenticated calls to an HTML sign-in page on the same origin. The trace uses default Requests GET redirection and is illustrative.
+
+```python
+response = session.get(
+    "https://controller.example.net/api/inventory",
+    timeout=5,
+)
+response.raise_for_status()
+if response.ok:
+    publish_inventory(response.text)
+
+# response.history[0].status_code == 302
+# response.url == "https://controller.example.net/login"
+# response.status_code == 200
+# response.headers["Content-Type"] == "text/html; charset=utf-8"
+```
+
+Which gate reliably prevents publishing invalid discovery output even if a proxy later returns an HTML or malformed JSON body directly with status 200? (Choose one.)
+
+A. Require only `response.status_code == 200` and keep publishing the body.
+B. Require the expected JSON media type, decode it, validate the documented object and required array, and fail discovery on any mismatch.
+C. Set `allow_redirects=False` and accept any response for which `response.ok` is true.
+D. Normalize any parser error or missing array to an empty inventory.
+
+## Z058
+
+Refer to the exhibit. Python 3.12, Requests 2.32 and Webex REST API v1. A moderation tool is authorized to remove its own bot’s test message. It calls Delete a Message and receives the illustrative, complete status and header excerpt below. A job wrapper currently marks this deletion as failed when an exception occurs.
+
+```python
+def delete_message(session, message_id):
+    response = session.delete(
+        f"https://webexapis.com/v1/messages/{message_id}",
+        timeout=5,
+    )
+    response.raise_for_status()
+    return {"deleted": response.json()["id"]}
+
+# DELETE /v1/messages/Y2lzY29zcGFyazovL21lc3NhZ2VzLzQz
+# HTTP/1.1 204 No Content
+# Trackingid: ROUTER_01_example
+```
+
+Which change makes the wrapper report the observed response correctly? (Choose one.)
+
+A. Handle 204 as a successful deletion with no response document and return the requested ID from local context.
+B. Parse the empty body as an empty JSON object and require a response `id`.
+C. Retry the deletion until the same endpoint returns HTTP 200 and a JSON document.
+D. Add `Accept: application/json` and require the server to return the deleted object.
+
+## Z059
+
+Refer to the exhibit. Python 3.12 and PyJWT 2.10. An internal controller proxy uses an issuer that signs tokens for multiple services with the same trusted key. It requires a signed token intended for `edge-inventory`, with an unexpired `exp` claim. The example below is a decoded fixture with no credentials.
+
+```python
+import jwt
+
+policy = {"iss": "https://id.example.net", "aud": "edge-inventory"}
+claims_from_example_token = {
+    "iss": "https://id.example.net",
+    "aud": "weekly-reporting",
+    "exp": 1797000000,
+}
+# Validation time in the fixture: 1796999700.
+# The token signature is valid under the configured RS256 key.
+```
+
+Which pair of decoder settings enforces both policy requirements in addition to the pinned signature algorithm and issuer? (Choose one.)
+
+A. `audience=policy['aud'], options={'verify_exp': False}`
+B. `options={'require': ['aud', 'exp'], 'verify_aud': False}`
+C. `audience=policy['aud'], options={'require': ['exp']}`
+D. `audience=claims_from_example_token['aud'], options={'require': ['exp']}`
+
+## Z060
+
+Refer to the exhibit. Meraki Dashboard API v1 and Requests 2.32. A read-only collection job starts with `perPage=3`. The illustrated page is a middle page. A helper already validates each resolved link against the approved origin, resource path and organization ID.
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+Link: <https://api.meraki.com/api/v1/organizations/667540/devices?perPage=3&endingBefore=Q2XX-01>; rel="prev", <https://api.meraki.com/api/v1/organizations/667540/devices?perPage=3&startingAfter=Q2XX-09>; rel="next"
+
+[{"serial":"Q2XX-01"},{"serial":"Q2XX-05"},{"serial":"Q2XX-09"}]
+```
+
+Which continuation rule retrieves the following page without relying on assumptions about the cursor? (Choose one.)
+
+A. Read the URL whose link relation is `next`, validate it with the helper, and request it as supplied.
+B. Follow the first link in the header because link ordering defines the next page.
+C. Derive `startingAfter` from the last item of the array without checking for a next link.
+D. Increment an integer `page` parameter and retain the current query’s cursor.
+
+## Z061
+
+Refer to the exhibit. Python 3.12, Requests 2.32 and an OAuth 2.0 bearer-token inventory API conforming to RFC 6750. The client has an authorized refresh path, with at most one refresh per logical read. Its token response and TLS validation succeeded. These two abbreviated HTTP exchanges are illustrative.
+
+```http
+GET /inventory HTTP/1.1
+Authorization: Bearer [expired]
+
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer error="invalid_token"
+
+GET /inventory HTTP/1.1
+Authorization: Bearer [new]
+
+HTTP/1.1 403 Forbidden
+WWW-Authenticate: Bearer error="insufficient_scope", scope="inventory.read"
+```
+
+Which client trace is consistent with both challenges? (Choose one.)
+
+A. Retry the original request once with the expired token, then return an empty list if 403 occurs.
+B. Refresh a token on both responses and keep issuing GET until success.
+C. Try a different URL with the same credential when the first challenge names an invalid token.
+D. Refresh once after the invalid-token challenge and retry the GET. Stop on insufficient scope and report the missing authorization.
+
+## Z062
+
+Refer to the exhibit. Cisco ISE 3.3 Patch 1 ERS on its configured 9060 listener, using an approved read-only account over verified TLS. The collector already read all list pages and checked stable unique IDs. To reconcile the management address it now needs each device’s detailed record. The exhibit is a shortened illustrative list response.
+
+```json
+{
+  "SearchResult": {
+    "total": 1,
+    "resources": [
+      {
+        "id": "a1e3eb8e-34ee-4a77-9a1c-393163054820",
+        "name": "edge-r1",
+        "link": {
+          "rel": "self",
+          "href": "https://ise.example.net:9060/ers/config/networkdevice/a1e3eb8e-34ee-4a77-9a1c-393163054820",
+          "type": "application/json"
+        }
+      }
+    ]
+  }
+}
+```
+
+What additional request should a collector send to its configured ISE ERS origin for this record? (Choose one.)
+
+A. `GET /ers/config/networkdevice?size=100` and read IPAddress from the resulting list summary.
+B. `GET /ers/config/networkdevice/a1e3eb8e-34ee-4a77-9a1c-393163054820` and validate the detail response before using its address.
+C. `GET /ers/config/networkdevice/edge-r1` because names occupy the ID slot.
+D. `POST /ers/config/networkdevice` with the summary ID to request expansion.
+
+## Z063
+
+Refer to the exhibit. Webex REST API v1. A notification bot must post to the approved private group space Deployments. A human member can see the space, but an administrator confirms the bot has never been added. The bot’s valid token is used for the following illustrative completed room listing with no further pages.
+
+```http
+GET /v1/rooms HTTP/1.1
+Host: webexapis.com
+Authorization: Bearer [bot token]
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"items":[{"id":"Y2lzY29zcGFyazovL3Jvb21zLzM=","title":"Bot Sandbox","type":"group"}]}
+```
+
+Which change permits the intended workflow while retaining the bot identity? (Choose one.)
+
+A. Set a large `max` value on `GET /v1/rooms` to include rooms beyond the bot’s memberships.
+B. Reuse the human member’s bearer token on the job and keep reporting the sender as the bot.
+C. Have an authorized space member add the bot to Deployments, then verify its membership and use the bot token and the approved room ID.
+D. Keep the bot outside the space and set `roomId` directly on every post.
+
+## Z064
+
+Refer to the exhibit. Cisco Catalyst SD-WAN Manager 20.12 with token-based authentication protection enabled. This Manager requires the session token on its inventory route. A Python Requests session authenticated through `/j_security_check`; it retained the JSESSIONID. The controller has already granted the account read rights. The exhibit is an illustrative HTTP trace with redacted values.
+
+```http
+POST /j_security_check HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+j_username=%5Bredacted%5D&j_password=%5Bredacted%5D
+
+HTTP/1.1 200 OK
+Set-Cookie: JSESSIONID=[redacted]; Secure; HttpOnly
+
+GET /dataservice/device HTTP/1.1
+Cookie: JSESSIONID=[redacted]
+
+HTTP/1.1 403 Forbidden
+Content-Type: text/plain
+
+CSRF token missing
+```
+
+Which authentication step completes the current session for this Manager? (Choose one.)
+
+A. Make `GET /dataservice/client/token` using the authenticated session, then send the returned value in `X-XSRF-TOKEN` on the protected request in that session.
+B. Copy the cookie value directly into `X-XSRF-TOKEN` without requesting the token.
+C. Request a token in a separate fresh session with no cookie and attach it to the current session.
+D. Convert the original login form values to Basic authentication on `/dataservice/device` and omit the session.
+
+## Z065
+
+Refer to the exhibit. Cisco ACI APIC 6.0. A read-only tenant reconciliation requires a complete inventory. The controller supports zero-based class paging and stable DN order. The inventory is stable during this illustrative trace. A separate probe confirms `totalCount` refers to all matching tenants.
+
+```http
+GET /api/class/fvTenant.json?page=0&page-size=2&order-by=fvTenant.dn%7Casc HTTP/1.1
+Host: apic.example.net
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"totalCount":"3","imdata":[
+  {"fvTenant":{"attributes":{"dn":"uni/tn-App"}}},
+  {"fvTenant":{"attributes":{"dn":"uni/tn-Lab"}}}
+]}
+```
+
+Which follow-up can establish completeness for the original query? (Choose one.)
+
+A. Accept both returned objects as the full inventory because the requested page is full.
+B. Request page 1 with the same size and ordering, then require three unique DNs across the collected pages.
+C. Request page 2 with the same size because page 0 has already returned two objects.
+D. Interpret the string total as a representation error and assume there are two devices because imdata has length two.
+
+## Z066
+
+Refer to the exhibit. A fictional version 2 controller adapter conforms to HTTP semantics and documents a same-origin task reference. Its task state moves from `queued` to `running`, followed by `succeeded` or `failed`. A successful task reports that the controller finished processing; the change window requires independent device readback. The approved change uses the following illustrative exchange.
+
+```http
+POST /v2/site-jobs HTTP/1.1
+Host: orchestration.example.net
+Content-Type: application/json
+
+{"siteId":"branch17","profile":"access-v2"}
+
+HTTP/1.1 202 Accepted
+Location: /v2/tasks/9781
+Content-Type: application/json
+
+{"state":"queued","taskId":"9781"}
+```
+
+Which two client behaviors are necessary to support a final success claim? (Choose two.)
+
+A. Poll the documented task resource within a deadline and require its terminal success state.
+B. Mark the change complete because 202 is a successful HTTP class.
+C. After successful processing, verify that the approved state is visible through the independent readback.
+D. Resend the original POST if the first task poll reports `queued`.
+E. Treat timeout waiting for a terminal state as evidence that no configuration was applied.
+
+## Z067
+
+Refer to the exhibit. Cisco ISE 3.3 Patch 1 ERS network-device bulk update. The adapter normalizes monitor results into the illustrative fixture below. An approved job changes one field on each of three devices. The controller finished the job, but the API does not promise atomic rollback and no retry has been authorized.
+
+```json
+{
+  "jobId": "ers-67",
+  "terminal": true,
+  "results": [
+    {"id": "edge-a", "httpStatus": 200, "outcome": "updated"},
+    {"id": "edge-b", "httpStatus": 400, "outcome": "invalid attribute"},
+    {"id": "edge-c", "httpStatus": 200, "outcome": "updated"}
+  ]
+}
+```
+
+What should the next workflow step do? (Choose one.)
+
+A. Report success for the batch because the monitor now shows a terminal job.
+B. Roll back all three devices by resubmitting the original requests in reverse order.
+C. Automatically resend the entire request because the worker now knows the failed ID.
+D. Report partial failure with per-device outcomes, verify the successful devices, then reconcile and reapprove the correction for edge-b before any retry.
+
+## Z068
+
+Refer to the exhibit. Ansible core 2.19 with the linear strategy, no serial batching, and cisco.ios 11.4.1. The inventory group is the complete approved batch. The flags come from the current, validated asset inventory. The ACL already exists on every capable IOS XE device. The change window requires the entire batch to stop before writing any configuration if a member cannot support the requested attachment.
+
+```yaml
+# inventory.yml
+all:
+  children:
+    branch_egress:
+      hosts:
+        br01:
+          can_bind_ipv4_acl: true
+        br02:
+          can_bind_ipv4_acl: false
+```
+
+```yaml
+# site.yml excerpt
+- hosts: branch_egress
+  gather_facts: false
+  tasks:
+    - name: Bind approved IPv4 ACL
+      cisco.ios.ios_acl_interfaces:
+        state: merged
+        config:
+          - name: GigabitEthernet0/1
+            access_groups:
+              - afi: ipv4
+                acls:
+                  - name: BRANCH-EGRESS
+                    direction: out
+```
+
+Which change enforces the batch requirement? (Choose one.)
+
+A. Add `when: can_bind_ipv4_acl | bool` to the attachment task.
+
+B. Add a `pre_tasks` assertion on every host for `can_bind_ipv4_acl | default(false) | bool`, and enable play-level `any_errors_fatal: true`.
+
+C. Set play-level `serial: 1` so each attachment finishes before the next host starts.
+
+D. Put the unsupported host at the end of the inventory and use `throttle: 1` on the attachment task.
+
+## Z069
+
+Refer to the exhibit. Cisco IOS XE 17.15 and cisco.ios 11.4.1. Both routed uplinks already belong to area 0 in OSPF process 40. The new redundant uplink must be eligible for neighbor formation, the existing primary uplink must remain active, and every other OSPF interface must stay passive. The neighbor and link settings on the new uplink are otherwise correct.
+
+```text
+! Illustrative running configuration
+router ospf 40
+ passive-interface default
+ no passive-interface GigabitEthernet0/0
+```
+
+```yaml
+# tasks/ospf.yml
+- name: Admit the two routed uplinks
+  cisco.ios.ios_ospfv2:
+    state: merged
+    config:
+      processes:
+        - process_id: 40
+          passive_interfaces:
+            default: true
+            interface:
+              set_interface: true
+              name:
+                - GigabitEthernet0/0
+                - GigabitEthernet0/1
+```
+
+Which edit expresses the intended OSPF policy in the task? (Choose one.)
+
+A. Leave the list unchanged and set `default: false`.
+
+B. Delete the `interface` mapping and keep `default: true`.
+
+C. Keep `default: true` and both interface names, and set `set_interface: false`.
+
+D. Keep `default: true` and `set_interface: true`, and list only GigabitEthernet0/1.
+
+## Z070
+
+Refer to the exhibit. Terraform 1.9 uses the fictional `example_acl_binding` resource to attach an approved policy to two branch interfaces. The provider can read the actual attachments. The approved plan has already been applied once, and no operator is making concurrent changes. This terminal output is illustrative.
+
+```console
+$ terraform apply rollout.tfplan
+example_acl_binding.egress["br01"]: Creation complete after 3s [id=br01:Gi0/1:out]
+example_acl_binding.egress["br02"]: Creating...
+Error: timeout waiting for controller acknowledgment
+  with example_acl_binding.egress["br02"],
+  on egress.tf line 12, in resource "example_acl_binding" "egress":
+  12: resource "example_acl_binding" "egress" {
+```
+
+What should the operator do before attempting the rest of the rollout? (Choose one.)
+
+A. Assume both attachments were rolled back and apply `rollout.tfplan` again.
+
+B. Remove the recorded br01 state binding so the second apply treats both devices as new.
+
+C. Assume both attachments are present because the controller acknowledged br01, and close the change ticket.
+
+D. Inspect current Terraform state and both live attachments, reconcile their actual status using provider-supported adoption if necessary, then review a fresh plan.
+
+## Z071
+
+Refer to the exhibit. Terraform 1.9 and a fictional network provider. The engineering objective is to manage the configured interface description and observe the negotiated line rate. The transceiver and remote peer determine the negotiated rate. The two entries from `terraform providers schema -json` are the entire attribute definitions relevant to this decision.
+
+```json
+{
+  "description": {
+    "type": "string",
+    "optional": true
+  },
+  "negotiated_speed_mbps": {
+    "type": "number",
+    "computed": true
+  }
+}
+```
+
+```hcl
+# main.tf excerpt
+resource "example_interface" "uplink" {
+  device_id             = "edge01"
+  name                  = "Ethernet1"
+  description           = "Transit"
+  negotiated_speed_mbps = 10000
+}
+```
+
+Which change makes the configuration valid while preserving both the managed description and visibility into the line rate? (Choose one.)
+
+A. Keep the description, remove the rate assignment, and expose `example_interface.uplink.negotiated_speed_mbps` in an output.
+
+B. Keep the rate assignment and add it to `lifecycle.ignore_changes`.
+
+C. Move the rate value to a local variable and assign that variable to the same resource attribute.
+
+D. Delete the description and leave the rate assignment as the only managed interface setting.
+
+## Z072
+
+Refer to the exhibit. An RFC 8040 RESTCONF server advertises the fictional YANG 1.1 module below. The auditor must retrieve configured intent and operational adjacency evidence in separate requests without changing either. The server implements the standard `content` query parameter and each request targets the `ospf` container.
+
+```yang
+module branch-routing {
+  yang-version 1.1;
+  namespace "urn:example:branch-routing";
+  prefix br;
+  container ospf {
+    leaf enabled { type boolean; }
+    leaf router-id { type string; }
+    container adjacency {
+      config false;
+      leaf neighbor-id { type string; }
+      leaf state { type string; }
+    }
+  }
+}
+```
+
+```http
+GET /restconf/data/branch-routing:ospf?content=config HTTP/1.1
+Host: router.example.net
+Accept: application/yang-data+json
+
+HTTP/1.1 200 OK
+Content-Type: application/yang-data+json
+Content-Length: 64
+
+{"branch-routing:ospf":{"enabled":true,"router-id":"192.0.2.1"}}
+```
+
+Which two statements describe how to collect and interpret the separate observations? (Choose two.)
+
+A. The returned `enabled: true` establishes that the adjacency reached FULL.
+
+B. Use the existing configuration request to capture enabled intent, and issue a second GET with `content=nonconfig` to observe adjacency state.
+
+C. A `config=false` adjacency is excluded from the configuration response and cannot be made writable by selecting it with a query parameter.
+
+D. Add `fields=adjacency` to the existing `content=config` request to include operational adjacency data.
+
+E. Change the first method to PATCH so the response includes both kinds of data.
+
+## Z073
+
+Refer to the exhibit. A client collects only interface descriptions from an RFC 8040 server. For this device the response from the RESTCONF monitoring capabilities resource lists `depth` as its only optional query parameter. The device returns 400 for unsupported query parameters. The client must keep the documented `content=config` filter and produce the same description dataset on every device.
+
+```http
+GET /restconf/data/ietf-restconf-monitoring:restconf-state/capabilities HTTP/1.1
+Host: router.example.net
+Accept: application/yang-data+json
+
+HTTP/1.1 200 OK
+Content-Type: application/yang-data+json
+Content-Length: 110
+
+{"ietf-restconf-monitoring:capabilities":{
+  "capability":["urn:ietf:params:restconf:capability:depth:1.0"]
+}}
+```
+
+The optional fast path uses `GET /restconf/data/ietf-interfaces:interfaces?content=config&fields=interface(name;description)`. Which fallback gives the same projection when serving this device? (Choose one.)
+
+A. Continue sending the fast-path URL and treat HTTP 400 as an empty interface inventory.
+
+B. Replace `fields` with `depth=2` and use the returned bodies without local projection.
+
+C. Run the same request with `content=config` alone, then extract the interface names and available descriptions from the validated response.
+
+D. Use `content=nonconfig` and keep the same `fields` expression.
+
+## Z074
+
+Refer to the exhibit. Python 3.12 and standalone Jinja 3.1. The deployment stage accepts a rendered command list only after the build succeeds. The intent contract requires an ingress ACL name for every WAN interface, but this record uses the wrong key. The command renderer currently uses Jinja's default undefined handling.
+
+```python
+from jinja2 import Environment
+
+template_text = """interface {{ interface }}
+ ip access-group {{ ingress_acl }} in
+"""
+record = {"interface": "GigabitEthernet0/1", "inbound_acl": "EDGE-IN"}
+commands = Environment().from_string(template_text).render(record)
+print(commands)
+```
+
+Which change rejects this input during build while preserving the required meaning of valid intent? (Choose one.)
+
+A. Render with `Environment(undefined=StrictUndefined)` after importing that class. Let a render error fail the build.
+
+B. Apply `default('EDGE-IN')` to `ingress_acl` in the template.
+
+C. Change to `Environment(autoescape=True)` and keep the other behavior.
+
+D. Apply `default('')` to `ingress_acl` and strip blank lines from the rendered file.
+
+## Z075
+
+Refer to the exhibit. Python 3.12. An inventory service supplies both a device ID and reported MTU. Approved devices use integer intent values. The service contract permits an integer or a string containing only ASCII decimal digits for the reported value. Reject booleans, floats and malformed strings as invalid data. An invalid observation must be recorded separately from MTU drift.
+
+```python
+desired_mtu = {"edge01": 1500, "edge02": 1500, "edge03": 1500}
+observations = [
+    {"id": "edge01", "mtu": "1500"},
+    {"id": "edge02", "mtu": 1492},
+    {"id": "edge03", "mtu": 1500.9},
+]
+```
+
+Which normalization and result meet the contract for this batch? (Choose one.)
+
+A. Compare raw values directly. Report edge01, edge02 and edge03 as drift.
+
+B. Call `int()` on each observation before comparing. Report only edge02 as drift and record every observation as valid.
+
+C. Compare the string form of each reported value against the string form of the desired value. Report edge02 and edge03 as drift.
+
+D. Accept exact integers or ASCII decimal strings before conversion. Report edge01 as compliant, edge02 as drift and edge03 as invalid.
+
+## Z076
+
+Refer to the exhibit. The approved low-code platform has a scheduled trigger, managed credentials, run-level auditing, and documented export/import of workflow definitions. Its Cisco Meraki Dashboard v1 connector can follow all result pages and surface any request failure. The operations team already maintains this platform and wants the lowest ongoing maintenance for this read-only report.
+
+```yaml
+# Daily report acceptance fixture
+schedule: "15 06 * * *"
+source:
+  operation: getOrganizationDevices
+  organization_scope: branch-operations
+  require_all_pages: true
+publish:
+  destination: inventory-reports
+  on_incomplete_discovery: fail_run
+audit:
+  retain_run_status: true
+```
+
+Which approach meets the acceptance fixture with the stated operational constraints? (Choose one.)
+
+A. Build and operate a new Terraform provider that models each report row as a managed resource.
+
+B. Configure the approved connector workflow with its managed credential, test pagination and failure behavior, and export the versioned workflow definition.
+
+C. Schedule a custom collector on each branch switch and aggregate local output at a central server.
+
+D. Publish every returned page immediately and rely on an operator to recognize partial reports.
+
+## Z077
+
+Refer to the exhibit. The available low-code connector can retrieve a complete paginated result, but cannot persist retry checkpoints or compare records from separate systems. The managed Python 3.12 job platform provides a durable datastore and credential injection. A resumed job must never publish an unvalidated partial reconciliation. The illustrative record shows a controller identity that no longer maps to the same asset.
+
+```json
+{
+  "run_id": "branch-17-20261211",
+  "source_of_truth": {"asset_id": 408, "site": "branch-17", "controller_uuid": "dev-a1"},
+  "controller_inventory": {"asset_id": 408, "site": "branch-17", "controller_uuid": "dev-b2"},
+  "last_successful_page": 3,
+  "next_page_status": 503
+}
+```
+
+Which design supports recovery and the identity invariant? (Choose one.)
+
+A. Use the available low-code connector and publish after each successful page to preserve completed work.
+
+B. Run an unmanaged shell script on a workstation and use its process memory for both pagination and identity comparisons.
+
+C. Use the managed job to stage results and checkpoint run state durably. Resume only with a valid continuation for that snapshot, validate the asset-to-controller identity mapping after complete discovery, and publish only after validation succeeds.
+
+D. Model the live inventory rows as Terraform resources and use apply to align differing UUIDs without separate validation.
+
+## Z078
+
+Refer to the exhibit. The team is building an OSPF intent layer for IOS XE 17.15 and a second platform. The fictional adapter probe accurately describes the two deployed adapters. Devices at a site may use different adapters. The change is mandatory, so a rollout that silently omits the required protection is invalid.
+
+```yaml
+# intent and adapter probe fixture
+intent:
+  protocol: ospfv2
+  area: "0.0.0.0"
+  passive_by_default: true
+  active_interfaces:
+    - uplink-1
+adapters:
+  iosxe_17_15:
+    supports_passive_default: true
+    supports_per_interface_override: true
+  legacy_branch:
+    supports_passive_default: false
+    supports_per_interface_override: false
+```
+
+Which architecture meets the requirement as the adapters evolve? (Choose one.)
+
+A. Keep explicit intent in a common schema, validate required capabilities for each target, and use tested platform renderers. Block deployment to unsupported targets.
+
+B. Implement a common renderer that emits the IOS XE commands on every target. Treat authentication to the target as proof of capability.
+
+C. Keep the shared schema but omit any unsupported fields silently during rendering.
+
+D. Model only the intersection of current adapter features and remove the passive policy from the approved change record.
+
+## Z079
+
+Refer to the exhibit. Cisco Meraki Dashboard API v1 is the approved control surface for template-bound branch switches. The deployment record below comes from the team's policy registry and is authoritative. The approved update should reach every network bound to this template and persist through subsequent reconciliation.
+
+```json
+{
+  "policy_owner": "meraki-dashboard",
+  "templateId": "N_121",
+  "switchProfileId": "Q-sw17",
+  "bound_networks": ["N_402", "N_403"],
+  "ports": {"7": {"type": "access", "vlan": 210}},
+  "approved_access_vlan": 220,
+  "local_override_policy": "prohibited"
+}
+```
+
+Which implementation preserves the source of truth and satisfies the rollout scope? (Choose one.)
+
+A. Connect directly to each switch and modify access VLAN 220 locally. Leave the Dashboard template unchanged.
+
+B. Add a direct switch maintenance job that reapplies VLAN 220 every time the template reconciles.
+
+C. Change each network's local settings independently, then change the policy registry to mark both networks compliant.
+
+D. Make the approved port change through the authoritative Dashboard template workflow and verify application on both bound networks.
+
+## Z080
+
+Refer to the exhibit. Cisco IOS XE 17.15 and cisco.ios 11.4.1. The interface is already routed. During a subnet migration, it must retain its existing primary address and forward both subnets. A DHCP relay on the interface must also remain configured. The existing configuration and candidate task are illustrative.
+
+```text
+interface GigabitEthernet0/1
+ ip address 192.0.2.1 255.255.255.0
+ ip helper-address 203.0.113.50
+```
+
+```yaml
+# tasks/addressing.yml
+- name: Add the migration subnet
+  cisco.ios.ios_l3_interfaces:
+    state: merged
+    config:
+      - name: GigabitEthernet0/1
+        ipv4:
+          - address: 198.51.100.1/24
+```
+
+Which edit meets the migration requirement? (Choose one.)
+
+A. Add `secondary: true` to the existing IPv4 item under `ipv4`.
+
+B. Change `state` to `replaced` while keeping only the new address in the task.
+
+C. Keep the current task and add `secondary: true` to the interface mapping alongside `name`.
+
+D. Change the address to `198.51.100.0/24` and retain the rest of the task.
+
+## Z081
+
+Refer to the exhibit. Terraform 1.9 and CiscoDevNet/iosxe 1.2.0 are pinned. The pipeline produces a plan to rename an existing VLAN. The approved, immutable deployment job can verify the exact SHA-256 of the binary plan against a trusted approval record. The production policy requires reviewers to approve the exact actions applied, and Terraform reports any stale plan at apply time.
+
+```console
+$ terraform plan -out=access.tfplan
+  # iosxe_vlan.access will be updated in-place
+  ~ resource "iosxe_vlan" "access" {
+      ~ name    = "USERS" -> "STAFF"
+        vlan_id = 210
+    }
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+$ sha256sum access.tfplan
+8d5bd5409292f4d1859bb0e97c17abc9c7ced7fdaa18d3cfc75490caa5d31bf31  access.tfplan
+```
+
+Which two actions satisfy the plan-handling policy? (Choose two.)
+
+A. Publish the binary plan to a public build-artifact URL because Terraform redacts sensitive CLI fields.
+B. Restrict access to the binary plan and bind the approval to its digest.
+C. Verify the approved digest in the deploy job, then run `terraform apply access.tfplan`; return for a fresh plan and approval if Terraform rejects it as stale.
+D. Verify the original digest, generate a new binary plan, and immediately apply that new file under the original approval.
+E. Run `terraform apply -auto-approve` without a filename because the working tree still contains the approved VLAN name.
+
+## Z082
+
+Refer to the exhibit. Terraform 1.9, CiscoDevNet/iosxe 1.2.0, and IOS XE 17.15. The transit link is up and the addresses, network types, authentication, and hello/dead timers agree on both routers. OSPF process 40 exists on the Terraform-managed router. The peer's illustrated running configuration belongs to a separate team and must stay unchanged. Both sides currently use a normal area type with differing area IDs.
+
+```hcl
+# r01.tf
+resource "iosxe_interface_ospf" "transit" {
+  type = "GigabitEthernet"
+  name = "0/0/0"
+
+  process_ids = [{
+    id    = 40
+    areas = [{ area_id = "1" }]
+  }]
+}
+```
+
+```text
+! r02 running-config excerpt
+interface GigabitEthernet0/0/0
+ ip address 192.0.2.2 255.255.255.252
+ ip ospf 20 area 0
+```
+
+Terraform converged, but the adjacent routers do not form an OSPF neighbor relationship. Which proposed change addresses the mismatch shown while preserving the local process assignment? (Choose one.)
+
+A. Set the local process ID to 20 and keep the local area at 1.
+B. Change the local area's `area_id` to `"0"`, keep local process 40, and verify the adjacency after the approved apply.
+C. Set `cost = 20` on r01 and retain area 1 so it agrees with the peer's process number.
+D. Keep the Terraform configuration and mark the routing check successful because the resource converged.

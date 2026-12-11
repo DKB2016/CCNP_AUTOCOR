@@ -1,52 +1,72 @@
 # Bank Z — explained key
 
-## Z001 — B, E
-A: extra vars override group VLAN ID. B: extra ID and host name win. C: host name overrides group name. D: merged preserves unrelated VLANs. E: correct, merged is the default. F: state is optional.
+## Z001 — B, E (1.1)
 
-## Z002 — C
-A: gathered reads device state. B: parsed consumes native configuration. C: rendered produces native commands offline. D: after is not the rendered result.
+- **A. Incorrect.** The extra variable selects VLAN 300, superseding the access group's ID.
+- **B. Correct.** The extra variable supplies integer ID 300. The host variable supplies the name ENGINEERING.
+- **C. Incorrect.** The host variable takes precedence over the group variable for the name.
+- **D. Incorrect.** The task leaves the unrelated VLAN in place because the module defaults to `merged`.
+- **E. Correct.** Merged mode applies the supplied attributes to the selected VLAN and preserves unrelated VLANs.
+- **F. Incorrect.** Omitting `state` invokes the default mode.
 
-## Z003 — A
-A: correct, configuration convergence is not operational verification. B: changed=false does not prove forwarding. C: no no-shutdown command was requested. D: no rollback occurred in the exhibit.
+Official references
 
-References: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html
-https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_config_module.html
-https://docs.ansible.com/ansible/core/2.19/reference_appendices/general_precedence.html
+- [Ansible variable precedence](https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_variables.html#understanding-variable-precedence)
+- [Cisco IOS VLAN resource module](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html)
 
-All three authored; independent review and device execution pending.
+## Z002 — C (1.1)
 
+- **A. Incorrect.** `gathered` contains structured data read from a device.
+- **B. Incorrect.** `parsed` contains structured data produced from supplied native configuration text.
+- **C. Correct.** `rendered` contains native commands rendered from the structured candidate on the controller.
+- **D. Incorrect.** `after` represents resulting structured state for an edit. The task only renders a candidate.
 
-## Z004 — A
+Official reference
+
+- [Cisco IOS L3 interface resource module states and return values](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_l3_interfaces_module.html)
+
+## Z003 — A (1.1)
+
+- **A. Correct.** The configured description matches the task. The independent check shows the interface is administratively down, so the intended forwarding outcome remains unmet.
+- **B. Incorrect.** A second run with zero changes reports configuration convergence within the task's scope. The interface check is separate evidence.
+- **C. Incorrect.** The candidate line changes the description. The postcheck still shows `shutdown`.
+- **D. Incorrect.** The second run matched the candidate in running configuration, and the configured description persisted.
+
+Official reference
+
+- [Cisco IOS configuration module comparison and return values](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_config_module.html)
+
+## Z004 — A (1.1)
 
 A: Correct. The VLAN task changed running configuration, but default handler scheduling suppresses notified handlers on a host that later fails. B: notify queues a handler rather than executing immediately. C: assert does not provide transaction rollback. D: save_when controls behavior only once ios_config is invoked. A failed postcheck can therefore leave unsaved running changes; explicit recovery is needed.
 
 Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html#handlers-and-failure
 
-## Z005 — C
+## Z005 — C (1.1)
 
 A: throttle limits concurrency, not invocation count. B: delegate_facts changes fact ownership, not batching. C: a separate localhost play runs once independently of the three serial batches; its registered result remains available through hostvars for this playbook run. D: removing delegation changes execution location, not run_once per-batch semantics.
 
 Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_strategies.html#running-on-a-single-machine-with-run-once
 
-## Z006 — B
+## Z006 — B (1.1)
 
 A: fact gathering does not propagate tags. B: both the dynamic include and its child now match the requested tag. C: run_once does not alter tag selection. D: check mode does not select untagged children. Alternatively use include_tasks apply tags while retaining the tag on the include itself.
 
 Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_tags.html#tag-inheritance-for-includes-blocks-and-the-apply-keyword
 
-## Z007 — C
+## Z007 — C (1.4)
 
 A: A new dictionary still references the same list. B: extend mutates that same shared list. C: correct; the None sentinel permits a fresh list for each omitted argument. D: copying after append is too late because the shared default has already been mutated; subsequent plans inherit earlier commands.
 
 Reference: https://docs.python.org/3.12/tutorial/controlflow.html#default-argument-values
 
-## Z008 — A, D
+## Z008 — A, D (1.4)
 
 A: correct; assigning an existing dictionary key replaces its value. B: assignment does not raise KeyError for an existing key. C: setdefault preserves the first value but does not report a conflict by itself. D: correct; membership and equality checks before assignment distinguish identical repeats from conflicting records. E: enumerate changes iteration metadata, not dictionary key semantics.
 
 Reference: https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict
 
-## Z009 — B
+## Z009 — B (1.2)
 
 A: the replacement marker and summary explicitly show destruction and creation. B: correct; withholding apply preserves the remote object, and a fresh plan checks whether reverting intent removes the replacement. C: refresh reads remote state; it cannot change provider replacement semantics. D: create_before_destroy changes ordering but does not guarantee coexistence, forwarding continuity or authorization to migrate.
 
@@ -73,7 +93,16 @@ Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_e
 
 ## Z013 — B, D (1.1, 3.3)
 
-A: parsed does not retrieve live state. B: Correct; the archived native text is the parser input. C: rendered translates structured intent to native commands, not live discovery. D: Correct; freshness is a separate evidence property. E: changed_when affects change reporting, not input acquisition. Reference: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html
+- **A. Incorrect.** Parsed mode receives configuration as a string. It does not retrieve any configuration from the router.
+- **B. Correct.** The supplied configuration contains `ip ospf 10 area 30`. The structured result represents process 10 and area 30 from that input.
+- **C. Incorrect.** Rendered mode generates native commands from structured candidate data, which this task does not supply. It cannot observe the changed area.
+- **D. Correct.** The archive can document historical configuration. The gate requires a current authenticated observation before it can judge present configuration.
+- **E. Incorrect.** `changed_when` changes the task's result reporting. It does not update the file read by the lookup.
+
+Official references
+
+- [Cisco IOS OSPF interface resource module, parsed and rendered modes](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_ospf_interfaces_module.html)
+- [Cisco IOS OSPF interface module source at v11.4.1](https://github.com/ansible-collections/cisco.ios/blob/v11.4.1/plugins/modules/ios_ospf_interfaces.py)
 
 ## Z014 — A (1.6)
 
@@ -117,13 +146,13 @@ A: Incorrect. The outer list is copied, so appending to candidate does not exten
 
 ## Z023 — C (1.4, 3.6)
 
-A: Incorrect. Non-strict parsing masks host bits; printing the network address loses the intended host. B: Incorrect. ip_address does not accept a slash prefix, and address equality cannot detect overlapping networks. C: Correct. Import ip_interface, assign iface = ip_interface(cidr), then net = iface.network; retain the per-VRF overlap check and print(port, iface). All three rows are permitted: the blue networks are disjoint, and the red overlap is isolated by VRF. D: Incorrect. A global overlap check rejects the permitted red assignment. The original code fails on the first row because ip_network defaults to strict=True. For a production gate restricted to IPv4, use IPv4Interface explicitly; the exhibit supplies only IPv4 rows. Reference: https://docs.python.org/3.12/library/ipaddress.html (retrieved 2026-12-10).
+A: Incorrect. Non-strict parsing masks host bits; printing the network address loses the intended host. B: Incorrect. ip_address does not accept a slash prefix, and address equality cannot detect overlapping networks. C: Correct. Import IPv4Interface, assign iface = IPv4Interface(cidr), then net = iface.network; retain the per-VRF overlap check and print(port, iface). All three rows are permitted: the blue networks are disjoint, and the red overlap is isolated by VRF. D: Incorrect. A global overlap check rejects the permitted red assignment. The original code fails on the first row because ip_network defaults to strict=True. Reference: https://docs.python.org/3.12/library/ipaddress.html (retrieved 2026-12-10).
 
 ## Z024 — A, D (1.4, 3.6)
 
 A: Correct. Strict parsing rejects the third request because host bits are set. B: Incorrect. The direction is reversed: the larger /24 contains the allocation and would be accepted. C: Incorrect. The /24 starts inside the allocation but extends outside it. D: Correct. subnet_of checks complete containment, rejecting the /24 while accepting the /26. E: Incorrect. Invalid network definitions raise ValueError or its subclasses; changing the handler would let those errors escape. The original output is [True, True, True]; the corrected output is [True, False, False]. This is a pure preflight policy, not an ACL forwarding simulation. Reference: https://docs.python.org/3.12/library/ipaddress.html (retrieved 2026-12-10).
 
-## Z025 — B (Infrastructure as Code)
+## Z025 — B (1.2)
 
 A: Incorrect. Creation ordering does not eliminate the destruction and creation caused by changed instance addresses. B: Correct. The moved block maps the old state address to the new configuration address before planning; unchanged input means no replacement is needed, and access-b retains its address. Expected plan: a move annotation and 0 to add, 0 to change, 0 to destroy. C: Incorrect. The direction is reversed; the existing object is at access-a, not access-east. D: Incorrect. Ignoring an input attribute does not preserve an instance whose for_each key has disappeared. The built-in resource demonstrates address identity without contacting network equipment; provider-specific replacement behavior is outside this exhibit. Reference: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring and https://developer.hashicorp.com/terraform/language/meta-arguments/for_each . Author reasoning; illustrative plan, not captured execution.
 
@@ -427,7 +456,7 @@ Exhibit is illustrative; runtime validation pending.
 Source: [A025](network-automation-a.md).
 
 - **A. Incorrect.** A prefix comparison accepts the lookalike hostname shown.
-- **B. Correct.** Parsed origin matching checks the actual destination before attaching credentials.
+- **B. Correct.** Resolving against the response URL preserves query-only and path-relative pagination. The parsed origin check then authorizes the actual destination before attaching credentials.
 - **C. Incorrect.** HTTPS encrypts a connection but does not authorize its destination.
 - **D. Incorrect.** Page contents do not determine destination authorization.
 
@@ -499,3 +528,414 @@ Source: [A114](infrastructure-as-code-a.md).
 Official references: https://docs.docker.com/compose/how-tos/startup-order/
 
 Exhibit is illustrative; runtime validation pending.
+
+## Z054 — D (1.6)
+
+Source: [A026](network-automation-a.md).
+
+- **A. Incorrect.** A read timeout limits waiting for response bytes. It does not delay the start of the request.
+- **B. Incorrect.** Five seconds is less than the 12-second retry delay.
+- **C. Incorrect.** The wait honors the server’s delay. An unbounded final attempt breaches the caller’s deadline.
+- **D. Correct.** The earliest retry time is 27 + 12 = 39. One retry fits the attempt limit and must finish by t=45.
+
+Official references
+
+- [Meraki Dashboard API rate limits](https://developer.cisco.com/meraki/api-v1/rate-limit/)
+- [RFC 9110 §10.2.3, Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)
+
+## Z055 — B (1.6)
+
+Source: [A027](network-automation-a.md).
+
+- **A. Incorrect.** Issuing another token for the same account usually preserves its effective permissions. Inspect the denial before deciding whether credentials are involved.
+- **B. Correct.** The account can obtain a token and the endpoint is reachable, but those facts do not establish authorization for inventory. Compare the roles and applicable policy before changing access.
+- **C. Incorrect.** The operation is a documented GET. Changing the method neither grants permission nor performs the same operation.
+- **D. Incorrect.** 403 records an authorization refusal. Reporting zero devices would turn inaccessible data into false inventory.
+
+Official references
+
+- [Cisco Catalyst Center 2.3.7.9 API documentation](https://developer.cisco.com/docs/dna-center/2-3-7-9/)
+- [Cisco Catalyst Center network-device API wrapper, 2.3.7.9](https://github.com/cisco-en-programmability/dnacentersdk/blob/master/dnacentersdk/api/v2_3_7_9/devices.py)
+- [RFC 9110 §15.5.4, 403 Forbidden](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4)
+
+## Z056 — C (1.6)
+
+Source: [A029](network-automation-a.md).
+
+- **A. Incorrect.** A class query for bridge domains is not scoped to this tenant and does not return the tenant itself.
+- **B. Incorrect.** `query-target=children` changes which objects are targeted. The selected bridge domains can be returned without the tenant object the audit requires.
+- **C. Correct.** The managed-object path selects the tenant. Response-subtree options attach immediate children of the bridge-domain class to that selected object.
+- **D. Incorrect.** The response filter requests application profiles, which are the wrong class for the audit.
+
+Official references
+
+- [Cisco APIC REST API Configuration Guide, managed objects and query options](https://developer.cisco.com/docs/apic-rest-api-configuration-guide/)
+
+## Z057 — B (1.6)
+
+Source: [A030](network-automation-a.md).
+
+- **A. Incorrect.** The final response in the trace is already 200. Status does not establish the representation.
+- **B. Correct.** The representation check rejects the login page, decoding rejects malformed JSON, and schema checks reject valid JSON with the wrong structure.
+- **C. Incorrect.** Disabling redirection helps expose the 302, but `response.ok` is also true for 3xx. A direct 200 with malformed or wrong content still passes this gate.
+- **D. Incorrect.** Parsing and schema errors mean discovery failed. An empty list implies a completed discovery with no devices.
+
+Official references
+
+- [Requests 2.32.3 Quickstart, response content and redirects](https://requests.readthedocs.io/en/v2.32.3/user/quickstart/)
+- [RFC 9110 §8.3, Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3)
+
+## Z058 — A (1.6)
+
+Source: [A056](network-automation-b.md).
+
+- **A. Correct.** 204 signals successful fulfillment and has no response content. The message ID is already available from the requested operation.
+- **B. Incorrect.** An empty byte sequence is not JSON. Even an empty object would contain no ID.
+- **C. Incorrect.** The server already reported success. Another DELETE is unnecessary and may find the message absent.
+- **D. Incorrect.** Accept expresses a representation preference, but it does not turn a 204 into a response with a body.
+
+Official references
+
+- [Webex API v1, Delete a Message](https://developer.webex.com/docs/api/v1/messages/delete-a-message)
+- [Requests 2.32.3 Quickstart, JSON response content](https://requests.readthedocs.io/en/v2.32.3/user/quickstart/#json-response-content)
+- [RFC 9110 §15.3.5, 204 No Content](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.5)
+
+## Z059 — C (1.6)
+
+Source: [A057](network-automation-b.md).
+
+- **A. Incorrect.** The audience is checked, but an expired token can pass because expiry verification is disabled.
+- **B. Incorrect.** Merely requiring `aud` establishes presence. Disabling audience verification allows a token intended for weekly reporting.
+- **C. Correct.** PyJWT with signature verification enabled checks the configured audience and the expiry value. Requiring `exp` also rejects a token with no expiry claim. The fixture is unexpired but fails its audience check.
+- **D. Incorrect.** The decoder’s expected audience must come from local policy. Reading it from the token makes the audience check meaningless.
+
+Official references
+
+- [PyJWT 2.10.1 API reference, decode](https://pyjwt.readthedocs.io/en/2.10.1/api.html#jwt.decode)
+- [RFC 7519 §4.1.3–4.1.4, audience and expiration time](https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1.3)
+
+## Z060 — A (1.6)
+
+Source: [A058](network-automation-b.md).
+
+- **A. Correct.** The pagination contract provides the continuation URL through `rel="next"`. Validating then following it preserves the server’s query and cursor.
+- **B. Incorrect.** The first link here points backward. Link positions do not define their relations.
+- **C. Incorrect.** The cursor contract is opaque to the client. Even a cursor that resembles a serial in the example should be taken from the supplied link.
+- **D. Incorrect.** Meraki cursor pagination uses server-provided continuation parameters. Inventing a numeric page can repeat or omit records.
+
+Official references
+
+- [Meraki Dashboard API v1, pagination](https://developer.cisco.com/meraki/api-v1/pagination/)
+- [RFC 8288 §3, Link header field](https://www.rfc-editor.org/rfc/rfc8288.html#section-3)
+
+## Z061 — D (1.6)
+
+Source: [A059](network-automation-b.md).
+
+- **A. Incorrect.** Retrying an invalid token unchanged does not address the challenge. An authorization failure cannot establish that inventory is empty.
+- **B. Incorrect.** A second refresh neither respects the budget nor adds a scope that was not granted.
+- **C. Incorrect.** The challenge concerns the bearer token. Changing paths does not renew the token.
+- **D. Correct.** The 401 challenge distinguishes token validity from insufficient scope. After the bounded refresh, 403 is an authorization failure to surface through the normal workflow.
+
+Official references
+
+- [RFC 6750 §3.1, invalid_token and insufficient_scope](https://www.rfc-editor.org/rfc/rfc6750.html#section-3.1)
+
+## Z062 — B (1.6)
+
+Source: [A060](network-automation-b.md).
+
+- **A. Incorrect.** Changing list page size affects how many summaries arrive. It does not convert summary records into full representations.
+- **B. Correct.** The versioned API supports Get by ID on that path. The collector can construct the path from the validated ID on the configured origin and check that the detail yields the expected record.
+- **C. Incorrect.** The bare resource segment expects the ERS ID. The separate documented lookup by name has a `/name/` segment.
+- **D. Incorrect.** POST to this collection is a creation operation. The objective calls for a read of an existing record.
+
+Official references
+
+- [Cisco ISE 3.3 Patch 1 SDK, NetworkDevice list and get-by-ID](https://github.com/CiscoISE/ciscoisesdk/blob/main/ciscoisesdk/api/v3_3_patch_1/network_device.py)
+
+## Z063 — C (1.6)
+
+Source: [A084](network-automation-c.md).
+
+- **A. Incorrect.** Page size controls the visibility window within the accessible result set. It does not add membership.
+- **B. Incorrect.** The human token changes the acting identity and grants the workflow that user’s permissions.
+- **C. Correct.** Space membership grants the bot the necessary relationship to that space. Verifying the ID and membership keeps the posting target tied to the approved space.
+- **D. Incorrect.** Knowing a room ID does not authorize an unjoined bot to post to a private group space.
+
+Official references
+
+- [Webex bot documentation, adding bots to spaces](https://developer.webex.com/docs/bots)
+- [Webex API v1, List Rooms](https://developer.webex.com/docs/api/v1/rooms/list-rooms)
+
+## Z064 — A (1.6)
+
+Source: [A085](network-automation-c.md).
+
+- **A. Correct.** The Manager token endpoint supplies the anti-CSRF value associated with the authenticated session. The protected request carries both the session cookie and the token header.
+- **B. Incorrect.** The cookie identifies the authenticated session. It is not the separate token value.
+- **C. Incorrect.** The session establishes the context for obtaining and later using the token. An unauthenticated token request cannot supply the matching value.
+- **D. Incorrect.** The Manager’s documented sequence here uses the session and token. Sending the login form credentials as Basic auth does not complete that sequence.
+
+Official references
+
+- [Cisco Catalyst SD-WAN REST API, Authentication](https://developer.cisco.com/docs/sdwan/authentication/)
+
+## Z065 — B (1.6)
+
+Source: [A086](network-automation-c.md).
+
+- **A. Incorrect.** A full page may have another page behind it. The result gives three matches and only two records.
+- **B. Correct.** Page is the page index, not the number of rows already seen. Keeping the size and ordering constant retrieves the remaining page and comparing unique DNs with the total guards against overlap or loss in the stated stable inventory.
+- **C. Incorrect.** Page 2 skips the second page, which begins immediately after the two returned entries.
+- **D. Incorrect.** The APIC response uses a numeric string for the total. Ignoring it would lose the evidence that the current page is incomplete.
+
+Official references
+
+- [Cisco APIC REST API Configuration Guide, class queries and page/page-size options](https://developer.cisco.com/docs/apic-rest-api-configuration-guide/)
+
+## Z066 — A, C (1.6)
+
+Source: [A087](network-automation-c.md).
+
+- **A. Correct.** 202 confirms acceptance for processing. The task contract provides the final controller outcome.
+- **B. Incorrect.** The HTTP response does not report completed processing. The exhibit explicitly reports a queued task.
+- **C. Correct.** The change window also requires evidence of applied state at the approved target, separately from the controller’s processing result.
+- **D. Incorrect.** A queued task is an expected intermediate state. Reposting risks duplicate processing.
+- **E. Incorrect.** The caller’s deadline bounds observation time. Work can continue after it expires and must be reconciled before any retry.
+
+Official references
+
+- [RFC 9110 §15.3.3, 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)
+- [Cisco Catalyst Center 2.3.7.9 SDK task API as a controller task-monitoring example](https://github.com/cisco-en-programmability/dnacentersdk/blob/master/dnacentersdk/api/v2_3_7_9/task.py)
+
+## Z067 — D (1.6)
+
+Source: [A090](network-automation-c.md).
+
+- **A. Incorrect.** A terminal job is finished processing. Its per-device outcomes include a failure.
+- **B. Incorrect.** Reordering the original operations does not invert their effects. Recovery changes require separately established pre-state and authorization.
+- **C. Incorrect.** An invalid attribute requires investigation. Automatically resending the whole batch also repeats operations already reported as successful.
+- **D. Correct.** The normalized response identifies exactly where the batch failed. Recording the outcomes and reading back the successful devices establishes the state needed to handle the remaining correction.
+
+Official references
+
+- [Cisco ISE 3.3 Patch 1 SDK, NetworkDevice bulk submit and monitor operations](https://github.com/CiscoISE/ciscoisesdk/blob/main/ciscoisesdk/api/v3_3_patch_1/network_device.py)
+- [RFC 9110 §15.5.1, 400 Bad Request](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.1)
+
+## Z068 — B (1.1)
+
+Source: [A061](network-automation-c.md).
+
+- **A. Incorrect.** A task condition skips br02 but still attaches the ACL on br01. That violates the all-or-stop rule.
+- **B. Correct.** The preflight assertion runs on the entire eligible batch before the attachment. br02 fails, so Ansible completes the failing task on the current batch and skips subsequent tasks in the play.
+- **C. Incorrect.** A batch of one permits br01 to change before br02 is evaluated. It does not validate capabilities.
+- **D. Incorrect.** Throttling limits concurrency on the attachment task. It does not add a preflight phase or a capability check.
+
+Official references
+
+- [Ansible core 2.19 error handling and any_errors_fatal](https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html#aborting-on-the-first-error-any-errors-fatal)
+- [Ansible core 2.19 assert module](https://docs.ansible.com/ansible/core/2.19/collections/ansible/builtin/assert_module.html)
+- [Cisco IOS collection 11.4.1 ios_acl_interfaces options](https://github.com/ansible-collections/cisco.ios/blob/v11.4.1/plugins/modules/ios_acl_interfaces.py)
+
+## Z069 — C (1.1)
+
+Source: original exhibit based on the documented cisco.ios 11.4.1 OSPFv2 resource module.
+
+- **A. Incorrect.** Turning off passive-by-default risks enabling other OSPF interfaces. With `set_interface: true`, the two uplinks are explicitly passive.
+- **B. Incorrect.** The merged task retains the existing primary exception, but it does not add a nonpassive exception for the new uplink.
+- **C. Correct.** This keeps the `passive-interface default` policy while expressing `no passive-interface` for both listed uplinks. OSPF neighbor formation on the new link still needs operational verification.
+- **D. Incorrect.** The remaining list entry explicitly makes the new uplink passive. That contradicts the required secondary adjacency.
+
+Official references
+
+- [Cisco IOS collection 11.4.1 OSPFv2 options and passive-interface examples](https://github.com/ansible-collections/cisco.ios/blob/v11.4.1/plugins/modules/ios_ospfv2.py)
+- [Cisco IOS XE 17 OSPF configuration guide](https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-17/iro-xe-17-book.html)
+
+## Z070 — D (1.2)
+
+Source: [A068](network-automation-c.md).
+
+- **A. Incorrect.** Terraform retains recorded progress from a partially failed apply. The old saved plan was calculated against the pre-rollout state and may be stale.
+- **B. Incorrect.** Removing br01's state binding would leave the confirmed remote attachment unmanaged. A new plan could attempt duplicate creation or replacement.
+- **C. Incorrect.** br01's outcome supplies no evidence about br02. A timeout can leave the second outcome uncertain.
+- **D. Correct.** Compare the resource bindings and live controller state on both devices. If a remote attachment exists without a binding, adopt it only by the documented provider procedure. Review a fresh plan for the remaining work, then verify each interface after applying.
+
+Official references
+
+- [Terraform apply behavior and saved plan mode](https://developer.hashicorp.com/terraform/cli/commands/apply)
+- [HashiCorp tutorial on recovering from Terraform apply errors](https://developer.hashicorp.com/terraform/tutorials/cli/apply)
+- [Terraform import into state with a provider-defined identity](https://developer.hashicorp.com/terraform/cli/commands/import)
+
+## Z071 — A (1.2)
+
+Source: [A069](network-automation-c.md).
+
+- **A. Correct.** The optional description remains configurable. The rate is computed-only, so Terraform reads a value provided at runtime and can expose that value through an output.
+- **B. Incorrect.** `ignore_changes` affects which differences drive updates. It cannot make a computed-only argument writable.
+- **C. Incorrect.** A computed-only argument remains invalid even if the assigned number comes from a local expression.
+- **D. Incorrect.** Removing the description forfeits the requested intent and leaves the invalid argument in place.
+
+Official references
+
+- [Terraform provider schema JSON representation](https://developer.hashicorp.com/terraform/cli/commands/providers/schema)
+- [Terraform Plugin Framework, computed attributes](https://developer.hashicorp.com/terraform/plugin/framework/handling-data/attributes#computed)
+- [Terraform output values](https://developer.hashicorp.com/terraform/language/values/outputs)
+
+## Z072 — B, C (1.3)
+
+Source: [A071](network-automation-c.md).
+
+- **A. Incorrect.** `enabled` is configuration intent. The response contains no neighbor identifier or observed state.
+- **B. Correct.** Configuration and operational nodes serve distinct checks. The second GET selects nonconfiguration data and can return the modeled adjacency with its observed state.
+- **C. Correct.** The `config false` declaration marks the container and its children as state data. RESTCONF query parameters select returned data and do not make it eligible for modification.
+- **D. Incorrect.** A projection can further narrow the result set. It cannot include a subtree filtered out by `content=config`.
+- **E. Incorrect.** PATCH requests modify configuration. The two read-only observations require no writes.
+
+Official references
+
+- [RFC 8040 §4.3, RESTCONF GET](https://www.rfc-editor.org/rfc/rfc8040.html#section-4.3)
+- [RFC 8040 §4.8.1, content query parameter](https://www.rfc-editor.org/rfc/rfc8040.html#section-4.8.1)
+- [RFC 7950 §7.21.1, YANG config statement](https://www.rfc-editor.org/rfc/rfc7950.html#section-7.21.1)
+
+## Z073 — C (1.3)
+
+Source: [A075](network-automation-c.md).
+
+- **A. Incorrect.** A rejected request supplies no inventory evidence. Reporting an empty result would misstate completeness.
+- **B. Incorrect.** Depth controls how far descendants are returned. It cannot select only the requested leaf names and can omit the leaves at the required level.
+- **C. Correct.** This uses the supported content selection and performs the optional field projection locally on the validated configuration response.
+- **D. Incorrect.** The device still rejects the unsupported field projection. Nonconfiguration data also has the wrong scope for the requested descriptions.
+
+Official references
+
+- [RFC 8040 §4.8.1, content query parameter](https://www.rfc-editor.org/rfc/rfc8040.html#section-4.8.1)
+- [RFC 8040 §4.8.2 and §4.8.3, depth and fields query parameters](https://www.rfc-editor.org/rfc/rfc8040.html#section-4.8.2)
+- [RFC 8040 §9.1, RESTCONF query parameter capability URIs](https://www.rfc-editor.org/rfc/rfc8040.html#section-9.1)
+
+## Z074 — A (1.4)
+
+Source: [A080](network-automation-c.md).
+
+- **A. Correct.** Strict undefined handling raises a render error when the template tries to print the missing value. Fixing the key in valid intent allows the approved name to render normally.
+- **B. Incorrect.** A placeholder ACL name could let unvalidated intent through the build. It ignores the contract requiring the author to supply the name.
+- **C. Incorrect.** Autoescaping controls escaping of special characters. It does not make an undefined variable fail rendering.
+- **D. Incorrect.** Empty text still leaves a malformed nonblank access-group command. Removing blank lines does not validate the missing ACL name.
+
+Official reference
+
+- [Jinja 3.1 API, undefined types and StrictUndefined](https://jinja.palletsprojects.com/en/3.1.x/api/#undefined-types)
+
+## Z075 — D (1.4)
+
+Source: [A077](network-automation-c.md).
+
+- **A. Incorrect.** An integer and its decimal string representation compare unequal. The method also treats invalid observations as drift.
+- **B. Incorrect.** `int(1500.9)` truncates the float to 1500. Converting before validation falsely marks edge03 compliant.
+- **C. Incorrect.** The string comparison handles the first pair but treats the malformed numeric type as drift instead of rejecting it.
+- **D. Correct.** Use an exact integer type check or a string predicate such as `value.isascii() and value.isdecimal()` after checking for `str`. This rejects float truncation and Python's integer subclass `bool`. Convert the permitted string before comparing values.
+
+Official references
+
+- [Python 3.12 int conversion](https://docs.python.org/3.12/library/functions.html#int)
+- [Python 3.12 numeric types and bool behavior](https://docs.python.org/3.12/library/stdtypes.html#numeric-types-int-float-complex)
+- [Python 3.12 ASCII and decimal string predicates](https://docs.python.org/3.12/library/stdtypes.html#str.isascii)
+
+## Z076 — B (1.5)
+
+Source: [A051](network-automation-b.md).
+
+- **A. Incorrect.** Managed resources introduce unnecessary lifecycle handling for a read-only report, plus a new provider to build and maintain.
+- **B. Correct.** The existing connector meets scheduling, managed credentials, pagination, failure, audit and portability requirements. Exercising those behaviors before publishing tests the assumptions on which that selection depends.
+- **C. Incorrect.** Per-switch jobs add operating and collection overhead and replace the available authoritative organization inventory with distributed outputs.
+- **D. Incorrect.** Publishing individual pages violates the completeness check. Automatic failure handling must happen before release of the report.
+
+Official references
+
+- [Cisco Meraki Dashboard API v1, organization device inventory](https://developer.cisco.com/meraki/api-v1/get-organization-devices/)
+- [Cisco Meraki Dashboard API v1, pagination](https://developer.cisco.com/meraki/api-v1/pagination/)
+
+## Z077 — C (1.5)
+
+Source: [A022](network-automation-a.md).
+
+- **A. Incorrect.** The connector cannot hold the required recovery state or reconcile the IDs. Partial publishing would expose unvalidated output.
+- **B. Incorrect.** Process memory disappears on failure. An unmanaged execution location also fails the stated managed-runtime and credential assumptions.
+- **C. Correct.** The managed runtime can enforce both gates, with persisted recovery data and cross-source validation. A changed or expired continuation requires a fresh coherent collection. The UUID mismatch is an identity conflict to report and resolve before publishing.
+- **D. Incorrect.** The problem is data reconciliation and publishing a validated report. Applying changes to live UUIDs would exceed the workflow's scope.
+
+Official references
+
+- [Python 3.12 sqlite3 transaction and commit behavior, example durable checkpoint store](https://docs.python.org/3.12/library/sqlite3.html#transaction-control)
+- [RFC 9110 §15.6.4, 503 Service Unavailable](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4)
+
+## Z078 — A (1.5)
+
+Source: [A052](network-automation-b.md).
+
+- **A. Correct.** The shared model retains the approved behavior. Capabilities and tested renderers determine whether a target can implement that behavior, so the unsupported combination fails explicitly.
+- **B. Incorrect.** Authentication proves that access is available. It does not establish that another platform implements IOS XE syntax or passive-policy semantics.
+- **C. Incorrect.** Silently dropping an unsupported field could make the rollout appear successful while leaving an interface exposed to unwanted OSPF adjacencies.
+- **D. Incorrect.** An intersection of adapter features may be suitable for a separate reduced policy. It cannot author or deploy the approved protection in this change.
+
+Official references
+
+- [Ansible network resource module models and states](https://docs.ansible.com/ansible/latest/network/user_guide/network_resource_modules.html)
+- [Cisco IOS collection 11.4.1 OSPFv2 platform-specific resource options](https://github.com/ansible-collections/cisco.ios/blob/v11.4.1/plugins/modules/ios_ospfv2.py)
+
+## Z079 — D (1.5)
+
+Source: [A082](network-automation-c.md).
+
+- **A. Incorrect.** A device-local change leaves the policy owner unchanged and may be unavailable for these switches.
+- **B. Incorrect.** A competing local writer creates recurring drift and violates the registered override policy.
+- **C. Incorrect.** Updating a compliance record cannot enforce a device change. Network-local intent also bypasses the designated template.
+- **D. Correct.** Change the switch profile in the authoritative configuration template and then verify both bound networks. This aligns template intent and deployed state.
+
+Official references
+
+- [Cisco Meraki Dashboard API v1, update a switch profile port](https://developer.cisco.com/meraki/api-v1/update-network-switch-profile-port/)
+- [Cisco Meraki Dashboard API v1, list organization networks and template information](https://developer.cisco.com/meraki/api-v1/get-organization-networks/)
+
+## Z080 — A (1.1)
+
+Source: original exhibit based on the documented cisco.ios 11.4.1 Layer 3 interface resource module.
+
+- **A. Correct.** The IPv4 item explicitly marks the new address secondary. In merged state the module adds the secondary address and retains the omitted primary and helper settings.
+- **B. Incorrect.** Replacing the managed interface Layer 3 configuration can remove omitted settings. The only supplied IPv4 item also requests a primary address.
+- **C. Incorrect.** The module accepts `secondary` inside each IPv4 address item. It does not accept that attribute directly on the interface mapping.
+- **D. Incorrect.** The subnet network address is not the router host address for the shown prefix. It also leaves the secondary address option unspecified.
+
+Official reference
+
+- [Cisco IOS collection 11.4.1 ios_l3_interfaces schema and merged secondary-address example](https://github.com/ansible-collections/cisco.ios/blob/v11.4.1/plugins/modules/ios_l3_interfaces.py)
+
+## Z081 — B, C (1.2)
+
+Source: [A037](network-automation-b.md).
+
+- **A. Incorrect.** A saved plan can contain sensitive values that Terraform obscures when displaying them. Its storage needs access controls.
+- **B. Correct.** The digest binds approval to immutable plan bytes, and restricting access limits who can inspect the plan artifact.
+- **C. Correct.** The saved-plan apply mode applies that artifact's actions. A stale-plan rejection requires new evidence and a new approval under the stated policy.
+- **D. Incorrect.** The new plan may differ because of state changes or refreshed values. Verifying the original digest only authorizes the original bytes.
+- **E. Incorrect.** Apply without a filename creates a new plan. The working tree alone cannot establish that the resulting actions equal the reviewed plan.
+
+Official references
+
+- [Terraform saved plans and sensitive contents](https://developer.hashicorp.com/terraform/cli/commands/plan#out-filename)
+- [Terraform saved-plan apply mode](https://developer.hashicorp.com/terraform/cli/commands/apply#saved-plan-mode)
+- [Cisco IOS XE provider v1.2.0 VLAN resource](https://github.com/CiscoDevNet/terraform-provider-iosxe/blob/v1.2.0/docs/resources/vlan.md)
+
+## Z082 — B (1.2)
+
+Source: Original scenario based on the documented provider schema and OSPF packet checks.
+
+- **A. Incorrect.** IOS XE process numbers identify local processes. The area mismatch would persist even with identical local process numbers.
+- **B. Correct.** OSPF packets include an area ID, and both ends of this normal transit link must use the same area. The local resource can select area 0 without changing process 40 or editing the peer.
+- **C. Incorrect.** Cost influences routing calculations. It does not correct the area ID in the OSPF packet header.
+- **D. Incorrect.** Terraform convergence confirms the configured value, which is the wrong area for this link. Adjacency is separate operational evidence.
+
+Official references
+
+- [Cisco IOS XE provider v1.2.0 interface OSPF resource](https://github.com/CiscoDevNet/terraform-provider-iosxe/blob/v1.2.0/docs/resources/interface_ospf.md)
+- [RFC 2328 §8.2, OSPF area checks on received packets](https://www.rfc-editor.org/rfc/rfc2328.html#section-8.2)
