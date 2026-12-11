@@ -81,3 +81,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-06: Official v2 PDF rechecked (120 minutes; 30/30/20/20). Lab 09 ISE pagination simulator expands 1.6 and 3.6 with bounded pages, stable IDs and total consistency checks. Authored; no execution or mastery promotion.
 
 2026-12-08: Official Cisco v2 PDF rechecked (120 minutes; 30/30/20/20). Lab 09 source and guide reviewed: twelve pagination tests cover success, empty, duplicate IDs, invalid IDs and limits, oversized pages, drift, short pages, budget, invalid total and excess. Validation ledger reconciled; execution pending. No objective promoted to V.
+
+2026-12-10: Bank Z022 maps to 1.4 and 3.3 (ACL candidate isolation). Official v2 PDF rechecked: 120 minutes, 30/30/20/20. Two assertions on a manually transcribed equivalent passed Python 3.13.5; no objective promotion or device validation.
