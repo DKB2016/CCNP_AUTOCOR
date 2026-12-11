@@ -85,3 +85,5 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 2026-12-10: Bank Z022 maps to 1.4 and 3.3 (ACL candidate isolation). Official v2 PDF rechecked: 120 minutes, 30/30/20/20. Two assertions on a manually transcribed equivalent passed Python 3.13.5; no objective promotion or device validation.
 
 2026-12-10: Z023–Z024 extend 1.4 and 3.6 with VRF-scoped overlap, interface versus network parsing, strict canonical input and prefix containment. Cisco v2 blueprint and Python 3.12 ipaddress documentation retrieved. Author-reviewed; no objective promotion.
+
+2026-12-11: Bank Z026–Z040 convert existing sources across Network Automation (1.1, 1.2, 1.3), Infrastructure as Code (2.1.c, 2.3.c, 2.5, 2.7) and Operations (3.1, 3.2, 3.4, 3.5, 3.6). The [Bank Z key](assessments/network-automation-z-key.md#z026--c-13) records the source and objective for each item. Author-reviewed and checked offline where applicable. Independent review and live execution pending. Quality accepted 0/300.

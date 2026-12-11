@@ -710,3 +710,343 @@ moved {
 ```
 
 D. Add lifecycle { ignore_changes = [input] } to the resource.
+
+## Z026
+
+Refer to the exhibit. The inventory client must fetch one subinterface from a RESTCONF server implementing RFC 8040. The server advertises the fictional YANG 1.1 module below. The intended key values are `Ethernet1/1` and `210`.
+
+```yang
+module site-ports {
+  yang-version 1.1;
+  namespace "urn:example:site-ports";
+  prefix sp;
+  container ports {
+    list subinterface {
+      key "port unit";
+      leaf port { type string; }
+      leaf unit { type uint16; }
+      leaf description { type string; }
+    }
+  }
+}
+```
+
+Which GET request target selects that exact entry? (Choose one.)
+
+A. `/restconf/data/site-ports:ports/subinterface=210,Ethernet1%2F1`
+B. `/restconf/data/site-ports:ports/subinterface=Ethernet1/1,210`
+C. `/restconf/data/site-ports:ports/subinterface=Ethernet1%2F1,210`
+D. `/restconf/data/site-ports:ports/subinterface=Ethernet1%2F1%2C210`
+
+## Z027
+
+Refer to the exhibit. A provisioning client sends the following request to an RFC 8040 server exposing RFC 8343 `ietf-interfaces`. This is an illustrative exchange excerpt. The authenticated identity may create entries, the physical interface already exists in configuration under the same key, and all submitted values are otherwise valid.
+
+```http
+POST /restconf/data/ietf-interfaces:interfaces HTTP/1.1
+Host: router.example.net
+Content-Type: application/yang-data+json
+Content-Length: 125
+
+{"ietf-interfaces:interface":[{"name":"GigabitEthernet1","type":"iana-if-type:ethernetCsmacd","description":"Transit east"}]}
+```
+
+Which response should the client handle as a duplicate creation attempt? (Choose one.)
+
+A. `409 Conflict` with RESTCONF error-tag `data-exists`
+B. `204 No Content` with the description merged into the existing entry
+C. `201 Created` with a second list instance sharing the name
+D. `412 Precondition Failed` with an ETag mismatch
+
+## Z028
+
+Refer to the exhibit. A team requires a second playbook run against the same access port to report no change. Assume ansible-core 2.19, cisco.ios 11.4.1, IOS XE 17.12, default line matching, and no intervening edits. The exhibit shows `tasks/configure.yml` and an illustrative running-config excerpt after its first successful run.
+
+```yaml
+# tasks/configure.yml
+- name: Set the access VLAN
+  cisco.ios.ios_config:
+    parents: interface GigabitEthernet1/0/12
+    lines:
+      - sw acc vlan 210
+```
+
+```text
+sw12# show running-config interface GigabitEthernet1/0/12
+interface GigabitEthernet1/0/12
+ switchport access vlan 210
+```
+
+Which edit makes the task converge under ordinary line matching? (Choose one.)
+
+A. Set `match: none` and keep the abbreviated command.
+B. Set `replace: block` and keep the abbreviated command.
+C. Keep the task and mark it `changed_when: false`.
+D. Use `switchport access vlan 210` under the same parent.
+
+## Z029
+
+Refer to the exhibit. A reviewer must determine whether the managed interface description drifted. Terraform 1.9 is configured with a provider whose Read operation reports the live description. The backend snapshot predates a recent console edit. The terminal output is illustrative.
+
+```console
+$ terraform plan -refresh=false
+No changes. Your infrastructure matches the configuration.
+
+$ ssh ops@edge01.example.net
+edge01# show running-config interface GigabitEthernet1
+interface GigabitEthernet1
+ description TEMP-CIRCUIT
+```
+
+Configuration and the stored Terraform snapshot both contain `TRANSIT-A`. Which next step produces a plan that evaluates the live value? (Choose one.)
+
+A. Apply the no-change result to update the provider's description cache.
+B. Run a fresh `terraform plan` with normal refresh enabled and inspect the description diff.
+C. Run the same refresh-disabled plan with `-detailed-exitcode`.
+D. Use `terraform show` on the existing state snapshot to make Terraform reread the interface.
+
+## Z030
+
+Refer to the exhibit. Two child modules configure a controller for a new site. Assume Terraform 1.9, no dependency references elsewhere, and that `site_ready` completes only after the site becomes usable. Applying `port_profile` first fails because the site is missing.
+
+```hcl
+# main.tf
+module "site_ready" {
+  source    = "./modules/site"
+  site_name = "Branch-17"
+}
+
+module "port_profile" {
+  source    = "./modules/port-profile"
+  site_name = "Branch-17"
+  profile   = "ACCESS-VOICE"
+}
+```
+
+Which edit explicitly represents this operational dependency in the graph? (Choose one.)
+
+A. Add `depends_on = [module.site_ready]` inside `module "port_profile"`.
+B. Move `module "port_profile"` to the last file loaded alphabetically.
+C. Add `depends_on = [module.port_profile]` inside `module "site_ready"`.
+D. Pass `local.site_name` to both modules instead of using the same literal twice.
+
+## Z031
+
+Refer to the exhibit. A collector in a Linux Docker Engine 27 environment must reach an HTTP gateway. Assume Docker Compose v2.32, the implicit default network, NGINX listening on port 80, and no custom DNS or host-gateway mapping. The host has other clients that still need the published port.
+
+```yaml
+# compose.yaml
+services:
+  gateway:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+  collector:
+    image: curlimages/curl:8.11.1
+    entrypoint: ["sleep", "3600"]
+```
+
+Which URL should `docker compose exec collector curl` request over the Compose network? (Choose one.)
+
+A. `http://localhost:8080/`
+B. `http://gateway:8080/`
+C. `http://localhost:80/`
+D. `http://gateway:80/`
+
+## Z032
+
+Refer to the exhibit. The gateway exports a decoded interface sample from the fictional YANG 1.1 module shown below. Its RFC 7951 validator must preserve the exact `rx-octets` value 9007199254740993 and encode `if-index` 12 according to its type. The object is a top-level module-qualified `port-sample`.
+
+```yang
+module link-stats {
+  yang-version 1.1;
+  namespace "urn:example:link-stats";
+  prefix ls;
+  container port-sample {
+    config false;
+    leaf if-index { type uint32; }
+    leaf rx-octets { type uint64; }
+  }
+}
+```
+
+Which pair of JSON member values can the gateway emit inside that object? (Choose one.)
+
+A. `"if-index": "12", "rx-octets": "9007199254740993"`
+B. `"if-index": 12, "rx-octets": "9007199254740993"`
+C. `"if-index": 12, "rx-octets": 9007199254740993`
+D. `"if-index": "12", "rx-octets": 9007199254740993`
+
+## Z033
+
+Refer to the exhibit. A reviewer wants to commit the VLAN intent separately and keep the incident note on disk for later edits. Assume Git 2.43, a non-unborn branch, both files tracked in `HEAD`, and the following illustrative short status immediately after staging both edits.
+
+```console
+$ git status --short
+M  intent/vlans.yml
+M  notes/incident.md
+```
+
+Which command leaves only `intent/vlans.yml` staged while retaining the incident note edits? (Choose one.)
+
+A. `git restore --worktree -- notes/incident.md`
+B. `git reset --mixed HEAD`
+C. `git restore --staged -- notes/incident.md`
+D. `git restore --source=HEAD --staged --worktree -- notes/incident.md`
+
+## Z034
+
+Refer to the exhibit. Two pipelines in one GitLab 17.11 project can deploy to the same router at the same time. Assume every writer uses this job in the same project, with a canonical `TARGET_DEVICE` ID and a plan tied to the pre-state digest. Different device deployments should be able to overlap.
+
+```yaml
+# .gitlab-ci.yml excerpt
+deploy:
+  stage: deploy
+  parallel:
+    matrix:
+      - TARGET_DEVICE: [edge01, edge02]
+  script:
+    - ./deploy-device "$TARGET_DEVICE" "plans/$TARGET_DEVICE.json"
+```
+
+Which two changes together prevent overlapping writes to one device and reject a plan that became stale while waiting? (Choose two.)
+
+A. Set job-level `resource_group: "router-$TARGET_DEVICE"` on the deploy job.
+B. Set `interruptible: false` on every matrix instance.
+C. Refresh and verify the plan's pre-state digest in the deploy script before applying, after the job acquires its resource group.
+D. Verify the live digest in a separate earlier job and pass along its result.
+E. Add a single resource group called `routers` for every device deployment.
+
+## Z035
+
+Refer to the exhibit. A collector uses OpenConfig gNMI 0.10.0. It opens a `STREAM` subscription with `updates_only` omitted and a `SAMPLE` interval of 10 seconds. The illustrative protobuf text below shows two distinct SubscribeResponse messages for one fixed interface.
+
+```text
+# SubscribeResponse 1
+update {
+  timestamp: 1760000000000000000
+  update {
+    path {
+      elem { name: "interfaces" }
+      elem {
+        name: "interface"
+        key { key: "name" value: "Ethernet1" }
+      }
+      elem { name: "state" }
+      elem { name: "counters" }
+      elem { name: "out-octets" }
+    }
+    val { uint_val: 4000000 }
+  }
+}
+
+# SubscribeResponse 2
+sync_response: true
+```
+
+Which behavior should the collector implement when it receives the marker? (Choose one.)
+
+A. Compute a zero rate, using the marker as a second sample with the same value.
+B. Mark initial synchronization complete, keep the stream open, and wait for a second timestamped counter update to compute the rate.
+C. Mark the subscriber permanently current and stop checking the age of its latest sample.
+D. Close the RPC and create a new subscription for every subsequent sample.
+
+## Z036
+
+Refer to the exhibit. An inventory worker connects to a controller with Python 3.12 and OpenSSL 3.0. The private CA is trusted, the certificate is time-valid and otherwise valid for TLS server use, and DNS resolves the requested hostname. The exhibit combines the worker's connection code and a certificate inspection excerpt.
+
+```python
+# inventory_transport.py
+import socket
+import ssl
+
+host = "inventory.example.net"
+context = ssl.create_default_context(cafile="/etc/pki/company-ca.pem")
+with socket.create_connection((host, 443), timeout=5) as tcp:
+    with context.wrap_socket(tcp, server_hostname=host):
+        print("TLS established")
+```
+
+```text
+X509v3 Subject Alternative Name:
+    DNS:provisioning.example.net
+```
+
+Which result should the worker expect? (Choose one.)
+
+A. The connection succeeds because the CA chain alone authenticates the requested hostname.
+B. The connection succeeds if the two DNS names resolve to the same IP address.
+C. The connection succeeds if the certificate common name is `inventory.example.net`, even with the displayed DNS SAN.
+D. The handshake raises `ssl.SSLCertVerificationError` because the leaf does not identify `inventory.example.net`.
+
+## Z037
+
+Refer to the exhibit. A Python 3.12 postcheck consumes normalized Genie snapshots containing only the IPv4 prefixes of one routing table. The change request allows withdrawal of the listed test prefix and allows new routes. Every other pre-change prefix must remain.
+
+```python
+before = {"10.10.0.0/24", "10.20.0.0/24", "10.99.0.0/24"}
+after = {"10.10.0.0/24", "10.30.0.0/24"}
+approved_withdrawals = {"10.99.0.0/24"}
+```
+
+Which gate enforces the policy and fails on the displayed post-state? (Choose one.)
+
+A. `assert (before - approved_withdrawals) <= after`
+B. `assert len(after) >= len(before - approved_withdrawals)`
+C. `assert after <= (before - approved_withdrawals)`
+D. `assert after ^ before == approved_withdrawals`
+
+## Z038
+
+Refer to the exhibit. A webhook adapter runs Python 3.12 and uses a durable incident queue. Its fictional sender treats HTTP 202 as final and retries on timeout or 503. The receiver's documented contract permits duplicate deliveries and requires that each verified event reach the worker after a process crash. The exhibit is an illustrative trace.
+
+```text
+14:03:07.011 verify_signature event=evt-480 result=ok
+14:03:07.012 http_response event=evt-480 status=202
+14:03:07.013 worker_buffer event=evt-480 store=memory
+14:03:07.014 receiver process exited
+14:03:14.000 receiver restarted durable_queue_depth=0
+```
+
+Which change closes the loss window in the trace? (Choose one.)
+
+A. Return 202 as soon as the signature verifies and shorten the in-memory worker queue.
+B. Wait for the background thread to read the event into memory, then return 202.
+C. Commit the verified event to the durable queue before returning 202. Use the event ID to recognize already-committed deliveries and return a retryable failure when durable acceptance fails.
+D. Return 503 after successful worker processing to make the sender store the event again.
+
+## Z039
+
+Refer to the exhibit. An isolated build runner uses Python 3.12 and pip 24.3 to install approved artifacts for an inventory tool. The requirements below are the complete set for this runner. Assume the first artifact matches its approved SHA-256, `certifi` is available for the selected version, and the illustrated digest is a stand-in for a real approved digest.
+
+```text
+# requirements.txt
+idna==3.10 --hash=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+certifi==2024.8.30
+
+# runner command
+python -m pip install --require-hashes -r requirements.txt
+```
+
+Which change meets the integrity requirement and lets the installation proceed? (Choose one.)
+
+A. Drop `--require-hashes` while leaving the hash on `idna`.
+B. Add a SHA-256 hash for the approved `certifi` distribution and keep both requirements pinned and hash-checked.
+C. Replace the `certifi` requirement with `certifi>=2024.8.30` and put its version in a build log.
+D. Use `--no-deps` while keeping the explicit unhashed `certifi` requirement.
+
+## Z040
+
+Refer to the exhibit. A Python 3.12 collector displays decimal megabits per second for an egress interface. The fixture contains two RFC 2863 `ifHCOutOctets` readings for one interface, with source timestamps in nanoseconds. Assume neither rollover nor discontinuity occurred and both readings are valid.
+
+```python
+first = {"ts_ns": 1760000000000000000, "ifHCOutOctets": 900000000}
+second = {"ts_ns": 1760000010000000000, "ifHCOutOctets": 1025000000}
+```
+
+Which calculation and display value should the release check expect? (Choose one.)
+
+A. Divide the octet delta by elapsed seconds and display `12.5 Mb/s`.
+B. Convert the octet delta to bits but divide by the raw nanosecond delta, displaying `0.0000001 Mb/s`.
+C. Use the second counter reading, convert to bits, divide by elapsed seconds and display `820 Mb/s`.
+D. Convert the octet delta to bits, divide by elapsed seconds and by 1,000,000, and display `100 Mb/s`.

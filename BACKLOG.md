@@ -135,3 +135,11 @@ Author-reviewed for realistic exhibit, selection uniqueness and individual ratio
 ## 2026-12-11 — Z025 Terraform address identity
 [{"path":"assessments/network-automation-z.md","commit":"9b7dd10fd4700f691e636961efbfa27eea1cd8ee","verified":true,"count":25},{"path":"assessments/network-automation-z-key.md","commit":"ede878151b2f29492c8610c92c4e166a96399814","verified":true,"count":25}]
 Author-reviewed exhibit and separate rationale; independent review, documentation retrieval and Terraform execution pending. Active inventory 25/30 if both verified; five remaining; accepted 0/300. Next: Z026 NETCONF candidate transaction. No live or coverage promotion.
+
+## 2026-12-11 — Bank Z legacy conversions Z026–Z040
+
+Active inventory increased from 25 to 40 questions and from 25 to 40 keys. The 30-question authoring milestone was reached at Z030. Quality accepted remains 0/300 pending independent technical review. The 15 source mappings and objective codes are recorded beside the corresponding explanations in the [Bank Z key](assessments/network-automation-z-key.md). The suggested NETCONF candidate transaction was deferred because the legacy assessment banks did not contain a matching source item.
+
+Source screening excluded A044 and A036 because Z016 and Z015 already cover their decisions. A055 was excluded because the write-outcome conclusion needs explicit transport and retry boundaries. A159 was excluded because the original exit-code recall item did not add a distinct troubleshooting decision to this batch.
+
+Validation against base `21feddc48cdd397492817dcd15334c08f8b37307`: 25 matching question/key IDs before conversion and 40 contiguous matching IDs after conversion. All 15 mapped sources exist in the base banks. Checked 17 labelled exhibit blocks, selection counts, option-by-option key alignment, and reference presence. Offline checks passed for RESTCONF URI encoding, HTTP JSON framing, RFC 7951 JSON types, three YAML parses and three Python compiles. The exact keyed Git command preserved the note on disk and left only the VLAN file staged (Git 2.56.1). The exact Python fixtures and route assertion verified required-prefix loss, allowed additions and a 100 Mb/s rate (Python 3.12.14). Exhibits are illustrative. Device, controller and CI execution and independent review remain pending.
