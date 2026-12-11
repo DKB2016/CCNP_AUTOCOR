@@ -542,3 +542,40 @@ A. Replace the loop header with `for future in as_completed(pending):` and set `
 B. Sort devices alphabetically before submitting the futures.
 C. Replace future.result() with future.done() and remove the exception handler.
 D. Skip timed-out futures and retain all(results.values()) as the only deployment gate.
+
+## Z021
+Refer to the exhibit. Ansible core 2.19, linear strategy, one reachable IOS XE switch. The change wrapper reports a successful configuration operation, but the independent postcheck returns false. All controller-side tasks and the rollback succeed. The pipeline uses the playbook exit status as its deployment gate.
+
+```yaml
+- hosts: access01
+  gather_facts: false
+  vars:
+    postcheck_ok: false
+  tasks:
+    - block:
+        - name: Apply approved VLAN change
+          ansible.builtin.command: /opt/lab/apply-vlan access01 210
+          delegate_to: localhost
+        - name: Verify forwarding intent
+          ansible.builtin.assert:
+            that: postcheck_ok
+      rescue:
+        - name: Restore approved baseline
+          ansible.builtin.command: /opt/lab/restore-vlan access01 210
+          delegate_to: localhost
+      always:
+        - name: Emit audit marker
+          ansible.builtin.debug:
+            msg: Change attempt finished
+    - name: Publish deployment success
+      ansible.builtin.debug:
+        msg: Deployment accepted
+```
+
+The two executables are illustrative wrappers with exit code zero. The requirement is to restore the baseline after a failed postcheck, emit the audit marker, and prevent the success task and pipeline from reporting success. Which two statements are correct? (Choose two.)
+
+A. The existing successful rescue can allow the play to continue to the success task.
+B. Moving the rollback into always guarantees that the success task is skipped.
+C. Adding ignore_errors: true to the assertion preserves the required rollback behavior.
+D. Adding an ansible.builtin.fail task after the restore task inside rescue makes the recovered change fail the pipeline while always still executes.
+E. Setting changed_when: false on the restore task makes the original assertion failure propagate.
