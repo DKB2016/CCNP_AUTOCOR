@@ -602,3 +602,63 @@ B. The baseline still contains two rules, but sequence 10 now has action deny.
 C. Replacing the copy with list(baseline) isolates the rule dictionaries.
 D. Replacing the copy with [rule.copy() for rule in baseline] isolates the rule dictionaries.
 E. Sorting candidate by sequence before editing prevents the baseline mutation.
+
+## Z023
+
+Refer to the exhibit. Python 3.12. A source-of-truth export contains IPv4 interface assignments for two routed switch ports. The deployment gate must preserve each assigned host address, reject malformed input, and reject overlapping connected networks within the same VRF. Overlap across different VRFs is permitted.
+
+```python
+from ipaddress import ip_network
+
+rows = [
+    ("blue", "Gi1/0/1", "192.0.2.1/25"),
+    ("blue", "Gi1/0/2", "192.0.2.129/26"),
+    ("red",  "Gi1/0/3", "192.0.2.2/25"),
+]
+seen = {}
+for vrf, port, cidr in rows:
+    net = ip_network(cidr)
+    if any(net.overlaps(old) for old in seen.get(vrf, [])):
+        raise ValueError("overlap")
+    seen.setdefault(vrf, []).append(net)
+    print(port, net)
+```
+
+Which modification satisfies the gate and preserves the intended address in the emitted configuration data? (Choose one.)
+
+A. Set strict=False on ip_network and print net.network_address.
+B. Replace ip_network with ip_address(cidr) and compare address equality.
+C. Parse each CIDR with ip_interface(cidr), use its network attribute for the existing overlap check, and print the interface object instead of net.
+D. Parse with ip_interface(cidr), but maintain a single global list of networks regardless of VRF.
+
+## Z024
+
+Refer to the exhibit. Python 3.12. An ACL preflight service accepts only canonical IPv4 network prefixes, not interface addresses. The approved allocation is 198.51.100.0/25. A requested prefix must be entirely contained within that allocation; malformed or noncanonical input must be rejected before any device operation.
+
+```python
+from ipaddress import IPv4Network
+
+allocation = IPv4Network("198.51.100.0/25")
+requests = [
+    "198.51.100.64/26",
+    "198.51.100.0/24",
+    "198.51.100.65/26",
+]
+
+def permitted(raw):
+    try:
+        candidate = IPv4Network(raw, strict=False)
+        return candidate.overlaps(allocation)
+    except ValueError:
+        return False
+
+print([permitted(raw) for raw in requests])
+```
+
+Which two changes together produce the required result [True, False, False]? (Choose two.)
+
+A. Remove strict=False, retaining the default strict behavior.
+B. Replace overlaps with allocation.subnet_of(candidate).
+C. Compare only candidate.network_address membership in allocation.
+D. Replace overlaps with candidate.subnet_of(allocation).
+E. Catch TypeError instead of ValueError.
