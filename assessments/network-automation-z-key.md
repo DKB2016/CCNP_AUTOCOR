@@ -328,3 +328,174 @@ Source: [A181](operations-a.md).
 Official references
 
 - [RFC 2863, IF-MIB ifHCOutOctets object definition](https://www.rfc-editor.org/rfc/rfc2863.html#section-6)
+
+## Z041 — B (1.1)
+
+Source: [A003](network-automation-a.md).
+
+- **A. Incorrect.** Execution mode does not narrow resource ownership.
+- **B. Correct.** Merged updates supplied VLAN attributes without removing omitted VLANs.
+- **C. Incorrect.** Rendering is offline and does not change the switch.
+- **D. Incorrect.** Reporting does not prevent configuration commands.
+
+Official references: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z042 — D (1.2)
+
+Source: [A009](network-automation-a.md).
+
+- **A. Incorrect.** The lock owner is active; removing its lock is unsafe.
+- **B. Incorrect.** Disabling locking allows competing state operations.
+- **C. Incorrect.** Separate state does not prevent two writers managing one object.
+- **D. Correct.** Waiting preserves serialization; a new plan accounts for the first change.
+
+Official references: https://developer.hashicorp.com/terraform/language/state/locking
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z043 — C (1.2)
+
+Source: [A010](network-automation-a.md).
+
+- **A. Incorrect.** Normal init honors the compatible recorded selection.
+- **B. Incorrect.** The dependency lock does not pin the CLI executable.
+- **C. Correct.** The locked provider selection and checksum verification apply under the stated conditions.
+- **D. Incorrect.** Provider dependency metadata is not remote resource state.
+
+Official references: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z044 — A (1.3)
+
+Source: [A012](network-automation-a.md).
+
+- **A. Correct.** Accept specifies acceptable response media types.
+- **B. Incorrect.** Content-Type describes the request representation; it does not fix the incompatible Accept.
+- **C. Incorrect.** Accept-Encoding negotiates content coding rather than media type.
+- **D. Incorrect.** PUT changes method semantics and does not correct response negotiation.
+
+Official references: https://www.rfc-editor.org/rfc/rfc8040.html#section-3.4.1
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z045 — B, E (1.3)
+
+Source: [A014](network-automation-a.md).
+
+- **A. Incorrect.** PUT on the entry replaces its representation, risking omitted attributes or rejection.
+- **B. Correct.** Plain PATCH merges the supplied entry attributes.
+- **C. Incorrect.** Deletion removes existing configuration and is not a scoped leaf update.
+- **D. Incorrect.** GET retrieves data and is not an edit method.
+- **E. Correct.** PUT on the leaf replaces only that leaf.
+
+Official references: https://www.rfc-editor.org/rfc/rfc8040.html#section-4.5 ; https://www.rfc-editor.org/rfc/rfc8040.html#section-4.6
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z046 — D (1.4)
+
+Source: [A018](network-automation-a.md).
+
+- **A. Incorrect.** The explicit host permit still wins incorrectly before the default is reached.
+- **B. Incorrect.** An ACL does not aggregate matches with permit precedence.
+- **C. Incorrect.** Descending sequence evaluates rule 20 before rule 10.
+- **D. Correct.** Ascending sequence evaluates rule 10 first and returns deny.
+
+Official references: https://docs.python.org/3.12/library/ipaddress.html ; https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z047 — A, C (1.6)
+
+Source: [A024](network-automation-a.md).
+
+- **A. Correct.** Connection pooling can reuse an available connection; reuse is not guaranteed.
+- **B. Incorrect.** No refresh logic exists in this exhibit.
+- **C. Correct.** Session headers are inherited by requests unless overridden.
+- **D. Incorrect.** The server can still return error statuses.
+- **E. Incorrect.** Requests verifies certificates by default.
+
+Official references: https://requests.readthedocs.io/en/latest/user/advanced/#session-objects
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z048 — B (1.6)
+
+Source: [A025](network-automation-a.md).
+
+- **A. Incorrect.** A prefix comparison accepts the lookalike hostname shown.
+- **B. Correct.** Parsed origin matching checks the actual destination before attaching credentials.
+- **C. Incorrect.** HTTPS encrypts a connection but does not authorize its destination.
+- **D. Incorrect.** Page contents do not determine destination authorization.
+
+Official references: https://docs.python.org/3.12/library/urllib.parse.html ; https://www.rfc-editor.org/rfc/rfc6454.html#section-4
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z049 — C (2.1.a)
+
+Source: [A091](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Creates a merge commit with both histories as parents.
+- **B. Incorrect.** Creates three separate commits.
+- **C. Correct.** Squash prepares the combined change in the index; an explicit commit records a single ordinary commit.
+- **D. Incorrect.** Fast-forward retains the three feature commits in main history.
+
+Official references: https://git-scm.com/docs/git-merge/2.43.0
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z050 — D (2.1.b)
+
+Source: [A094](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Merging also incorporates the experimental controller commit.
+- **B. Incorrect.** Resets release to the development tip including the experimental change.
+- **C. Incorrect.** Switching branches does not integrate a fix into release.
+- **D. Correct.** Cherry-pick applies the selected commit's change to release.
+
+Official references: https://git-scm.com/docs/git-cherry-pick/2.43.0
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z051 — A (2.1.c)
+
+Source: [A096](infrastructure-as-code-a.md).
+
+- **A. Correct.** Soft reset moves the branch pointer without changing index or working tree.
+- **B. Incorrect.** Mixed reset also resets the index, leaving the changes unstaged.
+- **C. Incorrect.** Hard reset discards the tracked differences from index and working tree.
+- **D. Incorrect.** Revert adds an inverse commit rather than moving HEAD to its parent.
+
+Official references: https://git-scm.com/docs/git-reset/2.43.0
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z052 — C (2.1.e)
+
+Source: [A100](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Force push rewrites shared history.
+- **B. Incorrect.** Soft reset rewinds the branch and retains changes staged; a normal push cannot fast-forward remote main.
+- **C. Correct.** Revert creates an inverse commit and preserves both historical commits.
+- **D. Incorrect.** Checking out the old commit detaches HEAD without updating the main branch.
+
+Official references: https://git-scm.com/docs/git-revert/2.43.0
+
+Exhibit is illustrative; runtime validation pending.
+
+## Z053 — B (2.5)
+
+Source: [A114](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Started does not guarantee health readiness.
+- **B. Correct.** Compose waits for a dependency marked service_healthy to pass its health check.
+- **C. Incorrect.** Redis is a long-running service, not a completed initialization job.
+- **D. Incorrect.** A cache restart policy does not establish the required API startup condition.
+
+Official references: https://docs.docker.com/compose/how-tos/startup-order/
+
+Exhibit is illustrative; runtime validation pending.
