@@ -105,3 +105,15 @@ The following counts use the primary objective of each Bank Z item. Cross-object
 | **Network Automation** | **38** | **67** | **All six objectives have direct exhibit practice.** |
 
 Author and spot-review evidence supports practice coverage. Independent acceptance and live execution remain pending. The long-term authored target is 90 Network Automation questions.
+
+## Infrastructure as Code, Operations and AI assessments (2026-12-11)
+
+The [assessment index](assessments/README.md) links to questions, separate keys and the earlier Bank Z items that count toward these domains. Counts use each item's primary objective.
+
+| Domain | Primary objective counts | New item range |
+|---|---|---|
+| Infrastructure as Code | 2.1 Git 9 (all five subobjectives), 2.2 CI/CD 2, 2.3 pipeline stages 5 (all four subobjectives), 2.4 CML 2, 2.5 Compose 4, 2.6 NetBox 2, 2.7 YANG 3 | I001–I018 |
+| Operations | 3.1 telemetry 5, 3.2 events 4, 3.3 troubleshooting 3, 3.4 pyATS 4, 3.5 PKI 4, 3.6 secure coding 3 | O001–O017 |
+| AI Automation | 4.1 AI-assisted engineering 3, 4.2 AI risk and governance 3, 4.3 MCP 5, 4.4 agents 3, 4.5 evaluation 4 | X001–X018 |
+
+All numbered objectives now have exhibit-based practice. The authored counts describe breadth at the practice-bank level. The target remains 300 items and independent review and live evidence remain pending. No validation status was promoted.

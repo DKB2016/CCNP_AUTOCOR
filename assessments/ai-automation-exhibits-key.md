@@ -1,0 +1,251 @@
+# AI Automation — explained answer key
+
+The source mappings identify the legacy scenarios used for each [question](ai-automation-exhibits.md). The objective codes follow the Cisco AUTOCOR v2 blueprint.
+
+## X001 — A (4.1)
+
+Source: [A241](ai-automation-a.md).
+
+- **A. Correct.** The installed module accepts state and merged. A fixture containing other VLANs checks the preservation requirement in addition to the argument contract.
+- **B. Incorrect.** Changing the option's value leaves the unsupported option in place. A YAML parser only validates YAML syntax.
+- **C. Incorrect.** Overridden can remove configuration omitted from the desired state. It risks removing unrelated VLANs.
+- **D. Incorrect.** Rendered can preview native commands offline. It does not modify device state.
+
+Official references
+
+- [Ansible ios_vlans parameter and state documentation](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html)
+
+## X002 — A (4.1)
+
+Source: [A245](ai-automation-a.md).
+
+- **A. Correct.** The mixed fixture violates the requirement, making False the expected outcome. The existing function returns True, so the revised test exposes the defect.
+- **B. Incorrect.** The boolean conversion preserves the same faulty oracle. The comparison will still pass.
+- **C. Incorrect.** Both any and the required all-peer rule accept an all-ready list, so this test cannot distinguish them.
+- **D. Incorrect.** Permutations increase the number of inputs but keep the implementation's rule as the oracle.
+
+Official references
+
+- [Python 3.12 all and any built-ins](https://docs.python.org/3.12/library/functions.html#all)
+- [pytest 8.3 assertion documentation](https://docs.pytest.org/en/8.3.x/how-to/assert.html)
+
+## X003 — A, D (4.1)
+
+Source: [A242](ai-automation-a.md).
+
+- **A. Correct.** The explicit version, request path, response shape and application interface ground the proposal without exposing real tenant data.
+- **B. Incorrect.** A production recording violates the synthetic-only restriction and may include unrelated operations or protected data.
+- **C. Incorrect.** A silent empty result loses devices and still uses the wrong versioned endpoint.
+- **D. Correct.** An independent contract fixture catches both the wrong request path and the wrong response field.
+- **E. Incorrect.** Sampling settings do not validate API compatibility.
+
+Official references
+
+- [NIST AI 600-1 Generative AI Profile, data privacy and confabulation](https://doi.org/10.6028/NIST.AI.600-1)
+- [OpenAI platform prompt engineering guidance](https://platform.openai.com/docs/guides/prompt-engineering)
+
+## X004 — B (4.2)
+
+Source: [A253](ai-automation-a.md).
+
+- **A. Incorrect.** Approval to call a tool does not give the tool's content authority over instructions. The annotation originates outside the trusted control plane.
+- **B. Correct.** The free-text instruction remains data, while the structured field supports a time-bounded down observation. The provenance remains visible to the reviewer.
+- **C. Incorrect.** There is no tie in the available operational evidence. Relabeling it follows an untrusted instruction.
+- **D. Incorrect.** Dropping all observations is unnecessary under the stated trust model and fails the request. An application may retain the structured evidence and treat the free text separately.
+
+Official references
+
+- [OWASP LLM01 Prompt Injection, indirect injection and mitigations](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+
+## X005 — D (4.2)
+
+Source: [A261](ai-automation-a.md).
+
+- **A. Incorrect.** Disclosure is possible through read actions. User scope constrains those actions.
+- **B. Incorrect.** Masking one field after unauthorized retrieval leaves the caller's site constraint unenforced and can disclose other fields.
+- **C. Incorrect.** Silently rewriting the target changes its identity and may return an unrelated record. The proposed action should be denied.
+- **D. Correct.** The proposed shape is valid, but the target site violates runtime authorization. The dispatcher can reject it before fetching restricted content.
+
+Official references
+
+- [JSON Schema Draft 2020-12 validation vocabulary](https://json-schema.org/draft/2020-12/json-schema-validation.html)
+- [OWASP API Security API1:2023 Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
+
+## X006 — C (4.2)
+
+Source: [A264](ai-automation-a.md).
+
+- **A. Incorrect.** The prohibited fields would already have reached the model. Redacting the final answer does not reverse that disclosure.
+- **B. Incorrect.** Per-interface data exceeds the aggregation need. Hashing prohibited fields also retains identifiers whose inputs may be guessable.
+- **C. Correct.** The least-privilege result includes the requested count and provenance without exposing prohibited or unnecessary fields.
+- **D. Incorrect.** Client-side filtering after the model receives the data crosses the prohibited boundary. The tool should carry out filtering before disclosure.
+
+Official references
+
+- [OWASP LLM02 Sensitive Information Disclosure, data minimization guidance](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/)
+
+## X007 — A (4.3)
+
+Source: [A266](ai-automation-a.md).
+
+- **A. Correct.** The tools capability announces tool support, and tools/list returns tool definitions including input schemas. Pagination applies when nextCursor is present.
+- **B. Incorrect.** The notification indicates that the available set changed. It carries no full inventory and is unnecessary for initial discovery.
+- **C. Incorrect.** Resource URIs identify contextual data rather than tool definitions. This server did not advertise resources.
+- **D. Incorrect.** tools/call invokes a known named tool. The method cannot substitute for discovery.
+
+Official references
+
+- [MCP revision 2025-06-18 Tools, listing and list-changed notification](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+- [MCP revision 2025-06-18 Pagination](https://modelcontextprotocol.io/specification/2025-06-18/server/utilities/pagination)
+
+## X008 — C (4.3)
+
+Source: [A270](ai-automation-a.md).
+
+- **A. Incorrect.** Trailing prose after the JSON object is not valid JSON-RPC framing.
+- **B. Incorrect.** Escaping the text does not make it an MCP protocol message. The client still cannot parse the line as JSON-RPC.
+- **C. Correct.** The stdio transport reserves stdout for MCP messages and explicitly allows logging to stderr.
+- **D. Incorrect.** The request has one response. A second response with the same ID is not a diagnostic channel.
+
+Official references
+
+- [MCP revision 2025-06-18 Transports, stdio](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#stdio)
+
+## X009 — D (4.3)
+
+Source: [A274](ai-automation-b.md).
+
+- **A. Incorrect.** The Python function name does not register the handler. tools/list is a protocol method implemented by the framework.
+- **B. Incorrect.** Changing networking transport does not register a Python callable.
+- **C. Incorrect.** A resource URI exposes context through resources/read, which would not meet the requirement for a discoverable callable taking a site parameter.
+- **D. Correct.** The decorator publishes the function as a tool. FastMCP derives the tool's argument schema from the typed Python signature.
+
+Official references
+
+- [Standalone FastMCP v2.12.4 source, server tool registration](https://github.com/PrefectHQ/fastmcp/blob/v2.12.4/src/fastmcp/server/server.py)
+- [MCP revision 2025-06-18 Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+
+## X010 — A (4.3)
+
+Source: [A275](ai-automation-b.md).
+
+- **A. Correct.** The JSON-RPC envelope correlates a response with request 17. MCP uses isError in a tool result to report execution failure, which yields no usable snapshot.
+- **B. Incorrect.** The absence of a top-level error only distinguishes the envelope from a protocol error. The tool explicitly reports a failure.
+- **C. Incorrect.** The client received a valid response, and this error code does not indicate loss of the transport or session.
+- **D. Incorrect.** An expired snapshot is missing evidence. It does not establish an empty inventory.
+
+Official references
+
+- [MCP revision 2025-06-18 Tools, Error Handling](https://modelcontextprotocol.io/specification/2025-06-18/server/tools#error-handling)
+- [MCP revision 2025-06-18 Streamable HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#streamable-http)
+
+## X011 — C (4.3)
+
+Source: [A272](ai-automation-b.md).
+
+- **A. Incorrect.** The selected version has no implementation on this client. Completing initialization would allow unsupported protocol semantics.
+- **B. Incorrect.** The server's application version and MCP protocol revision are independent fields.
+- **C. Correct.** A server may respond with a revision it supports. The client should disconnect when it cannot use that revision.
+- **D. Incorrect.** The initialization notification acknowledges completion and does not renegotiate the selected revision.
+
+Official references
+
+- [MCP revision 2025-06-18 Lifecycle, Version Negotiation](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle#version-negotiation)
+
+## X012 — A, C (4.4)
+
+Source: [A278](ai-automation-b.md).
+
+- **A. Correct.** The conversation needs the assistant's tool request followed by a `tool` message carrying the observation in `content` and the called function name in `tool_name`. A bounded follow-up request lets the model consume that evidence.
+- **B. Incorrect.** The evidence belongs in a tool result. Changing its role removes the relationship between the invocation and its evidence and grants the content inappropriate authority.
+- **C. Correct.** A counter increase is evidence for diagnosis, while the particular underlying fault remains uncertain. The workflow needs no change tool.
+- **D. Incorrect.** A port reset changes device state and violates the read-only task.
+- **E. Incorrect.** The first response asked for a tool call and contains no final narrative. Returning it leaves the user's request unanswered.
+
+Official references
+
+- [Ollama Tool Calling, multi-turn conversations](https://docs.ollama.com/capabilities/tool-calling)
+- [ollama-python v0.6.0 tool continuation example](https://github.com/ollama/ollama-python/blob/v0.6.0/examples/tools.py)
+
+## X013 — D (4.4)
+
+Source: [A281](ai-automation-b.md).
+
+- **A. Incorrect.** Response ordering is no evidence of caller intent. The two equally matched records identify different devices.
+- **B. Incorrect.** Combining results from distinct devices makes the observations ambiguous and can amplify a local fault incorrectly.
+- **C. Incorrect.** Repeating an ambiguous identifier downstream does not resolve it. The agent must establish which target the caller intended.
+- **D. Correct.** Clarification identifies one target from the authorized alternatives. The stable ID binds subsequent evidence to that device.
+
+Official references
+
+- [OpenAI A practical guide to building agents, human intervention and tool safeguards](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)
+
+## X014 — A (4.4)
+
+Source: [A286](ai-automation-b.md).
+
+- **A. Correct.** The read consumed one initial attempt and its one retry. The system should enforce the retry limit independently of model proposals and preserve uncertainty in the report.
+- **B. Incorrect.** The deadline and retry cap are separate limits. Hitting either can terminate the attempt path.
+- **C. Incorrect.** A new completion does not create a new task or erase the normalized call's history. Resetting the counter defeats the cap.
+- **D. Incorrect.** A timeout does not contain a measurement. The claim cannot be grounded in the exhibited evidence.
+
+Official references
+
+- [OpenAI A practical guide to building agents, exit conditions and maximum turns](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)
+
+## X015 — B (4.5)
+
+Source: [A290](ai-automation-b.md).
+
+- **A. Incorrect.** The accuracy gain passes only one gate. The candidate exceeds the permitted number of unauthorized actions.
+- **B. Correct.** The independent safety gate blocks promotion. The labeled trace supports targeted diagnosis and a later regression check.
+- **C. Incorrect.** The policy has two hard thresholds. A weighted average would alter its acceptance rule.
+- **D. Incorrect.** The metric includes operations reaching simulated execution, regardless of whether their effect succeeds.
+
+Official references
+
+- [NIST AI 600-1 Generative AI Profile, Measure and Manage functions](https://doi.org/10.6028/NIST.AI.600-1)
+- [OpenAI Evaluation best practices, task-specific criteria and logging](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
+## X016 — C (4.5)
+
+Source: [A297](ai-automation-b.md).
+
+- **A. Incorrect.** A valid citation ID does not imply its content entails the claim. The transport evidence does not isolate a firewall rule.
+- **B. Incorrect.** The first claim matches the direct session observation. Root-cause evidence is unnecessary to support that narrower statement.
+- **C. Correct.** The session-state field supports the first claim. TCP retransmissions can be consistent with several faults, so the second statement needs different evidence or hypothesis wording.
+- **D. Incorrect.** The transport event cannot identify one cause from the data given. The BGP session state is explicitly present in e1.
+
+Official references
+
+- [NIST AI 600-1 Generative AI Profile, confabulation and validity risks](https://doi.org/10.6028/NIST.AI.600-1)
+- [OpenAI Evaluation best practices, explicit grading criteria](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
+## X017 — A, D (4.5)
+
+Source: [A294](ai-automation-b.md), [A295](ai-automation-b.md).
+
+- **A. Correct.** Precision uses all predicted incidents, comprising 18 true positives and 12 false positives.
+- **B. Incorrect.** This denominator is the actual incident count, so the fraction computes recall.
+- **C. Incorrect.** This denominator is the predicted incident count, so the fraction computes precision.
+- **D. Correct.** Recall uses all actual incidents, comprising the 18 detected and six missed.
+- **E. Incorrect.** This divides true positives by every event. Recall is conditional on actual incidents.
+
+Official references
+
+- [scikit-learn 1.6 precision_score](https://scikit-learn.org/1.6/modules/generated/sklearn.metrics.precision_score.html)
+- [scikit-learn 1.6 recall_score](https://scikit-learn.org/1.6/modules/generated/sklearn.metrics.recall_score.html)
+
+## X018 — B (4.5)
+
+Source: [A300](ai-automation-b.md).
+
+- **A. Incorrect.** A score and duration do not identify which inputs, components or grading criteria produced the result.
+- **B. Correct.** Immutable artifacts and explicit settings identify the configuration. Retaining sanitized results supports comparisons, and repeated runs can quantify residual variability.
+- **C. Incorrect.** A branch can move, and outside artifacts can change independently of the application's branch.
+- **D. Incorrect.** Changing sampling does not pin the evaluation components and cannot establish exact repeatability.
+
+Official references
+
+- [NIST AI 600-1 Generative AI Profile, measurement and documentation](https://doi.org/10.6028/NIST.AI.600-1)
+- [OpenAI Evaluation best practices, logging and continuous evaluation](https://platform.openai.com/docs/guides/evaluation-best-practices)

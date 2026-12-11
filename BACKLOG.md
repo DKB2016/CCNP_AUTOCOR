@@ -155,3 +155,17 @@ Bank Z grew from 53 to 82 questions and matching keys. Network Automation grew f
 The baseline audit found malformed multi-file YAML in Z001 and two offline VLAN exhibits that contradicted the pinned cisco.ios module's device-capability check. Split the files in Z001, switched Z002 and Z013 to resource modules with offline execution paths, and clarified Z003, Z016, Z023, Z024, Z038, Z047 and Z048. Z025 is classified under 1.2 because it tests Terraform resource identity. The answer key preserves the chosen letters of all revised baseline questions.
 
 Structural and syntax validation checked Z001–Z082, 113 labelled exhibit blocks, 54 unique verified source mappings, key parity, and applicable YAML, JSON and Python syntax. Checked tagged Cisco IOS collection and IOS XE provider schemas. Executed deterministic Jinja/MTU and API fixtures, including retry timing, Meraki cursor handling, ISE detail paths and partial failures, and APIC pagination completeness. The Z059 fixture passed valid-token acceptance and wrong-audience, missing-expiry and expired-token rejection using tagged PyJWT 2.10.1 source. Controller, device and Terraform provider execution remain pending. The bank supports blueprint-wide Network Automation practice. The long-term 90-item domain target has 23 items remaining. Quality accepted remains 0/300.
+
+## 2026-12-11 — Exhibit banks for IaC, Operations and AI
+
+The Network Automation commit `ec71061288075900808050ebccce7d2e65130e20` was verified by exact readback from `main` at 82 Bank Z pairs. Added 53 professionally formatted questions and keys for the other domains: I001–I018, O001–O017 and X001–X018. The [assessment index](assessments/README.md) includes the complementary Bank Z items. The 300 legacy study questions and timed forms remain available for source traceability.
+
+| Primary domain | Before this follow-up | Current pairs | Authored target | Remaining |
+|---|---:|---:|---:|---:|
+| Network Automation | 38 | 67 | 90 | 23 |
+| Infrastructure as Code | 9 | 27 | 90 | 63 |
+| Operations | 6 | 23 | 60 | 37 |
+| AI Automation | 0 | 18 | 60 | 42 |
+| **Total** | **53** | **135** | **300** | **165** |
+
+The assembled inventory passed structural checks for 135 contiguous question/key pairs across four banks, 177 language-labelled exhibit blocks, stated versus keyed answer counts, referenced rationales, and 108 unique legacy IDs verified against the source banks. Offline syntax checking parsed applicable YAML, JSON and JSON Lines and compiled Python. Separate fixture runs verified Git path, merge and revert behavior, Compose configuration rendering, NetBox scoping, gNMI counter arithmetic, syslog filtering and trace correlation, raw webhook verification, TLS chain completion, mocked MCP/Ollama conversation behavior and grader metrics. Spot review also checked the versioned Ollama client tool response shape and GitLab and pyATS behavior. These are local checks, source review and illustrative exhibits. Full independent acceptance and live systems execution remain pending. Quality accepted remains 0/300.
