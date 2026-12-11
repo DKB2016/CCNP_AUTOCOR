@@ -131,3 +131,7 @@ Active inventory 22/30 questions and keys; eight remaining; accepted 0/300. Z022
 
 ## 2026-12-10 — Z023–Z024 IP intent validation
 Author-reviewed for realistic exhibit, selection uniqueness and individual rationale; Python 3.12 ipaddress and official Cisco v2 blueprint retrieved. Z023 VRF-scoped overlap and interface identity; Z024 strict canonical parsing and complete containment (1.4/3.6). Runtime and independent review pending. Evidence: [{"p":"assessments/network-automation-z.md","commit":"67d5d95057a1a5e6c0c604997c5420aa4181c129","verified":true,"count":24},{"p":"assessments/network-automation-z-key.md","commit":"c5ebcac2ed5c2ee37579c6755eb0079e7b463aff","verified":true,"count":24},{"p":"COVERAGE.md","commit":"df324440a7ad528693205264ae205fb6fb9eda10","verified":true}]. Active target 24/30, six remaining; accepted 0/300. Existing bank and lab review remain outstanding; no live or objective promotion.
+
+## 2026-12-11 — Z025 Terraform address identity
+[{"path":"assessments/network-automation-z.md","commit":"9b7dd10fd4700f691e636961efbfa27eea1cd8ee","verified":true,"count":25},{"path":"assessments/network-automation-z-key.md","commit":"ede878151b2f29492c8610c92c4e166a96399814","verified":true,"count":25}]
+Author-reviewed exhibit and separate rationale; independent review, documentation retrieval and Terraform execution pending. Active inventory 25/30 if both verified; five remaining; accepted 0/300. Next: Z026 NETCONF candidate transaction. No live or coverage promotion.
