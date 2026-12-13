@@ -1072,7 +1072,7 @@ JSON encoding: https://www.rfc-editor.org/rfc/rfc7951.html#section-6.9
 
 Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
 
-## Z93 — A (2.1.a)
+## Z093 — A (2.1.a)
 
 Source: [A122](infrastructure-as-code-b.md).
 
@@ -1084,7 +1084,7 @@ Source: [A122](infrastructure-as-code-b.md).
 Official references: https://git-scm.com/docs/git-diff/2.43.0
 
 
-## Z94 — B (2.1.d)
+## Z094 — B (2.1.d)
 
 Source: [A155](infrastructure-as-code-c.md).
 
@@ -1096,7 +1096,7 @@ Source: [A155](infrastructure-as-code-c.md).
 Official references: https://git-scm.com/docs/git-switch/2.43.0
 
 
-## Z95 — C (2.1.e)
+## Z095 — C (2.1.e)
 
 Source: [A156](infrastructure-as-code-c.md).
 
@@ -1108,7 +1108,7 @@ Source: [A156](infrastructure-as-code-c.md).
 Official references: https://git-scm.com/docs/git-revert/2.43.0
 
 
-## Z96 — D (2.7)
+## Z096 — D (2.7)
 
 Source: [A150](infrastructure-as-code-b.md).
 
@@ -1120,7 +1120,7 @@ Source: [A150](infrastructure-as-code-b.md).
 Official references: https://yaml.org/spec/1.2.2/#mapping
 
 
-## Z97 — A (2.7)
+## Z097 — A (2.7)
 
 Source: [A177](infrastructure-as-code-c.md).
 
@@ -1133,7 +1133,7 @@ Official references: https://www.rfc-editor.org/rfc/rfc7950.html#section-7.8.2
 - https://www.rfc-editor.org/rfc/rfc7951.html#section-6.1
 
 
-## Z98 — B (2.2)
+## Z098 — B (2.2)
 
 Source: [A129](infrastructure-as-code-b.md).
 
@@ -1144,3 +1144,54 @@ Source: [A129](infrastructure-as-code-b.md).
 
 Official references: https://pip.pypa.io/en/stable/user_guide/#requirements-files
 
+## Z099 — B (2.1.c)
+
+Source: [A124](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Soft reset keeps the changes staged.
+- **B. Correct.** Mixed reset moves HEAD and resets the index while retaining working-tree changes.
+- **C. Incorrect.** Hard reset discards the tracked changes.
+- **D. Incorrect.** Revert creates an inverse commit rather than retaining the edits unstaged.
+
+Official reference: https://git-scm.com/docs/git-reset
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z100 — C (2.1.d)
+
+Source: [A098](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Explicit HEAD restores both index and working tree to the committed version.
+- **B. Incorrect.** Path reset changes the index, not the working tree.
+- **C. Correct.** With no tree argument checkout restores the working tree from the index.
+- **D. Incorrect.** The ours selector is for unmerged index entries; this path is not unmerged.
+
+Official reference: https://git-scm.com/docs/git-checkout
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z101 — D (2.2)
+
+Source: [A159](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** Test failures normally return 1.
+- **B. Incorrect.** Interruption normally returns 2.
+- **C. Incorrect.** Exit 5 is not a successful suite.
+- **D. Correct.** Exit 5 means no tests were collected; inspect discovery.
+
+Official reference: https://docs.pytest.org/en/stable/reference/exit-codes.html
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z102 — A (2.4)
+
+Source: [A169](infrastructure-as-code-c.md).
+
+- **A. Correct.** Finally executes on ordinary exception unwinding and targets the owned lab.
+- **B. Incorrect.** Other stopped labs may belong to other users.
+- **C. Incorrect.** Suppressing failure does not guarantee cleanup.
+- **D. Incorrect.** Removing the lab before checks invalidates the test.
+
+Official reference: https://docs.python.org/3.12/tutorial/errors.html#defining-clean-up-actions
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
