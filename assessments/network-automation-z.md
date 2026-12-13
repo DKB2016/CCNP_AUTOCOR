@@ -2451,7 +2451,7 @@ B. {"edge-address:interface":{"dhcp":[null]}}
 C. {"edge-address:interface":{}}
 D. {"edge-address:interface":{"static-ip":"192.0.2.10"}}
 
-## Z93
+## Z093
 
 Refer to the exhibit. Git 2.43. A merge conflict has been resolved and staged. Before committing, the reviewer needs to inspect the exact staged change relative to the current branch tip.
 
@@ -2470,7 +2470,7 @@ C. git diff --check
 D. git status --short
 
 
-## Z94
+## Z094
 
 Refer to the exhibit. Git 2.43. The working tree is clean. An engineer must inspect the old release without moving the main branch or creating a new branch.
 
@@ -2490,7 +2490,7 @@ C. git switch -c audit v1.0
 D. git revert v1.0
 
 
-## Z95
+## Z095
 
 Refer to the exhibit. Git 2.43. All commits are published on main. The rollback was erroneous and the original change must be restored without rewriting history. Assume no conflicts.
 
@@ -2509,7 +2509,7 @@ C. git revert b2b2b2b
 D. git checkout a1a1a1a
 
 
-## Z96
+## Z096
 
 Refer to the exhibit. YAML 1.2.2 and RFC 7951. An intent converter must reject ambiguous input before converting it to JSON. The two values below represent competing VLAN requests.
 
@@ -2528,7 +2528,7 @@ C. Convert both values into an array automatically.
 D. Reject duplicate mapping keys before schema validation.
 
 
-## Z97
+## Z097
 
 Refer to the exhibit. YANG 1.1 and RFC 7951. The operator needs two VLAN records with the same VLAN ID at different sites. Validate the complete configuration against this module.
 
@@ -2553,7 +2553,7 @@ C. {"site":"east","id":120}, {"id":120}
 D. {"site":"east","id":120}, {"site":"west","id":"120"}
 
 
-## Z98
+## Z098
 
 Refer to the exhibit. GitLab 17.x and Python 3.12. A job previously succeeded on a reused environment but fails on a fresh runner. The approved package index contains all required dependencies.
 
@@ -2572,3 +2572,79 @@ B. Add a reviewed requirements file containing PyYAML and install it before vali
 C. Set allow_failure: true.
 D. Cache the previous job log.
 
+## Z099
+
+Refer to the exhibit. Assume Git 2.43. The branch is private, initially clean, and the last commit modified only inventory.yml. The engineer wants to undo the commit while keeping its changes unstaged.
+
+```console
+$ git log -2 --oneline
+b123456 Update inventory
+a123456 Baseline
+$ git status --short
+```
+
+Which command meets the requirement? (Choose one.)
+
+A. git reset --soft HEAD~1
+B. git reset --mixed HEAD~1
+C. git reset --hard HEAD~1
+D. git revert HEAD
+
+## Z100
+
+Refer to the exhibit. Assume Git 2.43. The index contains the reviewed VLAN change; a later unstaged edit is unwanted. No other files need modification.
+
+```console
+$ git status --short
+MM vlans.yml
+$ git diff --cached -- vlans.yml
+-  name: OLD
++  name: USERS
+$ git diff -- vlans.yml
+-  name: USERS
++  name: TEMP
+```
+
+Which command restores the reviewed working-tree version without changing the index? (Choose one.)
+
+A. git checkout HEAD -- vlans.yml
+B. git reset HEAD -- vlans.yml
+C. git checkout -- vlans.yml
+D. git checkout --ours -- vlans.yml
+
+## Z101
+
+Refer to the exhibit. Assume Python 3.12 and pytest 8.x. The CI job invokes pytest directly without exit-code overrides.
+
+```console
+$ pytest -q tests/network
+no tests ran in 0.01s
+$ echo $?
+5
+```
+
+What should the engineer investigate first? (Choose one.)
+
+A. A failed assertion in a collected test
+B. An interrupted test session
+C. A successful suite with zero failures
+D. Test discovery paths and naming conventions
+
+## Z102
+
+Refer to the exhibit. Assume Python 3.12 and CML 2.x. The adapter methods below are local wrappers, not literal CML SDK methods. Each run owns only the lab it creates; the wrapper returns its ID on success.
+
+```python
+lab_id = cml.create_lab(run_id)
+cml.start_lab(lab_id)
+assert cml.wait_ready(lab_id, timeout=120)
+run_checks(lab_id)
+cml.remove_owned_lab(lab_id, run_id)
+```
+
+Which change prevents a failed readiness assertion from bypassing cleanup? (Choose one.)
+
+A. Wrap start, readiness and checks in try/finally; call ownership-checked cleanup in finally and report cleanup errors.
+B. Delete every stopped lab before each run.
+C. Catch AssertionError and report the run as successful.
+D. Move cleanup immediately before run_checks.
