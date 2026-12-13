@@ -2648,3 +2648,96 @@ A. Wrap start, readiness and checks in try/finally; call ownership-checked clean
 B. Delete every stopped lab before each run.
 C. Catch AssertionError and report the run as successful.
 D. Move cleanup immediately before run_checks.
+
+## Z103
+
+Refer to the exhibit. Assume Git 2.43. A clean detached HEAD contains a new commit that must remain reachable before switching to main.
+
+```console
+$ git status --short --branch
+## HEAD (no branch)
+$ git log -1 --oneline
+abc1234 Fix inventory
+```
+
+Which command creates a named reference to the current commit? (Choose one.)
+
+A. git branch rescue HEAD
+B. git branch rescue main
+C. git checkout main
+D. git reset --hard main
+
+## Z104
+
+Refer to the exhibit. Assume GitLab 17.11. The only online runner accepts untagged jobs and has tag linux; no other runners exist.
+
+```yaml
+validate:
+  tags: [network]
+  script:
+    - pytest
+```
+
+The job is pending with no trace. Which change addresses the demonstrated scheduling mismatch? (Choose one.)
+
+A. Change pytest assertions.
+B. Set artifacts:when to always.
+C. Register an eligible runner with the network tag.
+D. Increase Python recursion limit.
+
+## Z105
+
+Refer to the exhibit. Assume CML 2.x. A disposable IOS XE node has been stopped after a test. Its saved configuration must be removed before the next test; evidence has already been exported.
+
+```text
+Node: r1
+State: STOPPED
+Saved configuration: present
+Next run: clean node state
+```
+
+Which lifecycle action is appropriate? (Choose one.)
+
+A. Start the node again.
+B. Wipe the stopped node before restarting.
+C. Stop the already stopped node again.
+D. Rename the node.
+
+## Z106
+
+Refer to the exhibit. Assume YANG 1.1 and RFC 7951. The server accepts configuration writes only. Both leaves are implemented.
+
+```yang
+container port {
+  leaf description { type string; }
+  leaf oper-up { config false; type boolean; }
+}
+```
+
+Which member may be included in a configuration write to port? (Choose one.)
+
+A. oper-up only
+B. Both leaves
+C. Neither leaf
+D. description only
+
+## Z107
+
+Refer to the exhibit. Assume RFC 7951. Module acme-port defines the top-level container below. Its YANG prefix is ap.
+
+```yang
+module acme-port {
+  namespace "urn:acme:port";
+  prefix ap;
+  container port {
+    leaf name { type string; }
+  }
+}
+```
+
+Which JSON object correctly encodes the top-level container? (Choose one.)
+
+A. {"ap:port":{"name":"eth0"}}
+B. {"port":{"name":"eth0"}}
+C. {"acme-port:port":{"name":"eth0"}}
+D. {"urn:acme:port:port":{"name":"eth0"}}
