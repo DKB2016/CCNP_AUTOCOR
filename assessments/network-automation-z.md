@@ -2360,3 +2360,93 @@ A. Replace the empty object with null.
 B. Remove the routing container.
 C. Add "router-id": "192.0.2.1" inside the routing object.
 D. Add "ei:router-id": "192.0.2.1" at the JSON root.
+
+## Z089
+
+Refer to the exhibit. Git 2.43. The release branch and main are public. The selected fix applies without conflicts. The release audit requires the original commit ID in the new commit message, without merging unrelated main changes.
+
+```console
+$ git switch release/17.15
+$ git log main -1 --oneline
+8f1a2b3 Fix VLAN validation
+```
+
+Which command meets the audit requirement? (Choose one.)
+
+A. git cherry-pick -x 8f1a2b3
+B. git cherry-pick --no-commit 8f1a2b3
+C. git merge main
+D. git cherry-pick --signoff 8f1a2b3
+
+## Z090
+
+Refer to the exhibit. GitLab 17.x. The project has only the two eligible project runners shown below; both are online, accept this unprotected branch, and have free capacity. The job requires both tags because it needs the RHEL network environment.
+
+```text
+Job tags: [rhel9, network]
+Runner A tags: [rhel9, docker]
+Runner B tags: [network, ubuntu]
+Job status: pending (no matching runner)
+```
+
+Which change allows the job to run while preserving the environment requirement? (Choose one.)
+
+A. Increase the pip timeout.
+B. Remove the network tag from the job.
+C. Register an eligible RHEL 9 runner with network access and both required tags.
+D. Set allow_failure: true.
+
+## Z091
+
+Refer to the exhibit. Docker Compose v2, Linux Docker Engine 27, bridge networks. No host networking or proxy is configured. The worker needs external connectivity; the database must have only the isolated network.
+
+```yaml
+services:
+  worker:
+    image: example/worker:1
+    networks: [backend, uplink]
+  db:
+    image: postgres:16
+    networks: [backend]
+networks:
+  backend:
+    internal: true
+  uplink: {}
+```
+
+Which connectivity conclusion follows from the network configuration? (Choose one.)
+
+A. Neither service can communicate with the other.
+B. The database gains external connectivity because the worker has two networks.
+C. The worker loses external connectivity on every network.
+D. The worker can reach the database over backend and can use uplink for external connectivity.
+
+## Z092
+
+Refer to the exhibit. YANG 1.1, RFC 7951 JSON. A complete configuration datastore is validated against the following module. The operator wants DHCP only.
+
+```yang
+module edge-address {
+  yang-version 1.1;
+  namespace "urn:example:edge-address";
+  prefix ea;
+  container interface {
+    choice addressing {
+      mandatory true;
+      case dynamic {
+        leaf dhcp { type empty; }
+      }
+      case fixed {
+        leaf static-ip { type string; }
+      }
+    }
+  }
+}
+```
+
+Which JSON instance satisfies the schema and the operator's intent? (Choose one.)
+
+A. {"edge-address:interface":{"dhcp":[null],"static-ip":"192.0.2.10"}}
+B. {"edge-address:interface":{"dhcp":[null]}}
+C. {"edge-address:interface":{}}
+D. {"edge-address:interface":{"static-ip":"192.0.2.10"}}
