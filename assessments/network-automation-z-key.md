@@ -939,3 +939,81 @@ Official references
 
 - [Cisco IOS XE provider v1.2.0 interface OSPF resource](https://github.com/CiscoDevNet/terraform-provider-iosxe/blob/v1.2.0/docs/resources/interface_ospf.md)
 - [RFC 2328 §8.2, OSPF area checks on received packets](https://www.rfc-editor.org/rfc/rfc2328.html#section-8.2)
+
+## Z083 — B (2.1.a)
+
+Source: [A121](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Fast-forward moves main to the feature tip without a merge commit.
+- **B. Correct.** --no-ff creates a merge commit even when main is an ancestor of feature.
+- **C. Incorrect.** Squash records an ordinary single-parent commit.
+- **D. Incorrect.** Reset moves the branch pointer without recording integration ancestry.
+
+Official reference: https://git-scm.com/docs/git-merge/2.43.0
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z084 — C (2.1.b)
+
+Source: [A123](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Skip omits the selected commit.
+- **B. Incorrect.** Abort restores the pre-operation state.
+- **C. Correct.** Adding the resolved file clears its unmerged index entries; continue completes the pick.
+- **D. Incorrect.** Checking out the incoming side overwrites the engineer's reviewed resolution.
+
+Official reference: https://git-scm.com/docs/git-cherry-pick/2.43.0
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z085 — D (2.5)
+
+Source: [A140](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Read-only controls writes, not whether the mount obscures image files.
+- **B. Incorrect.** Startup ordering cannot change mount visibility.
+- **C. Incorrect.** The same bind mount still obscures the rebuilt directory.
+- **D. Correct.** Moving the mount preserves the image directory and exposes the separate host override directory.
+
+Official reference: https://docs.docker.com/engine/storage/bind-mounts/#bind-mounting-over-existing-data
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z086 — A (2.5)
+
+Source: [A141](infrastructure-as-code-b.md).
+
+- **A. Correct.** The exec-form command makes the foreground collector the main container process, so its lifetime and exit status govern the container.
+- **B. Incorrect.** The shell exits immediately.
+- **C. Incorrect.** The shell lifetime is bounded by sleep rather than the collector.
+- **D. Incorrect.** Tail can keep the container running after the collector fails and does not propagate its exit status.
+
+Official reference: https://docs.docker.com/reference/dockerfile/#cmd
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z087 — B (2.5)
+
+Source: [A142](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Project-scoped networks are separate by default and attaching every service violates isolation.
+- **B. Correct.** Both projects reference the existing external network; explicit membership limits shared connectivity to the selected services while retaining their default-network access.
+- **C. Incorrect.** Host port publication does not join the selected services to the shared bridge.
+- **D. Incorrect.** Host networking bypasses the requested bridge isolation.
+
+Official reference: https://docs.docker.com/compose/how-tos/networking/#use-an-existing-network
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z088 — C (2.7)
+
+Source: [A149](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** A container is encoded as an object, not null.
+- **B. Incorrect.** Omitting the presence container disables the requested feature.
+- **C. Correct.** The instantiated presence container requires its mandatory child, and the supplied string satisfies the declared type.
+- **D. Incorrect.** The leaf belongs inside routing; the YANG prefix is also not the RFC 7951 module-name qualifier.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc7950.html#section-7.6.5
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
