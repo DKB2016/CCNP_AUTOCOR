@@ -117,3 +117,7 @@ The [assessment index](assessments/README.md) links to questions, separate keys 
 | AI Automation | 4.1 AI-assisted engineering 3, 4.2 AI risk and governance 3, 4.3 MCP 5, 4.4 agents 3, 4.5 evaluation 4 | X001–X018 |
 
 All numbered objectives now have exhibit-based practice. The authored counts describe breadth at the practice-bank level. The target remains 300 items and independent review and live evidence remain pending. No validation status was promoted.
+
+## 2026-12-12 — Legacy migration Z083–Z088
+
+Six IaC conversions: A121 → Z083 (2.1.a), A123 → Z084 (2.1.b), A140 → Z085 (2.5), A141 → Z086 (2.5), A142 → Z087 (2.5), A149 → Z088 (2.7). Source bank retained. Author review and exact main readback complete; independent review and runtime execution pending. Questions commit [083c666](https://github.com/DKB2016/CCNP_AUTOCOR/commit/083c66614278b0719a47f6a3b6a0baf76d933eb5); key commit [3759f19](https://github.com/DKB2016/CCNP_AUTOCOR/commit/3759f196f82324c64233257584daf7a6f905095a). Bank Z 82 → 88; total authored 135 → 141 (67 network, 33 IaC, 23 operations, 18 AI); independent acceptance 0/300. Next: Z089 onward, screen A129, A150 and remaining legacy IaC sources against existing keys. No live or independent validation claimed. Existing exams retained.
