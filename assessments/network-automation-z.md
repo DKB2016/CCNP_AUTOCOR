@@ -2450,3 +2450,125 @@ A. {"edge-address:interface":{"dhcp":[null],"static-ip":"192.0.2.10"}}
 B. {"edge-address:interface":{"dhcp":[null]}}
 C. {"edge-address:interface":{}}
 D. {"edge-address:interface":{"static-ip":"192.0.2.10"}}
+
+## Z93
+
+Refer to the exhibit. Git 2.43. A merge conflict has been resolved and staged. Before committing, the reviewer needs to inspect the exact staged change relative to the current branch tip.
+
+```console
+$ git status --short
+M  inventory.yml
+$ git diff
+$ git diff --name-only
+```
+
+Which command displays the staged patch? (Choose one.)
+
+A. git diff --cached
+B. git diff HEAD --name-only
+C. git diff --check
+D. git status --short
+
+
+## Z94
+
+Refer to the exhibit. Git 2.43. The working tree is clean. An engineer must inspect the old release without moving the main branch or creating a new branch.
+
+```console
+$ git branch --show-current
+main
+$ git tag --list
+v1.0
+v2.0
+```
+
+Which command meets the requirement? (Choose one.)
+
+A. git reset --hard v1.0
+B. git switch --detach v1.0
+C. git switch -c audit v1.0
+D. git revert v1.0
+
+
+## Z95
+
+Refer to the exhibit. Git 2.43. All commits are published on main. The rollback was erroneous and the original change must be restored without rewriting history. Assume no conflicts.
+
+```console
+$ git log -3 --oneline
+c3c3c3c Update documentation
+b2b2b2b Revert VLAN audit
+ a1a1a1a Add VLAN audit
+```
+
+Which command restores the change while retaining the documentation commit? (Choose one.)
+
+A. git reset --hard a1a1a1a
+B. git revert a1a1a1a
+C. git revert b2b2b2b
+D. git checkout a1a1a1a
+
+
+## Z96
+
+Refer to the exhibit. YAML 1.2.2 and RFC 7951. An intent converter must reject ambiguous input before converting it to JSON. The two values below represent competing VLAN requests.
+
+```yaml
+interface:
+  name: Ethernet1/1
+  vlan: 120
+  vlan: 220
+```
+
+Which preprocessing policy preserves the integrity of the intent? (Choose one.)
+
+A. Always keep the first value.
+B. Always keep the last value.
+C. Convert both values into an array automatically.
+D. Reject duplicate mapping keys before schema validation.
+
+
+## Z97
+
+Refer to the exhibit. YANG 1.1 and RFC 7951. The operator needs two VLAN records with the same VLAN ID at different sites. Validate the complete configuration against this module.
+
+```yang
+module site-vlan {
+  yang-version 1.1;
+  namespace "urn:example:site-vlan";
+  prefix sv;
+  list vlan {
+    key "site id";
+    leaf site { type string; }
+    leaf id { type uint16; }
+  }
+}
+```
+
+Which pair of list entries is valid and meets the requirement? (Choose one.)
+
+A. {"site":"east","id":120}, {"site":"west","id":120}
+B. {"site":"east","id":120}, {"site":"east","id":120}
+C. {"site":"east","id":120}, {"id":120}
+D. {"site":"east","id":120}, {"site":"west","id":"120"}
+
+
+## Z98
+
+Refer to the exhibit. GitLab 17.x and Python 3.12. A job previously succeeded on a reused environment but fails on a fresh runner. The approved package index contains all required dependencies.
+
+```yaml
+test:
+  image: python:3.12
+  script:
+    - python -c 'import yaml'
+    - python validate.py
+```
+
+Which change makes the dependency contract explicit? (Choose one.)
+
+A. Retry the job until it lands on a warm runner.
+B. Add a reviewed requirements file containing PyYAML and install it before validation.
+C. Set allow_failure: true.
+D. Cache the previous job log.
+
