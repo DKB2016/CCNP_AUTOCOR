@@ -1017,3 +1017,57 @@ Source: [A149](infrastructure-as-code-b.md).
 Official reference: https://www.rfc-editor.org/rfc/rfc7950.html#section-7.6.5
 
 Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z089 — A (2.1.b)
+
+Source: [A153](infrastructure-as-code-c.md).
+
+- **A. Correct.** The -x option appends the original commit reference to the new commit message for a conflict-free pick.
+- **B. Incorrect.** This applies changes without creating the required commit.
+- **C. Incorrect.** This integrates branch history, potentially including unrelated changes.
+- **D. Incorrect.** Signoff adds a Signed-off-by trailer, not the original commit reference.
+
+Official reference: https://git-scm.com/docs/git-cherry-pick/2.43.0
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z090 — C (2.2)
+
+Source: [A157](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** The job has not started, so pip is not involved.
+- **B. Incorrect.** This drops a required environment constraint.
+- **C. Correct.** GitLab requires a runner to have every job tag; the new runner satisfies both requirements.
+- **D. Incorrect.** This changes failure handling, not runner matching.
+
+Official reference: https://docs.gitlab.com/ci/runners/configure_runners/#a-runner-and-a-job-have-multiple-tags
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z091 — D (2.5)
+
+Source: [A170](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** Both services share backend.
+- **B. Incorrect.** Network membership is per service; the worker does not automatically route database traffic externally.
+- **C. Incorrect.** The internal setting applies to backend, not uplink.
+- **D. Correct.** The shared internal bridge supports service communication, and the worker also belongs to a noninternal bridge.
+
+Official reference: https://docs.docker.com/reference/compose-file/networks/#internal
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z092 — B (2.7)
+
+Source: [A179](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** The two leaves belong to mutually exclusive cases.
+- **B. Correct.** The dynamic case alone is selected; the empty leaf uses the RFC 7951 encoding.
+- **C. Incorrect.** Neither case is selected, violating the mandatory choice.
+- **D. Incorrect.** The fixed case is valid but does not satisfy DHCP intent.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc7950.html#section-7.9
+
+JSON encoding: https://www.rfc-editor.org/rfc/rfc7951.html#section-6.9
+
+Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
