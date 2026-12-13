@@ -1071,3 +1071,76 @@ Official reference: https://www.rfc-editor.org/rfc/rfc7950.html#section-7.9
 JSON encoding: https://www.rfc-editor.org/rfc/rfc7951.html#section-6.9
 
 Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z93 — A (2.1.a)
+
+Source: [A122](infrastructure-as-code-b.md).
+
+- **A. Correct.** Compares the index with HEAD and displays the patch.
+- **B. Incorrect.** Lists paths rather than the patch.
+- **C. Incorrect.** Checks unstaged changes for whitespace errors.
+- **D. Incorrect.** Reports status rather than the patch.
+
+Official references: https://git-scm.com/docs/git-diff/2.43.0
+
+
+## Z94 — B (2.1.d)
+
+Source: [A155](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** Moves the current branch.
+- **B. Correct.** Detaches HEAD at the tag without moving main.
+- **C. Incorrect.** Creates a new branch.
+- **D. Incorrect.** Attempts an inverse commit on main.
+
+Official references: https://git-scm.com/docs/git-switch/2.43.0
+
+
+## Z95 — C (2.1.e)
+
+Source: [A156](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** Moves main and discards later history from its tip.
+- **B. Incorrect.** Attempts to invert the original change again.
+- **C. Correct.** Inverts the rollback in a new commit.
+- **D. Incorrect.** Detaches HEAD rather than restoring main.
+
+Official references: https://git-scm.com/docs/git-revert/2.43.0
+
+
+## Z96 — D (2.7)
+
+Source: [A150](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Silently loses the second request.
+- **B. Incorrect.** Silently loses the first request.
+- **C. Incorrect.** Changes the data model without authorization.
+- **D. Correct.** YAML mapping keys must be unique; reject ambiguity before conversion.
+
+Official references: https://yaml.org/spec/1.2.2/#mapping
+
+
+## Z97 — A (2.7)
+
+Source: [A177](infrastructure-as-code-c.md).
+
+- **A. Correct.** The composite keys differ and both IDs are numeric.
+- **B. Incorrect.** The complete key is duplicated.
+- **C. Incorrect.** The second entry lacks a key leaf.
+- **D. Incorrect.** RFC 7951 encodes uint16 as a JSON number, not a string.
+
+Official references: https://www.rfc-editor.org/rfc/rfc7950.html#section-7.8.2
+- https://www.rfc-editor.org/rfc/rfc7951.html#section-6.1
+
+
+## Z98 — B (2.2)
+
+Source: [A129](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Relies on undeclared state.
+- **B. Correct.** Installs the declared dependency in a clean environment.
+- **C. Incorrect.** Masks the failure rather than resolving it.
+- **D. Incorrect.** Logs do not install packages.
+
+Official references: https://pip.pypa.io/en/stable/user_guide/#requirements-files
+
