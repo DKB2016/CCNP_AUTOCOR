@@ -1195,3 +1195,68 @@ Source: [A169](infrastructure-as-code-c.md).
 Official reference: https://docs.python.org/3.12/tutorial/errors.html#defining-clean-up-actions
 
 Exhibit is illustrative; author-reviewed, independent and runtime validation pending.
+
+## Z103 — A (2.1.d)
+
+Source: [A099](infrastructure-as-code-a.md).
+
+- **A. Correct.** Creates a branch at the detached commit.
+- **B. Incorrect.** Points at main instead.
+- **C. Incorrect.** Switches away without naming the commit.
+- **D. Incorrect.** Moves detached HEAD to main.
+
+Official reference: https://git-scm.com/docs/git-branch
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## Z104 — C (2.2)
+
+Source: [A104](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** No test has started.
+- **B. Incorrect.** Artifact collection happens after execution.
+- **C. Correct.** The runner must match all requested tags.
+- **D. Incorrect.** Python is not yet executing.
+
+Official reference: https://docs.gitlab.com/ci/runners/configure_runners/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## Z105 — B (2.4)
+
+Source: [A136](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Restart can retain state.
+- **B. Correct.** Wipe resets node state; the scenario authorizes destructive reset.
+- **C. Incorrect.** Stop does not wipe persistent state.
+- **D. Incorrect.** Renaming does not reset state.
+
+Official reference: https://developer.cisco.com/docs/modeling-labs/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## Z106 — D (2.7)
+
+Source: [A178](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** Operational state is not configuration.
+- **B. Incorrect.** Includes a config false leaf.
+- **C. Incorrect.** Description inherits config true.
+- **D. Correct.** Description is writable configuration.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc7950.html#section-7.21.1
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## Z107 — C (2.7)
+
+Source: [A180](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** YANG prefix is not the JSON namespace identifier.
+- **B. Incorrect.** Top-level member requires qualification.
+- **C. Correct.** RFC 7951 uses the module name.
+- **D. Incorrect.** Namespace URI is not the JSON qualifier.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc7951.html#section-4
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
