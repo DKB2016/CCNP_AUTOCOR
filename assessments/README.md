@@ -5,12 +5,12 @@ Start with the questions and use the separate key after answering. Each new item
 | Domain | Exam weight | Practice items | Questions and keys |
 |---|---:|---:|---|
 | Network Automation | 30% | 67 | [Bank Z](network-automation-z.md) · [Key](network-automation-z-key.md) |
-| Infrastructure as Code | 30% | 27 | [I001–I018](infrastructure-as-code-exhibits.md) · [Key](infrastructure-as-code-exhibits-key.md) · [Earlier Bank Z items](network-automation-z.md#z031) |
+| Infrastructure as Code | 30% | 33 | [I001–I018](infrastructure-as-code-exhibits.md) · [Key](infrastructure-as-code-exhibits-key.md) · [Earlier Bank Z items](network-automation-z.md#z031) |
 | Operations | 20% | 23 | [O001–O017](operations-z.md) · [Key](operations-z-key.md) · [Earlier Bank Z items](network-automation-z.md#z035) |
 | AI Automation | 20% | 18 | [X001–X018](ai-automation-exhibits.md) · [Key](ai-automation-exhibits-key.md) |
-| **Total** | **100%** | **135** | |
+| **Total** | **100%** | **141** | |
 
-The Network Automation items are Z001–Z030, Z041–Z048 and Z054–Z082. For Infrastructure as Code, also use Z031–Z034 and Z049–Z053 with the Bank Z key. For Operations, also use Z035–Z040 with that key. The counts assign each question to its primary domain.
+The Network Automation items are Z001–Z030, Z041–Z048 and Z054–Z082. For Infrastructure as Code, also use Z031–Z034, Z049–Z053 and Z083–Z088 with the Bank Z key. For Operations, also use Z035–Z040 with that key. The counts assign each question to its primary domain.
 
 ## What the exhibits cover
 
