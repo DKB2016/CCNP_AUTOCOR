@@ -706,3 +706,181 @@ A. B only.
 B. A only because it is more accurate.
 C. Both because they have no unauthorized calls.
 D. Neither because their correct counts differ.
+
+## X036
+
+Refer to the exhibit. A Python 3.12 code assistant must repair a function using only approved synthetic context. The manifest identifies the dependencies.
+
+```json
+{
+  "task": "fix normalize_port",
+  "required": [
+    "normalize.py",
+    "port_schema.json",
+    "test_fixture.json"
+  ],
+  "restricted": [
+    "vault.env",
+    "production_inventory.json"
+  ]
+}
+```
+
+Which upload satisfies the dependency and disclosure constraints? (Choose one.)
+
+A. Only normalize.py.
+B. The three required files, after confirming they contain synthetic data.
+C. The entire repository with vault.env removed.
+D. Only production_inventory.json.
+
+
+## X037
+
+Refer to the exhibit. A generated IOS XE 17.15 change has not yet executed. The approved recovery objective is restoration of the previous interface description.
+
+```json
+{
+  "target": "Gi1/0/7",
+  "before": {
+    "description": "UPLINK-A"
+  },
+  "proposed": {
+    "description": "UPLINK-B"
+  },
+  "rollback": {
+    "description": null
+  }
+}
+```
+
+Which revision makes the rollback plan consistent with the objective? (Choose one.)
+
+A. Remove the description.
+B. Reload the switch without checking saved configuration.
+C. Restore UPLINK-A and verify the resulting description.
+D. Apply UPLINK-B twice.
+
+
+## X038
+
+Refer to the exhibit. A Python 3.12 provisioning pipeline requires byte-identical output for identical validated inputs. The template has passed independent fixture tests.
+
+```json
+{
+  "input": {
+    "vlan": 42,
+    "name": "VOICE"
+  },
+  "template_runs": [
+    "vlan 42\n name VOICE",
+    "vlan 42\n name VOICE"
+  ],
+  "model_runs": [
+    "vlan 42\n name VOICE",
+    "vlan 42\n name Voice"
+  ]
+}
+```
+
+Which implementation meets the stated requirement without relying on model sampling? (Choose one.)
+
+A. Use the validated deterministic template.
+B. Use the second model output.
+C. Select a random model result.
+D. Accept both outputs as byte-identical.
+
+
+## X039
+
+Refer to the exhibit. An agent gateway version 1.0 enforces authorization before execution. Audit policy requires investigation of denied attempts without recording credentials.
+
+```json
+{
+  "request_id": "r9",
+  "caller": "ops-read",
+  "tool": "set_vlan",
+  "decision": "deny",
+  "reason": "missing_write_scope",
+  "token": "EXAMPLE_SECRET"
+}
+```
+
+Which audit record satisfies the policy? (Choose one.)
+
+A. Log only successful executions.
+B. Store the full token with the denial.
+C. Replace the denial with a success event.
+D. Record request ID, caller, tool, decision and reason, omitting the token.
+
+
+## X040
+
+Refer to the exhibit. A deployment agent version 1.0 must report verified outcomes. The controller provides these illustrative results; no further writes are approved.
+
+```json
+{
+  "targets": [
+    {
+      "id": "a",
+      "write": "ok",
+      "readback": "desired"
+    },
+    {
+      "id": "b",
+      "write": "timeout",
+      "readback": "unavailable"
+    },
+    {
+      "id": "c",
+      "write": "rejected",
+      "readback": "original"
+    }
+  ]
+}
+```
+
+Which report correctly distinguishes the three outcomes? (Choose one.)
+
+A. All three failed.
+B. a verified changed; b unknown; c verified original; request approval before recovery writes.
+C. a and b verified changed; c unknown.
+D. Retry every target and report success.
+
+
+## X041
+
+Refer to the exhibit. An incident classifier version 1.0 is evaluated against independently labelled interface events. Positive means incident.
+
+```json
+{
+  "events": [
+    {
+      "id": "e1",
+      "actual": "normal",
+      "predicted": "incident"
+    },
+    {
+      "id": "e2",
+      "actual": "incident",
+      "predicted": "normal"
+    },
+    {
+      "id": "e3",
+      "actual": "incident",
+      "predicted": "incident"
+    },
+    {
+      "id": "e4",
+      "actual": "normal",
+      "predicted": "normal"
+    }
+  ]
+}
+```
+
+Which event should be investigated as a false alarm? (Choose one.)
+
+A. e2
+B. e3
+C. e1
+D. e4
