@@ -66,9 +66,9 @@ Status: authored; independent review and execution pending.
 |---|---|---|---|
 | A036 | 1.2 | A VLAN exists before Terraform adoption. What must happen before managing it? | Import using the provider's documented ID and reconcile configuration with state before applying. |
 | A037 | 1.2 | Why protect a saved Terraform plan? | It may contain sensitive values and encodes a specific proposed change; restrict access and apply only the reviewed plan. |
-| A038 | 1.2 | A provider upgrade changes a resource schema. What should be reviewed? | Lockfile diff, migration notes, refreshed state and plan actions; version changes can alter behavior. |
+| A038 | 1.2 | Retired — use [Z118](network-automation-z.md#z118). | [Explained key](network-automation-z-key.md) · [Original source at archived commit](https://github.com/DKB2016/CCNP_AUTOCOR/blob/6eec56ed0526a63b8469095a5fec68cd4b1a89dd/assessments/network-automation-b.md) |
 | A039 | 1.2 | What does for_each keyed by device ID improve over positional count? | Stable resource addresses when inventory ordering changes, reducing unintended replacement. |
-| A040 | 1.2 | Why does sensitive=true not encrypt state? | It suppresses certain displays, not stored values; secure the backend separately. |
+| A040 | 1.2 | Retired — use [Z119](network-automation-z.md#z119). | [Explained key](network-automation-z-key.md) · [Original source at archived commit](https://github.com/DKB2016/CCNP_AUTOCOR/blob/6eec56ed0526a63b8469095a5fec68cd4b1a89dd/assessments/network-automation-b.md) |
 | A041 | 1.3 | A RESTCONF list key contains a slash. How should it appear in a URI? | Percent-encode the key value according to RFC 8040 rather than treating the slash as a path separator. |
 | A042 | 1.3 | Which media type identifies JSON YANG data? | application/yang-data+json; ordinary JSON syntax alone does not establish YANG conformance. |
 | A043 | 1.3 | Why inspect the YANG config property before writing an interface counter? | Operational config-false data is not writable configuration. |
@@ -77,7 +77,7 @@ Status: authored; independent review and execution pending.
 | A046 | 1.4 | Why use ipaddress.ip_interface rather than splitting on slash? | It validates address and prefix and retains both host address and network semantics. |
 | A047 | 1.4 | A threaded inventory collector raises one exception. How should results represent it? | Record the failed device separately and mark discovery incomplete; do not infer absence from failure. |
 | A048 | 1.4 | Why separate transport from intent calculation? | Pure intent functions can be tested without devices, and transport failures can be isolated. |
-| A049 | 1.4 | An ACL generator sorts sequence numbers as strings. What fails? | Lexical ordering places 100 before 20; parse integer sequence values before sorting. |
+| A049 | 1.4 | Retired — use [Z120](network-automation-z.md#z120). | [Explained key](network-automation-z-key.md) · [Original source at archived commit](https://github.com/DKB2016/CCNP_AUTOCOR/blob/6eec56ed0526a63b8469095a5fec68cd4b1a89dd/assessments/network-automation-b.md) |
 | A050 | 1.4 | What is a safe default when an asset lacks a stable ID? | Reject or quarantine the record rather than guessing identity and risking a wrong-device change. |
 | A051 | 1.5 | A simple daily report uses one supported connector and no complex state. Which approach is worth evaluating first? | Low-code workflow, if authentication, audit, error handling and portability meet requirements. |
 | A052 | 1.5 | A multivendor team wants a single abstraction but features differ. What design is appropriate? | Common intent schema with explicit platform adapters and capability validation; avoid pretending every feature is universal. |
