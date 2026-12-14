@@ -803,3 +803,131 @@ A. Use yaml.safe_load(payload), then validate the resulting data against the inv
 B. Use yaml.UnsafeLoader and reject files over 1 KB only.
 C. Use yaml.dump on the untrusted text before unsafe loading.
 D. Catch exceptions after unsafe loading and continue.
+
+## O035
+
+Refer to the exhibit. Assume Python 3.12 logging. A request fails and the exception handler logs the following structured record. Policy prohibits retaining bearer credentials in logs.
+
+```json
+{"status":502,"request_id":"r42","headers":{"Authorization":"Bearer EXAMPLE","Accept":"application/json"}}
+```
+
+Which two actions address both future logging and the existing exposure? (Choose two.)
+
+A. Filter sensitive header values before records reach handlers.
+B. Change the handler level to ERROR only.
+C. Revoke and replace the exposed token.
+D. Hash the request ID instead.
+E. Encrypt future log files without changing their contents.
+
+
+## O036
+
+Refer to the exhibit. Assume IOS XE 17.15. An inbound management ACL is applied to the routed ingress interface. Both probes target TCP 22; counters are isolated to these probes.
+
+```text
+Source           Result    ACL counter delta
+192.0.2.10       timeout   deny +1
+192.0.2.20       success   permit +1
+Both: same VRF, destination and route
+```
+
+Which next action best isolates the policy defect? (Choose one.)
+
+A. Change the SSH server port.
+B. Compare the runner source against the matched deny ACE and approved source policy.
+C. Replace the default route in the management VRF.
+D. Increase the SSH authentication timeout.
+
+
+## O037
+
+Refer to the exhibit. Assume Python 3.12 and pyATS/Genie 24.x. The gate requires unchanged neighbor identity and state, but uptime is not an invariant.
+
+```json
+{"before":{"peer":"192.0.2.1","state":"Established","uptime":100},"after":{"peer":"192.0.2.1","state":"Idle","uptime":0}}
+```
+
+Which comparison implements the gate? (Choose one.)
+
+A. Compare only peer and state; fail this change.
+B. Compare only peer; pass this change.
+C. Compare all fields; fail even if only uptime changes.
+D. Compare uptime alone; pass when uptime decreases.
+
+
+## O038
+
+Refer to the exhibit. Assume OpenSSL 3.0. Both runners receive the same certificate and chain; verification succeeds on runner B. The times below are UTC.
+
+```text
+Certificate notBefore: Dec 14 10:00:00 2026 GMT
+Certificate notAfter:  Dec 14 10:00:00 2027 GMT
+Runner A clock:        Dec 14 09:42:00 2026 GMT
+Runner B clock:        Dec 14 10:42:00 2026 GMT
+A: certificate is not yet valid
+```
+
+Which first corrective investigation is supported? (Choose one.)
+
+A. Install a different root CA on A.
+B. Disable certificate validity checks on A.
+C. Verify A's time against an approved time source and restore synchronization if incorrect.
+D. Renew the certificate with a later notBefore.
+
+
+## O039
+
+Refer to the exhibit. Assume Requests 2.32.3. The client is authorized to send a bearer token only to api.example.net. A redirect is returned from that origin.
+
+```http
+HTTP/1.1 307 Temporary Redirect
+Location: https://files.example.org/import
+Content-Length: 0
+```
+
+Which policy meets the credential boundary? (Choose one.)
+
+A. Forward the token because 307 preserves the method.
+B. Forward the token because both URLs use HTTPS.
+C. Allow any redirect with a valid certificate.
+D. Reject the cross-origin redirect unless separately approved; never forward this token to the new origin.
+
+
+## O040
+
+Refer to the exhibit. Assume Python 3.12 on Linux. The artifact directory is trusted and cannot be modified concurrently. Device identifiers must be alphanumeric with hyphens only.
+
+```python
+from pathlib import Path
+root = Path("/srv/reports").resolve()
+name = "../outside"
+target = (root / (name + ".json")).resolve()
+```
+
+Which two checks should be required before writing? (Choose two.)
+
+A. Require name to match the entire approved identifier pattern.
+B. Require target.is_relative_to(root).
+C. Require the filename to end in .json only.
+D. Check that str(target) starts with str(root) only.
+E. Check that root.exists() only.
+
+
+## O041
+
+Refer to the exhibit. Assume Git 2.43. A real API token was committed and pushed; the next commit removes it. A colleague fetched both commits.
+
+```console
+$ git log --oneline -2
+b200abc Remove token from config
+a100abc Add controller config
+```
+
+Which two actions address the exposure? (Choose two.)
+
+A. Revoke and replace the token.
+B. Delete only the working-tree config file.
+C. Follow approved history cleanup and coordinate with holders of existing clones.
+D. Run git gc locally and assume remote copies are gone.
+E. Add the filename to .gitignore and keep the token active.
