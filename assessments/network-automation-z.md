@@ -2941,3 +2941,107 @@ A. Squash commits have no parent.
 B. Git automatically rewrites F1 and F2 as ancestors of S.
 C. The squash copied content but did not record F1/F2 as merge ancestry, so the merge base remains B.
 D. Every merge always uses the tip of main as the merge base.
+
+## Z118
+
+Refer to the exhibit. Assume Terraform 1.9. A provider upgrade is the only configuration change. The existing VLAN is production-critical and replacement is not approved. Provider output is illustrative.
+
+```console
+$ git diff .terraform.lock.hcl
+- version = "1.4.0"
++ version = "2.0.0"
+$ terraform plan
+  # example_vlan.voice must be replaced
+-/+ resource "example_vlan" "voice" {
+      ~ vlan_id = 210 -> 210 # forces replacement (illustrative)
+    }
+Plan: 1 to add, 0 to change, 1 to destroy.
+```
+
+What should the engineer do before approving the upgrade? (Choose one.)
+
+A. Apply because the VLAN ID is unchanged.
+B. Inspect the provider migration notes, schema and state, and reproduce the plan against a controlled fixture before approving a non-destructive path.
+C. Delete the state entry and apply.
+D. Use -auto-approve to bypass the replacement prompt.
+
+
+## Z119
+
+Refer to the exhibit. Assume Terraform 1.9. An ordinary sensitive variable is used in a provider resource attribute that is persisted in state. There is no write-only or ephemeral mechanism in this example.
+
+```hcl
+variable "api_secret" {
+  type      = string
+  sensitive = true
+}
+output "secret_copy" {
+  value     = var.api_secret
+  sensitive = true
+}
+```
+
+The backend stores the root output. Which protection remains necessary? (Choose one.)
+
+A. None; sensitive automatically encrypts state.
+B. Only restrict access to the terminal output.
+C. Restrict and encrypt backend state and its backups, because sensitive redacts displays rather than removing persisted values.
+D. Set the output description to confidential.
+
+
+## Z120
+
+Refer to the exhibit. Assume Python 3.12. The ACL renderer must process distinct positive integer sequence numbers in ascending numeric order. The input uses JSON string keys.
+
+```python
+rules = {"100": "deny ip any any", "20": "permit ip 192.0.2.0 0.0.0.255 any", "5": "remark approved"}
+for seq in sorted(rules):
+    print(seq, rules[seq])
+```
+
+Which change produces the intended order without changing the dictionary's key types? (Choose one.)
+
+A. sorted(rules, reverse=True)
+B. sorted(rules.values())
+C. sorted(int(x) for x in rules), with the original rules[seq] lookup unchanged
+D. sorted(rules, key=int)
+
+
+## Z121
+
+Refer to the exhibit. Assume Python 3.12. Each inventory snapshot must be isolated. No other code mutates the returned dictionaries.
+
+```python
+def snapshot(device, cache={}):
+    cache[device] = "up"
+    return cache
+
+first = snapshot("r1")
+second = snapshot("r2")
+```
+
+Which change prevents the second call from modifying the first snapshot? (Choose one.)
+
+A. Use cache=None and initialize cache = {} inside the function when cache is None.
+B. Change the default to dict() in the function signature.
+C. Return cache after sorting its keys.
+D. Assign second = first before calling snapshot.
+
+
+## Z122
+
+Refer to the exhibit. Assume A platform evaluation in a network engineering organization. Policy mandates exportable workflow definitions, per-user audit trails and operation without the vendor's hosted control plane. The requirements are mandatory, not weighted preferences.
+
+```text
+Option        Build time   Export   Per-user audit  Offline operation
+Hosted GUI    1 day        No       No              No
+Git + Python  5 days       Yes      Yes             Yes
+Both support the required controller API.
+```
+
+Which recommendation follows the stated constraints? (Choose one.)
+
+A. Choose the GUI because initial implementation is faster.
+B. Choose Git + Python and include the additional implementation effort in the delivery plan.
+C. Choose the GUI and assume exports can be added later.
+D. Choose based solely on number of controller API calls.
