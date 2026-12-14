@@ -236,3 +236,72 @@ Official references
 
 - [RFC 6749 §§3.3 and 4.4, scope and client credentials](https://www.rfc-editor.org/rfc/rfc6749.html#section-3.3)
 - [OpenAPI 3.1.0, Security Requirement Object](https://spec.openapis.org/oas/v3.1.0#security-requirement-object)
+
+## O018 — B (3.1)
+
+Source: [A187](operations-a.md).
+
+- **A. Incorrect.** A changed label set creates a different time series regardless of a counter reset.
+- **B. Correct.** Stable labels preserve series identity; separate metadata can change independently.
+- **C. Incorrect.** Descriptions are mutable and may not uniquely identify devices.
+- **D. Incorrect.** A new timestamp label creates a distinct series at every scrape.
+
+Official reference: https://prometheus.io/docs/practices/naming/#labels
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O019 — C (3.1)
+
+Source: [A188](operations-a.md).
+
+- **A. Incorrect.** Missing evidence is not an observed zero rate.
+- **B. Incorrect.** An older measurement cannot establish current behavior.
+- **C. Correct.** The sample is 75 seconds old, outside the stated freshness limit.
+- **D. Incorrect.** Missing samples do not establish saturation.
+
+Official reference: https://prometheus.io/docs/prometheus/latest/querying/basics/#staleness
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O020 — D (3.2)
+
+Source: [A197](operations-a.md).
+
+- **A. Incorrect.** Severity does not establish event ordering.
+- **B. Incorrect.** r1's source clock appears ahead of the collector; its reported time is not reliable yet.
+- **C. Incorrect.** Ingestion time is useful independent evidence under the stated delay bound.
+- **D. Correct.** The timestamps conflict with the delivery assumption, so clock or timestamp validation is necessary.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc5424.html#section-6.2.3
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O021 — A (3.5)
+
+Source: [A226](operations-b.md).
+
+- **A. Correct.** The CSR carries the public key, requested subject and proof-of-possession signature; the private key stays local.
+- **B. Incorrect.** The CA needs the request and must not be given the client private key.
+- **C. Incorrect.** The CA signs using its own signing key, not the requester's private key.
+- **D. Incorrect.** The command creates a certificate request, not a root certificate.
+
+Official reference: https://docs.openssl.org/3.0/man1/openssl-req/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O022 — B (3.6)
+
+Source: [A231](operations-b.md).
+
+- **A. Incorrect.** Quoting a complete interpolated command is not a reliable argument-validation strategy.
+- **B. Correct.** The allowlist validates scope and the argument array with default shell=False avoids shell interpretation.
+- **C. Incorrect.** check controls exception behavior, not command parsing.
+- **D. Incorrect.** Space replacement does not prevent shell metacharacters or establish authorization.
+
+Official reference: https://docs.python.org/3.12/library/subprocess.html#security-considerations
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
