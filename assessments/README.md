@@ -4,13 +4,13 @@ Start with the questions and use the separate key after answering. Each new item
 
 | Domain | Exam weight | Practice items | Questions and keys |
 |---|---:|---:|---|
-| Network Automation | 30% | 67 | [Bank Z](network-automation-z.md) · [Key](network-automation-z-key.md) |
+| Network Automation | 30% | 72 | [Bank Z](network-automation-z.md) · [Key](network-automation-z-key.md) |
 | Infrastructure as Code | 30% | 62 | [I001–I018](infrastructure-as-code-exhibits.md) · [Key](infrastructure-as-code-exhibits-key.md) · [Earlier Bank Z items](network-automation-z.md#z031) |
-| Operations | 20% | 28 | [O001–O022](operations-z.md) · [Key](operations-z-key.md) · [Earlier Bank Z items](network-automation-z.md#z035) |
-| AI Automation | 20% | 23 | [X001–X023](ai-automation-exhibits.md) · [Key](ai-automation-exhibits-key.md) |
-| **Total** | **100%** | **180** | |
+| Operations | 20% | 40 | [O001–O034](operations-z.md) · [Key](operations-z-key.md) · [Earlier Bank Z items](network-automation-z.md#z035) |
+| AI Automation | 20% | 35 | [X001–X035](ai-automation-exhibits.md) · [Key](ai-automation-exhibits-key.md) |
+| **Total** | **100%** | **209** | |
 
-The Network Automation items are Z001–Z030, Z041–Z048 and Z054–Z082. For Infrastructure as Code, also use Z031–Z034, Z049–Z053 and Z083–Z117 with the Bank Z key. For Operations, also use Z035–Z040 with that key. The counts assign each question to its primary domain.
+The Network Automation items are Z001–Z030, Z041–Z048 and Z054–Z082 and Z118–Z122. For Infrastructure as Code, also use Z031–Z034, Z049–Z053 and Z083–Z117 with the Bank Z key. For Operations, also use Z035–Z040 with that key. The counts assign each question to its primary domain.
 
 ## What the exhibits cover
 
@@ -20,3 +20,7 @@ The Network Automation items are Z001–Z030, Z041–Z048 and Z054–Z082. For I
 - **AI Automation** — AI-assisted engineering and independent checks, permissions and data boundaries, MCP and FastMCP contracts, bounded agent workflows, and evaluation of safe and grounded results.
 
 The exhibit banks provide practice across the blueprint's numbered objectives. The [coverage ledger](../COVERAGE.md) records the scope and [backlog](../BACKLOG.md) records offline checks and remaining targets. Independent acceptance and live validation are pending. [Cisco AUTOCOR v2 blueprint](https://learningcontent.cisco.com/documents/marketing/exam-topics/350-901-AUTOCOR-v2.0-7-9-2025.pdf)
+
+## Legacy question retirement
+
+Replaced source rows link to their professional exhibits and separate keys, and retain a permanent historical source link. Unconverted items and older mock exams remain until their replacements are verified. See the coverage ledger for the migration record.
