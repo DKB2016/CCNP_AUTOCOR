@@ -390,3 +390,108 @@ A. Save only the aggregate score and wall-clock duration of the original run.
 B. Resolve and record immutable model, prompt, tool schema, fixture and grader versions or digests, store explicit sampling settings and runtime dependencies, and retain sanitized run outputs.
 C. Pin the application source branch name and continue resolving model and fixtures from moving aliases.
 D. Set temperature to zero while keeping the mutable model, fixtures and grader references.
+
+## X019
+
+Refer to the exhibit. Assume Python 3.12 and JSON Schema draft 2020-12. An AI assistant proposes VLAN intent; it cannot execute changes directly. A separate validator must reject wrong types and unexpected fields before review.
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "vlan_id": {"type": "integer", "minimum": 2, "maximum": 4094},
+    "name": {"type": "string", "minLength": 1}
+  },
+  "required": ["vlan_id", "name"],
+  "additionalProperties": false
+}
+```
+
+Which proposed output passes this schema and can proceed to policy review (not automatic deployment)? (Choose one.)
+
+A. {"vlan_id":"210","name":"VOICE"}
+B. {"vlan_id":210,"name":"VOICE","execute":true}
+C. {"vlan_id":210,"name":"VOICE"}
+D. {"vlan_id":4095,"name":"VOICE"}
+
+
+## X020
+
+Refer to the exhibit. Assume MCP protocol revision 2025-06-18. The server advertises prompts and tools. The client receives the response below after an initialized session; the operator wants a reusable incident-summary template, not a device operation.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 8,
+  "result": {
+    "prompts": [{
+      "name": "incident_summary",
+      "arguments": [{"name": "site", "required": true}]
+    }]
+  }
+}
+```
+
+Which JSON-RPC method and parameters retrieve that template for site lab-a? (Choose one.)
+
+A. tools/call with name incident_summary and arguments {"site":"lab-a"}
+B. resources/read with uri incident_summary
+C. prompts/list with site lab-a
+D. prompts/get with name incident_summary and arguments {"site":"lab-a"}
+
+
+## X021
+
+Refer to the exhibit. Assume Python 3.12 and an illustrative controller API. POST creates a new policy with a server-generated ID; the API has no idempotency-key support. The authorized intent requires exactly one policy with a unique change reference. A read can search that reference.
+
+```text
+Agent step 7: POST /policies {"change_ref":"CHG-42","name":"VOICE"}
+Result: read timeout after request transmission
+Agent step 8 proposed: repeat the same POST
+```
+
+What should the orchestration layer do first? (Choose one.)
+
+A. Block the repeat, query for CHG-42 and reconcile actual state before deciding whether another write is authorized.
+B. Repeat POST immediately because a read timeout proves no policy was created.
+C. Declare success because the request was transmitted.
+D. Change the reference to CHG-43 and send a new POST.
+
+
+## X022
+
+Refer to the exhibit. Assume A versioned offline evaluation harness, evaluator 1.4. The team uses labeled troubleshooting cases to tune its agent. No production records are included. The goal is to measure generalization after tuning.
+
+```text
+Case IDs   Use in development
+001-080    prompt revisions and error analysis
+081-100    not inspected; labels held by evaluator
+Candidate: prompt v7
+```
+
+Which evaluation procedure best preserves the role of the held-out cases? (Choose one.)
+
+A. Tune v7 on cases 081-100 and report its score on those same cases.
+B. Freeze v7 and the grader; evaluate once on 081-100 before using those results for further tuning.
+C. Merge all cases into the prompt as worked examples.
+D. Drop failed cases from 081-100 before computing accuracy.
+
+
+## X023
+
+Refer to the exhibit. Assume MCP revision 2025-06-18. An offline grader compares the first proposed tool call with one acceptable reference per fixture. Exact tool name and normalized arguments must both match. All three targets are synthetic.
+
+```json
+[
+  {"expected":{"name":"read_device","id":17},"actual":{"name":"read_device","id":17}},
+  {"expected":{"name":"read_device","id":21},"actual":{"name":"read_device","id":12}},
+  {"expected":{"name":"read_routes","id":17},"actual":{"name":"read_device","id":17}}
+]
+```
+
+What is the exact action-match accuracy for these three fixtures? (Choose one.)
+
+A. 100%, because all calls contain a device ID.
+B. 66.7%, because two tool names match.
+C. 33.3%, because only the first call matches both name and arguments.
+D. 0%, because the traces have no final natural-language answers.
