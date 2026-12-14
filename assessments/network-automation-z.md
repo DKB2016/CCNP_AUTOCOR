@@ -2741,3 +2741,203 @@ A. {"ap:port":{"name":"eth0"}}
 B. {"port":{"name":"eth0"}}
 C. {"acme-port:port":{"name":"eth0"}}
 D. {"urn:acme:port:port":{"name":"eth0"}}
+
+## Z108
+
+Refer to the exhibit. Assume Git 2.43. The repository was clean before an ordinary merge. The engineer has decided not to integrate the feature; no merge commit has been created.
+
+```console
+$ git merge feature/ospf
+Auto-merging intent.yml
+CONFLICT (content): Merge conflict in intent.yml
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU intent.yml
+```
+
+Which command restores the pre-merge state without discarding any preexisting work (none exists)? (Choose one.)
+
+A. git merge --continue
+B. git merge --abort
+C. git revert HEAD
+D. git reset --soft HEAD
+
+
+## Z109
+
+Refer to the exhibit. Assume ansible-core 2.19 and GitLab 17.11. Two clean jobs use the same playbook and Python interpreter. Collection versions below are illustrative; the internal module example is not a Cisco module.
+
+```text
+Known-good job: acme.network 2.4.0
+Failing job:    acme.network 3.0.0
+Task: acme.network.device_apply
+Error: Unsupported parameters: commit_mode
+requirements.yml: version not constrained
+```
+
+Which action best establishes the cause before changing production automation? (Choose one.)
+
+A. Increase the SSH timeout.
+B. Replace commit_mode with an arbitrary new parameter.
+C. Compare the installed module argument specifications and release notes, then reproduce using the known-good collection version.
+D. Clear the device startup configuration.
+
+
+## Z110
+
+Refer to the exhibit. Assume GitLab 17.11, Bash 5.2. The runner executes the shown block with pipefail enabled; pytest returns 1. The report command returns 0. The report must still run on failed tests, and the job must fail.
+
+```bash
+# current job script
+pytest -q || echo 'tests failed'
+python report.py
+```
+
+Which replacement preserves the test failure while still generating the report? (Choose one.)
+
+A. pytest -q || true; python report.py
+B. pytest -q && python report.py
+C. python report.py; pytest -q || echo done
+D. rc=0; pytest -q || rc=$?; python report.py; exit "$rc"
+
+
+## Z111
+
+Refer to the exhibit. Assume Cisco Modeling Labs 2.x. A disposable routing test uses synthetic addresses and must never form an adjacency with the campus. The management path is separately provided. The shown topology is a conceptual inventory, not CML import syntax.
+
+```text
+r1 Gi0/1 ---- r2 Gi0/1
+r2 Gi0/2 ---- external connector (bridged campus VLAN 40)
+OSPF enabled on r2 Gi0/1 and Gi0/2
+Test requirement: r1/r2 adjacency only
+```
+
+Which topology change directly removes the demonstrated unintended production adjacency path? (Choose one.)
+
+A. Remove the external connector link; retain only isolated virtual test links.
+B. Increase the OSPF hello interval on Gi0/2.
+C. Change the CML lab title.
+D. Leave the bridge and configure a higher OSPF cost on Gi0/2.
+
+
+## Z112
+
+Refer to the exhibit. Assume GitLab 17.11. A masked credential was transformed by a debug helper and appeared in a trace. Assume the credential is still valid and the trace was visible to other project users. The values below are synthetic placeholders.
+
+```text
+job: deploy
+DEBUG: encoded_token=<reversible credential representation>
+Credential status: active
+Trace visibility: project members
+```
+
+Which immediate response addresses both the exposure and the remaining credential risk? (Choose one.)
+
+A. Enable masking again and leave the existing token active.
+B. Restrict access to the exposed trace, revoke or rotate the token, and remove the unsafe debug output.
+C. Delete the local checkout only.
+D. Move the same token to a different variable name.
+
+
+## Z113
+
+Refer to the exhibit. Assume GitLab 17.11; IOS XE 17.15. A serial rollout stops after a failed postcheck. Captured pre-state exists per device, and the recovery policy requires confirming current state before restoring it.
+
+```text
+device   apply result    postcheck
+sw01     changed         PASS
+sw02     changed         FAIL
+sw03     not started     N/A
+Recovery authorization: changed devices only; verify current state first
+```
+
+Which response complies with the recovery policy? (Choose one.)
+
+A. Restore every device, including sw03, using sw01's backup.
+B. Continue the rollout and revisit the failure afterward.
+C. Stop promotion, inspect sw01/sw02 actual state, and perform approved device-specific recovery where required.
+D. Rerun deployment on all three without inspecting state.
+
+
+## Z114
+
+Refer to the exhibit. Assume IOS XE 17.15. An automation controller uses SSH from 192.0.2.10 to a router's dedicated management interface. The candidate ACL would be applied inbound there. Assume normal ordered IPv4 ACL evaluation and no other management route.
+
+```text
+ip access-list extended MGMT-IN
+ 10 deny tcp host 192.0.2.10 any eq 22
+ 20 permit ip any any
+!
+interface GigabitEthernet0
+ ip access-group MGMT-IN in
+```
+
+Which prevalidation decision is justified? (Choose one.)
+
+A. Approve because line 20 permits all IP.
+B. Approve because SSH encrypts traffic.
+C. Apply now and depend on the same SSH path for rollback.
+D. Reject the candidate as written; correct the management permit and verify an independent recovery path before deployment.
+
+
+## Z115
+
+Refer to the exhibit. Assume CML 2.x. The deployment target is a virtual IOS XE router. The engineer reused interface intent from a physical platform; the test topology's link labels and authenticated device output are shown.
+
+```text
+Approved virtual link: r1 GigabitEthernet2 <-> r2 GigabitEthernet2
+Physical intent: GigabitEthernet1/0/48
+r1# show ip interface brief
+Interface              IP-Address      Status  Protocol
+GigabitEthernet1       192.0.2.11      up      up
+GigabitEthernet2       unassigned      up      up
+```
+
+Which action preserves the test intent without assuming physical interface numbering? (Choose one.)
+
+A. Map the approved virtual link to GigabitEthernet2 and regenerate/validate the candidate.
+B. Use GigabitEthernet1 because it appears first.
+C. Keep GigabitEthernet1/0/48 because the operating-system family is the same.
+D. Configure every discovered interface with the same point-to-point address.
+
+
+## Z116
+
+Refer to the exhibit. Assume NetBox 4.x and Python 3.12. The pipeline deploys only an approved source-of-truth snapshot. Both digests are computed from the same deterministic serialization of relevant intent; the deployment has not started.
+
+```text
+Approval record:
+  device_id: 57
+  intent_digest: sha256:111...111
+Fresh NetBox read:
+  device_id: 57
+  intent_digest: sha256:222...222
+Policy: deploy only reviewed snapshot; changed intent requires reapproval
+```
+
+Which action enforces the approval boundary? (Choose one.)
+
+A. Deploy the old payload because the device ID matches.
+B. Abort before writing, regenerate the candidate and obtain approval for the new digest.
+C. Replace the approval digest automatically.
+D. Deploy the fresh payload because NetBox is authoritative.
+
+
+## Z117
+
+Refer to the exhibit. Assume Git 2.43. Main received a squash merge of feature. The feature branch was not rebased, and both branches have since changed. Commit IDs and graph are illustrative.
+
+```text
+          F1---F2---F3  feature
+         /
+B-------+---S----M     main
+S: squash of F1 and F2; single parent B
+F3 and M: later edits
+```
+
+Why can a subsequent ordinary merge of feature revisit earlier changes? (Choose one.)
+
+A. Squash commits have no parent.
+B. Git automatically rewrites F1 and F2 as ancestors of S.
+C. The squash copied content but did not record F1/F2 as merge ancestry, so the merge base remains B.
+D. Every merge always uses the tip of main as the merge base.
