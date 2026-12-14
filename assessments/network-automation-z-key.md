@@ -1399,3 +1399,72 @@ Source: [A152](infrastructure-as-code-c.md).
 Official reference: https://git-scm.com/docs/git-merge/2.43.0
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## Z118 — B (1.2)
+
+Source: [A038](network-automation-b.md).
+
+- **A. Incorrect.** A replacement can disrupt the VLAN despite equal displayed IDs.
+- **B. Correct.** The changed provider contract is the variable to isolate; the destructive plan requires review.
+- **C. Incorrect.** Removing state does not adopt or preserve the existing resource.
+- **D. Incorrect.** Skipping approval does not change the planned actions.
+
+Official reference: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z119 — C (1.2)
+
+Source: [A040](network-automation-b.md).
+
+- **A. Incorrect.** The sensitive flag is not encryption.
+- **B. Incorrect.** Terminal redaction leaves persisted values accessible to state readers.
+- **C. Correct.** Backend security must protect state contents independently of presentation.
+- **D. Incorrect.** A description supplies metadata, not a security control.
+
+Official reference: https://developer.hashicorp.com/terraform/language/manage-sensitive-data
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z120 — D (1.4)
+
+Source: [A049](network-automation-b.md).
+
+- **A. Incorrect.** Descending lexical order is not ascending numeric order.
+- **B. Incorrect.** Sorting rule text loses the sequence keys.
+- **C. Incorrect.** The loop would use integers against string keys and raise KeyError.
+- **D. Correct.** The sort compares numeric values but returns the original string keys: 5, 20, 100.
+
+Official reference: https://docs.python.org/3.12/howto/sorting.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z121 — A (1.4)
+
+Source: [A076](network-automation-c.md).
+
+- **A. Correct.** A fresh dictionary is allocated for each defaulted call.
+- **B. Incorrect.** Default expressions are evaluated once at definition time, including dict().
+- **C. Incorrect.** Sorting does not remove the shared mutable object.
+- **D. Incorrect.** Aliasing first cannot isolate the subsequent result.
+
+Official reference: https://docs.python.org/3.12/tutorial/controlflow.html#default-argument-values
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z122 — B (1.5)
+
+Source: [A083](network-automation-c.md).
+
+- **A. Incorrect.** It fails all three mandatory governance requirements.
+- **B. Correct.** It satisfies the stated requirements; longer implementation is an explicit tradeoff.
+- **C. Incorrect.** Unverified future capabilities do not meet current mandatory requirements.
+- **D. Incorrect.** API call count does not establish portability or audit compliance.
+
+Official reference: https://csrc.nist.gov/publications/detail/sp/800-218/final
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
