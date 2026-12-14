@@ -2953,7 +2953,8 @@ $ git diff .terraform.lock.hcl
 $ terraform plan
   # example_vlan.voice must be replaced
 -/+ resource "example_vlan" "voice" {
-      ~ vlan_id = 210 -> 210 # forces replacement (illustrative)
+        vlan_id = 210
+      ~ allocation_mode = "legacy" -> "managed" # forces replacement
     }
 Plan: 1 to add, 0 to change, 1 to destroy.
 ```
