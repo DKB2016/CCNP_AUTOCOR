@@ -472,3 +472,103 @@ Source: [A232](operations-b.md).
 Official reference: https://pyyaml.org/wiki/PyYAMLDocumentation
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## O035 — A, C (3.2)
+
+Source: [A199](operations-a.md).
+
+- **A. Correct.** Filtering at emission prevents the credential entering downstream logs.
+- **B. Incorrect.** The failure itself is logged at ERROR.
+- **C. Correct.** Revocation limits reuse of the already exposed token.
+- **D. Incorrect.** The request ID is not the exposed credential.
+- **E. Incorrect.** Encryption does not remove credentials from authorized log readers.
+
+Official reference: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O036 — B (3.3)
+
+Source: [A209](operations-a.md).
+
+- **A. Incorrect.** Both probes use the same destination port successfully from one source.
+- **B. Correct.** The isolated counter delta identifies the relevant policy decision.
+- **C. Incorrect.** The stated route is common to both probes.
+- **D. Incorrect.** The denied packet has not reached SSH authentication.
+
+Official reference: https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O037 — A (3.4)
+
+Source: [A214](operations-b.md).
+
+- **A. Correct.** The required fields are preserved and state differs.
+- **B. Incorrect.** Identity alone misses the state regression.
+- **C. Incorrect.** This would reject permitted uptime changes.
+- **D. Incorrect.** Uptime is explicitly not an invariant.
+
+Official reference: https://developer.cisco.com/docs/pyats/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O038 — C (3.5)
+
+Source: [A227](operations-b.md).
+
+- **A. Incorrect.** A trust anchor does not change the validity interval.
+- **B. Incorrect.** Disabling checks bypasses the protection.
+- **C. Correct.** A's reported time precedes the validity interval; verify its clock first.
+- **D. Incorrect.** A later start would worsen the observed mismatch.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1.2.5
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O039 — D (3.6)
+
+Source: [A235](operations-b.md).
+
+- **A. Incorrect.** Method preservation does not extend credential authorization.
+- **B. Incorrect.** TLS does not establish that a destination is authorized for this token.
+- **C. Incorrect.** Certificate validity is not an authorization policy.
+- **D. Correct.** Explicit origin policy preserves the credential boundary.
+
+Official reference: https://requests.readthedocs.io/en/v2.32.3/user/quickstart/#custom-headers
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O040 — A, B (3.6)
+
+Source: [A237](operations-b.md).
+
+- **A. Correct.** A full match rejects separators and traversal tokens.
+- **B. Correct.** Resolved path containment verifies the destination boundary.
+- **C. Incorrect.** A suffix does not constrain parent directories.
+- **D. Incorrect.** String prefixes can match sibling directories.
+- **E. Incorrect.** Directory existence does not constrain the target.
+
+Official reference: https://docs.python.org/3.12/library/pathlib.html#pathlib.PurePath.is_relative_to
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O041 — A, C (3.6)
+
+Source: [A240](operations-b.md).
+
+- **A. Correct.** Revocation invalidates the exposed credential.
+- **B. Incorrect.** Earlier commits remain accessible.
+- **C. Correct.** History cleanup and clone coordination reduce retained copies but do not replace revocation.
+- **D. Incorrect.** Local garbage collection cannot remove remote or colleague copies.
+- **E. Incorrect.** Ignore rules do not remove historical tracked content.
+
+Official reference: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
