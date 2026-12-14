@@ -305,3 +305,170 @@ Source: [A231](operations-b.md).
 Official reference: https://docs.python.org/3.12/library/subprocess.html#security-considerations
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## O023 — B (3.1)
+
+Source: [A183](operations-a.md).
+
+- **A. Incorrect.** Polling status may delay a transition for up to an interval.
+- **B. Correct.** It uses the supported event mode for state and periodic counter observations.
+- **C. Incorrect.** The target does not support that counter mode in this scenario.
+- **D. Incorrect.** ONCE does not provide ongoing updates.
+
+Official reference: https://www.openconfig.net/docs/gnmi/gnmi-specification/#subscriptions
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O024 — C (3.1)
+
+Source: [A186](operations-a.md).
+
+- **A. Incorrect.** Using arrival 3 as the baseline would revisit a finalized interval and actually yield about 133.3 octets/s.
+- **B. Incorrect.** The previous interval does not establish the new rate.
+- **C. Correct.** (3500-2000)/10 = 150; source time 15 is stale under the stated policy.
+- **D. Incorrect.** Reordering does not prove a reset.
+
+Official reference: https://www.openconfig.net/docs/gnmi/gnmi-specification/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O025 — D (3.1)
+
+Source: [A190](operations-a.md).
+
+- **A. Incorrect.** Unbounded growth risks exhausting memory.
+- **B. Incorrect.** Resetting evidence hides loss rather than reducing it.
+- **C. Incorrect.** More updates increase offered load.
+- **D. Correct.** The action exposes incomplete data while correcting the capacity mismatch.
+
+Official reference: https://docs.python.org/3.12/library/queue.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O026 — A (3.2)
+
+Source: [A194](operations-a.md).
+
+- **A. Correct.** The unique constraint arbitrates concurrent inserts; a duplicate cannot add another row.
+- **B. Incorrect.** Both workers can observe absence before either inserts.
+- **C. Incorrect.** Changing the identifier destroys deduplication.
+- **D. Incorrect.** Worker-local memory cannot coordinate concurrent workers or survive restarts.
+
+Official reference: https://www.postgresql.org/docs/16/sql-insert.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O027 — B (3.2)
+
+Source: [A196](operations-a.md).
+
+- **A. Incorrect.** Port number does not change UDP reliability.
+- **B. Correct.** TCP provides ordered reliable byte delivery while a connection is healthy; application loss/replay monitoring is still needed.
+- **C. Incorrect.** The missing 102 contradicts the inference.
+- **D. Incorrect.** Name resolution is unrelated to delivery guarantees.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc5425.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O028 — C (3.3)
+
+Source: [A201](operations-a.md).
+
+- **A. Incorrect.** Low CPU and rising CRC do not point to CPU scheduling.
+- **B. Incorrect.** The egress drop counter is unchanged.
+- **C. Correct.** CRC errors indicate corrupted received frames; physical and peer evidence can isolate the link fault.
+- **D. Incorrect.** Clearing counters discards evidence without fixing the cause.
+
+Official reference: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O029 — D (3.3)
+
+Source: [A204](operations-a.md).
+
+- **A. Incorrect.** The connection was established.
+- **B. Incorrect.** The failure occurred before an HTTP response.
+- **C. Incorrect.** The ping succeeded.
+- **D. Correct.** The trace isolates the observed failure to certificate verification; application status is still unknown.
+
+Official reference: https://curl.se/docs/sslcerts.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O030 — A (3.3)
+
+Source: [A206](operations-a.md).
+
+- **A. Correct.** The common expired credential explains the observed authorization failure; independent samples also contradict a universal outage claim.
+- **B. Incorrect.** Reloads are unsupported and disruptive.
+- **C. Incorrect.** There is no hardware failure evidence.
+- **D. Incorrect.** Unknown is a measurement failure, not a verified device state.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc6750.html#section-3.1
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O031 — B (3.4)
+
+Source: [A211](operations-b.md).
+
+- **A. Incorrect.** It defines a device rather than command results.
+- **B. Correct.** The testbed supplies platform and connectivity metadata; tests still must be written and run.
+- **C. Incorrect.** A connection definition contains no neighbor assertion.
+- **D. Incorrect.** This is pyATS testbed configuration, not a YANG schema.
+
+Official reference: https://devnet-pubhub-site.s3.amazonaws.com/media/pyats/docs/topology/schema.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O032 — C (3.4)
+
+Source: [A212](operations-b.md).
+
+- **A. Incorrect.** connect establishes the device session.
+- **B. Incorrect.** Converting CLI text to a string does not parse it.
+- **C. Correct.** The Genie parse method invokes a supported parser and returns structured data.
+- **D. Incorrect.** The device names are inventory, not operational interface data.
+
+Official reference: https://developer.cisco.com/docs/pyats/parsing-device-output/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O033 — D (3.4)
+
+Source: [A218](operations-b.md).
+
+- **A. Incorrect.** The policy demands positive evidence, not just absence of failure.
+- **B. Incorrect.** Cleanup does not test BGP.
+- **C. Incorrect.** Other invariants do not imply this one.
+- **D. Correct.** Skipped means the required check was not evaluated.
+
+Official reference: https://devnet-pubhub-site.s3.amazonaws.com/media/pyats/docs/aetest/results.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O034 — A (3.6)
+
+Source: [A232](operations-b.md).
+
+- **A. Correct.** SafeLoader restricts construction to supported safe tags; schema validation separately checks application semantics.
+- **B. Incorrect.** Size limits do not prevent unsafe object construction.
+- **C. Incorrect.** Serialization is not a reliable substitute for using a safe loader.
+- **D. Incorrect.** Side effects may already have occurred before an exception.
+
+Official reference: https://pyyaml.org/wiki/PyYAMLDocumentation
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
