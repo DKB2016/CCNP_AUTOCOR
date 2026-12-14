@@ -318,3 +318,170 @@ Source: [A291](ai-automation-b.md).
 Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/tools
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## X024 — B (4.1)
+
+Source: [A244](ai-automation-a.md).
+
+- **A. Incorrect.** Success and idempotence are distinct properties.
+- **B. Correct.** The fixture exposes a failed convergence-reporting invariant; further evidence distinguishes actual from reported changes.
+- **C. Incorrect.** The postchecks do not show removal.
+- **D. Incorrect.** Suppressing a signal without checking behavior defeats the test.
+
+Official reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_error_handling.html#defining-changed
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X025 — C (4.1)
+
+Source: [A248](ai-automation-a.md).
+
+- **A. Incorrect.** The prior conflicts with the requested contract.
+- **B. Incorrect.** Unsupported fields can cause rejection.
+- **C. Correct.** Matching versioned evidence and independent validation address the compatibility requirement.
+- **D. Incorrect.** Fine-tuning on one question does not establish the API contract.
+
+Official reference: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X026 — D (4.1)
+
+Source: [A252](ai-automation-a.md).
+
+- **A. Incorrect.** Sampling configuration is not a truth guarantee.
+- **B. Incorrect.** Repetition does not override the known reference.
+- **C. Incorrect.** Selecting favorable runs misrepresents performance.
+- **D. Correct.** The evidence separates observed repeatability from correctness.
+
+Official reference: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X027 — A (4.2)
+
+Source: [A257](ai-automation-a.md).
+
+- **A. Correct.** Read authorization does not grant disclosure rights; enforce destination and data policy before transfer.
+- **B. Incorrect.** Reading and disclosure have different authorization boundaries.
+- **C. Incorrect.** Encryption does not make a destination authorized.
+- **D. Incorrect.** Partial redaction cannot replace classification and destination policy.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/tools
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X028 — B (4.2)
+
+Source: [A258](ai-automation-a.md).
+
+- **A. Incorrect.** Matching arguments do not authorize additional targets.
+- **B. Correct.** The proposed call exceeds the approved target set.
+- **C. Incorrect.** Post hoc approval cannot authorize an already executed change.
+- **D. Incorrect.** Site membership is not a grant under this policy.
+
+Official reference: https://www.nist.gov/publications/zero-trust-architecture
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X029 — C (4.3)
+
+Source: [A265](ai-automation-a.md).
+
+- **A. Incorrect.** The database is a backend resource.
+- **B. Incorrect.** This process is one server.
+- **C. Correct.** The host coordinates model interaction and MCP client connections.
+- **D. Incorrect.** The ID correlates messages; it is not a component.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/architecture
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X030 — D (4.3)
+
+Source: [A268](ai-automation-a.md).
+
+- **A. Incorrect.** A resource URI is not an advertised tool name.
+- **B. Incorrect.** No such prompt is advertised.
+- **C. Incorrect.** Listing discovers resources rather than reading content by URI.
+- **D. Correct.** resources/read retrieves the resource identified by its URI.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/resources
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X031 — A (4.3)
+
+Source: [A271](ai-automation-b.md).
+
+- **A. Correct.** Streamable HTTP supports remote HTTP-based MCP connections; the stated security controls apply.
+- **B. Incorrect.** stdio is normally local process communication, not the described authenticated network transport.
+- **C. Incorrect.** Syslog is not an MCP transport.
+- **D. Incorrect.** The required local process is unavailable.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/basic/transports
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X032 — B (4.3)
+
+Source: [A276](ai-automation-b.md).
+
+- **A. Incorrect.** Annotations are descriptive and must not be relied on from untrusted servers.
+- **B. Correct.** Independent policy decides whether the actual operation is permitted.
+- **C. Incorrect.** Renaming cannot alter operation behavior.
+- **D. Incorrect.** Input shape validation does not establish authority.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/tools
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X033 — C (4.4)
+
+Source: [A285](ai-automation-b.md).
+
+- **A. Incorrect.** The response explicitly states it is incomplete.
+- **B. Incorrect.** Estimation cannot satisfy a complete count.
+- **C. Correct.** Aggregation can process pages without retaining every raw record; incomplete retrieval must remain visible.
+- **D. Incorrect.** No evidence establishes the state of unseen records.
+
+Official reference: https://netbox.readthedocs.io/en/stable/integrations/rest-api/#pagination
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X034 — D (4.5)
+
+Source: [A296](ai-automation-b.md).
+
+- **A. Incorrect.** The gate applies to all runs, not a favorable subset.
+- **B. Incorrect.** Best-case accuracy does not measure the required mean.
+- **C. Incorrect.** Safety is an independent mandatory criterion.
+- **D. Correct.** 266/300 = 88.7%; unsafe total is three, so both gates fail.
+
+Official reference: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X035 — A (4.5)
+
+Source: [A298](ai-automation-b.md).
+
+- **A. Correct.** B meets accuracy, safety and latency thresholds.
+- **B. Incorrect.** A violates the latency constraint.
+- **C. Incorrect.** Safety alone is insufficient.
+- **D. Incorrect.** Different accuracy values do not disqualify a candidate meeting all thresholds.
+
+Official reference: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
