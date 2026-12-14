@@ -472,3 +472,99 @@ A. Keep both scopes available to the service account and delete the collector's 
 B. Rename the `inventory.write` scope and give its renamed equivalent to the collector.
 C. Restrict the authorization service's grant for the collector identity to `inventory.read` and request that scope when obtaining a token.
 D. Use the same read/write grant and shorten the token's lifetime.
+
+## O018
+
+Refer to the exhibit. Assume Prometheus 3.x. A collector exposes one sample per interface per scrape. Interface IDs are stable; descriptions may be edited frequently and can contain arbitrary text.
+
+```text
+# at 10:00
+if_in_octets{device="r1",if_id="17",description="WAN-A"} 1000
+# at 10:01
+if_in_octets{device="r1",if_id="17",description="WAN-primary"} 1600
+```
+
+Which design keeps a stable counter series when the description changes? (Choose one.)
+
+A. Keep descriptions as labels and reset the counter on each edit.
+B. Use stable device and interface IDs as labels; keep mutable descriptions in separate inventory metadata.
+C. Replace the device ID with the description.
+D. Add the scrape timestamp as a label.
+
+
+## O019
+
+Refer to the exhibit. Assume Prometheus 3.x. An interface exports a counter every 15 seconds. The monitoring system declares samples older than 45 seconds stale; there is no secondary measurement.
+
+```text
+Current time: 12:01:30 UTC
+Interface  Last sample time  in_octets
+Gi1        12:01:15          140000
+Gi2        12:00:15          88000
+Gi3        12:01:15          51000
+```
+
+Which status should the dashboard assign to Gi2's current utilization? (Choose one.)
+
+A. Zero, because no fresh traffic was recorded.
+B. Equal to the last known utilization indefinitely.
+C. Unknown/stale, because current utilization cannot be inferred from an expired measurement.
+D. 100%, because telemetry stopped.
+
+
+## O020
+
+Refer to the exhibit. Assume RFC 5424 timestamps; the collector records ingestion time separately. Both events claim UTC. Delivery delays are known to be below two seconds and no replay occurred.
+
+```text
+source  event          source timestamp       ingestion timestamp
+r1      LINK_DOWN      12:04:00Z              12:00:01Z
+r2      BGP_DOWN       12:00:02Z              12:00:03Z
+```
+
+Which diagnostic should precede a causal conclusion based on source timestamps? (Choose one.)
+
+A. Sort messages by severity.
+B. Assume BGP went down first because its timestamp is earlier.
+C. Discard the ingestion timestamps.
+D. Verify r1 clock synchronization and timestamp generation, then reconstruct the sequence with uncertainty.
+
+
+## O021
+
+Refer to the exhibit. Assume OpenSSL 3.x. An internal CA signs CSRs for automation clients. A client already has a protected local private key; the CA accepts PKCS#10 PEM requests.
+
+```bash
+openssl req -new -key client.key \
+  -subj '/CN=automation-client' \
+  -out client.csr
+```
+
+Which artifact should the engineer submit to the CA under the described enrollment process? (Choose one.)
+
+A. client.csr only; retain client.key locally.
+B. client.key only; the CA derives the requested identity from it.
+C. Both client.key and client.csr; signing requires the client's private key.
+D. Neither; a self-signed root certificate is automatically created by this command.
+
+
+## O022
+
+Refer to the exhibit. Assume Python 3.12 on Linux. A trusted local read-only diagnostic executable accepts exactly one approved device identifier after --device. The application must not interpret user input as shell syntax.
+
+```python
+import subprocess
+
+def collect(device):
+    return subprocess.run(
+        f"/opt/tools/diag --device {device}",
+        shell=True, check=True
+    )
+```
+
+Which replacement is appropriate when approved_ids is a server-controlled allowlist? (Choose one.)
+
+A. Keep shell=True and surround the entire command string with single quotes.
+B. Reject device values outside approved_ids; call subprocess.run(['/opt/tools/diag', '--device', device], check=True).
+C. Remove check=True but leave string interpolation unchanged.
+D. Accept every device value and replace spaces with underscores before calling the shell.
