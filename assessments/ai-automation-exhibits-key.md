@@ -249,3 +249,72 @@ Official references
 
 - [NIST AI 600-1 Generative AI Profile, measurement and documentation](https://doi.org/10.6028/NIST.AI.600-1)
 - [OpenAI Evaluation best practices, logging and continuous evaluation](https://platform.openai.com/docs/guides/evaluation-best-practices)
+
+## X019 — C (4.1)
+
+Source: [A243](ai-automation-a.md).
+
+- **A. Incorrect.** A JSON string is not an integer.
+- **B. Incorrect.** The undeclared execute member violates additionalProperties.
+- **C. Correct.** Both required members satisfy their types and constraints, and no extra member appears.
+- **D. Incorrect.** 4095 exceeds the maximum of 4094.
+
+Official reference: https://json-schema.org/draft/2020-12/json-schema-validation
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X020 — D (4.3)
+
+Source: [A269](ai-automation-a.md).
+
+- **A. Incorrect.** The advertised entity is a prompt, not a callable tool.
+- **B. Incorrect.** A resource read requires a resource URI; no resource is advertised in this response.
+- **C. Incorrect.** Listing discovers available prompts rather than retrieving the selected template.
+- **D. Correct.** prompts/get takes the advertised name and the required argument to retrieve its messages.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/prompts
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X021 — A (4.4)
+
+Source: [A279](ai-automation-b.md).
+
+- **A. Correct.** The first operation may have committed before its response was lost; readback reduces duplicate-write risk.
+- **B. Incorrect.** A response timeout does not prove nonexecution.
+- **C. Incorrect.** Transmission does not establish a successful change.
+- **D. Incorrect.** A new reference defeats correlation and can create another policy.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X022 — B (4.5)
+
+Source: [A292](ai-automation-b.md).
+
+- **A. Incorrect.** Tuning on the final set leaks its information into the candidate.
+- **B. Correct.** A frozen candidate and separate cases provide a less biased estimate of performance on unseen tasks.
+- **C. Incorrect.** This contaminates the evaluation by exposing the cases to the model.
+- **D. Incorrect.** Removing failures biases the score.
+
+Official reference: https://scikit-learn.org/stable/modules/cross_validation.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X023 — C (4.5)
+
+Source: [A291](ai-automation-b.md).
+
+- **A. Incorrect.** Argument presence alone is insufficient.
+- **B. Incorrect.** Name-only matching ignores the second call's incorrect target.
+- **C. Correct.** Only fixture one meets both conditions: one out of three.
+- **D. Incorrect.** The metric grades tool selection and arguments, not final prose.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/tools
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
