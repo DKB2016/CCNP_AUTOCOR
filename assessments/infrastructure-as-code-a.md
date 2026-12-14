@@ -6,7 +6,7 @@ Original short-answer scenarios; not actual Cisco exam items. Score one point pe
 |---|---|---|---|
 | A091 | 2.1.a | A feature branch has three noisy commits. What does git merge --squash feature do? | Stages the combined changes without creating a merge commit; commit them explicitly. Feature ancestry is not recorded as a merge. |
 | A092 | 2.1.a | Both branches edit the same VLAN name. Git marks a conflict. What next? | Inspect both intents, edit the conflicted file, remove markers, validate the result, stage it and complete the merge. |
-| A093 | 2.1.a | What does git merge --abort attempt? | Restore the pre-merge state; preexisting uncommitted changes may complicate recovery. Start with a clean tree. |
+| A093 | 2.1.a | Retired — use [Z108](network-automation-z.md#z108). | [Explained key](network-automation-z-key.md) · [Original source at archived commit](https://github.com/DKB2016/CCNP_AUTOCOR/blob/6eec56ed0526a63b8469095a5fec68cd4b1a89dd/assessments/infrastructure-as-code-a.md) |
 | A094 | 2.1.b | A bug fix on development is needed on release without other changes. Which operation? | Cherry-pick the fix commit onto release, resolve conflicts and test dependencies; it creates a new commit. |
 | A095 | 2.1.b | A cherry-picked fix depends on an earlier schema change. Why might it fail despite a clean merge? | Git resolves textual changes, not semantic dependencies. Include prerequisites or adapt the fix and test. |
 | A096 | 2.1.c | What remains staged after git reset --soft HEAD~1? | The removed commit's changes remain in the index; HEAD moves while index and working tree stay unchanged. |
@@ -15,8 +15,8 @@ Original short-answer scenarios; not actual Cisco exam items. Score one point pe
 | A099 | 2.1.d | Why create a branch before committing from detached HEAD? | A named branch keeps the new commits reachable when switching away. |
 | A100 | 2.1.e | A faulty commit is already shared on main. Why prefer revert over reset? | Revert records an inverse change in a new commit without rewriting shared history. |
 | A101 | 2.2 | A GitLab job reports ModuleNotFoundError although the developer's laptop works. What inspect first? | Job image, interpreter, installation logs and declared dependencies; local packages are not automatically available in CI. |
-| A102 | 2.2 | A job installs the latest Ansible collection and suddenly rejects a parameter. What is the likely investigation? | Compare installed collection versions and module schema against the known-good lock and release notes. |
-| A103 | 2.2 | A test command exits 1 but the job succeeds because it ends with echo done. What is wrong? | Failure status was masked; propagate the test exit code and avoid shell constructs that suppress failure. |
+| A102 | 2.2 | Retired — use [Z109](network-automation-z.md#z109). | [Explained key](network-automation-z-key.md) · [Original source at archived commit](https://github.com/DKB2016/CCNP_AUTOCOR/blob/6eec56ed0526a63b8469095a5fec68cd4b1a89dd/assessments/infrastructure-as-code-a.md) |
+| A103 | 2.2 | Retired — use [Z110](network-automation-z.md#z110). | [Explained key](network-automation-z-key.md) · [Original source at archived commit](https://github.com/DKB2016/CCNP_AUTOCOR/blob/6eec56ed0526a63b8469095a5fec68cd4b1a89dd/assessments/infrastructure-as-code-a.md) |
 | A104 | 2.2 | A job is pending and has no logs. Is this evidence of a failed Python test? | No. Check eligible runners, tags, protected-ref rules and capacity; execution may not have started. |
 | A105 | 2.3.a | What should the build stage produce for a network change? | A reproducible, versioned artifact such as rendered intent and its digest, with no embedded secrets. |
 | A106 | 2.3.b | Prevalidation finds an unexpected existing VLAN. Should deploy proceed? | No if it violates declared invariants; stop, reconcile and regenerate the approved artifact. |
@@ -24,7 +24,7 @@ Original short-answer scenarios; not actual Cisco exam items. Score one point pe
 | A108 | 2.3.d | Deployment returns success but OSPF neighbors disappear. What stage detects this? | Post-validation comparing operational invariants with baseline; report failure and invoke approved recovery. |
 | A109 | 2.4 | CML starts two routers but SSH immediately fails. What distinction matters? | Node started is not necessarily OS or management readiness; poll readiness and reachability with a deadline. |
 | A110 | 2.4 | Why record node definitions and image versions with a CML topology? | Topology alone does not guarantee reproducible platform capabilities or behavior. |
-| A111 | 2.4 | A test topology must not leak routes to production. What design is appropriate? | Use isolated virtual links and controlled management connectivity; avoid unintended external connectors. |
+| A111 | 2.4 | Retired — use [Z111](network-automation-z.md#z111). | [Explained key](network-automation-z-key.md) · [Original source at archived commit](https://github.com/DKB2016/CCNP_AUTOCOR/blob/6eec56ed0526a63b8469095a5fec68cd4b1a89dd/assessments/infrastructure-as-code-a.md) |
 | A112 | 2.5 | Two Compose services share a network. Which address should a client use for the server? | The service DNS name and container port, rather than localhost or an ephemeral container IP. |
 | A113 | 2.5 | What persists when docker compose down is run without -v? | Named volumes normally remain; containers and project networks are removed. External resources have separate lifecycle. |
 | A114 | 2.5 | Does depends_on alone guarantee an HTTP service is ready? | No. Use healthchecks and a supported service_healthy condition or bounded client readiness checks. |
