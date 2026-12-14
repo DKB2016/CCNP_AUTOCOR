@@ -1260,3 +1260,142 @@ Source: [A180](infrastructure-as-code-c.md).
 Official reference: https://www.rfc-editor.org/rfc/rfc7951.html#section-4
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## Z108 — B (2.1.a)
+
+Source: [A093](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Continues the merge rather than abandoning it.
+- **B. Correct.** Aborts the in-progress merge and reconstructs the clean pre-merge state.
+- **C. Incorrect.** Inverts a committed change, not an unfinished merge.
+- **D. Incorrect.** Leaves the index and working tree untouched, including the conflict.
+
+Official reference: https://git-scm.com/docs/git-merge/2.43.0
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z109 — C (2.2)
+
+Source: [A102](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Argument validation fails independently of SSH timeout.
+- **B. Incorrect.** An unverified parameter change can alter deployment semantics.
+- **C. Correct.** The collection version changed; comparing module schemas and reproducing the prior version isolates that variable.
+- **D. Incorrect.** The failure is in module argument validation, not device persistence.
+
+Official reference: https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z110 — D (2.2)
+
+Source: [A103](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Explicitly suppresses the test failure.
+- **B. Incorrect.** Skips the report when tests fail.
+- **C. Incorrect.** The final echo masks the test failure and the report precedes the tests.
+- **D. Correct.** The OR-list captures pytest's status without immediate exit; the report runs and the final exit propagates the failure.
+
+Official reference: https://www.gnu.org/software/bash/manual/html_node/Lists.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z111 — A (2.4)
+
+Source: [A111](infrastructure-as-code-a.md).
+
+- **A. Correct.** Removes the Layer 2 path from the routing experiment to the campus while preserving the internal adjacency.
+- **B. Incorrect.** A different timer is not a durable isolation boundary.
+- **C. Incorrect.** Metadata does not change connectivity.
+- **D. Incorrect.** Cost affects path selection, not whether a neighbor can form.
+
+Official reference: https://developer.cisco.com/docs/modeling-labs/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z112 — B (2.2)
+
+Source: [A130](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Masking does not revoke a credential already exposed.
+- **B. Correct.** Containment limits further disclosure; revocation or rotation invalidates the leaked value, and removing the debug output prevents recurrence.
+- **C. Incorrect.** Local deletion does not remove the remote trace or invalidate the credential.
+- **D. Incorrect.** Renaming a variable changes neither the leaked value nor its validity.
+
+Official reference: https://docs.gitlab.com/ci/variables/#mask-a-cicd-variable
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z113 — C (2.3.d)
+
+Source: [A134](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** The policy excludes untouched devices and backups are device-specific.
+- **B. Incorrect.** Promotion would expand the incident before recovery.
+- **C. Correct.** It bounds the affected set, verifies actual changes, and uses approved per-device pre-state.
+- **D. Incorrect.** Blind reapplication may worsen the fault and ignores the required inspection.
+
+Official reference: https://docs.gitlab.com/ci/environments/deployment_safety/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z114 — D (2.3.b)
+
+Source: [A162](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** The earlier matching deny takes precedence.
+- **B. Incorrect.** Encryption does not bypass an IP ACL.
+- **C. Incorrect.** The candidate can sever the same path needed for recovery.
+- **D. Correct.** It identifies the explicit lockout and requires a validated alternative before change.
+
+Official reference: https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z115 — A (2.4)
+
+Source: [A166](infrastructure-as-code-c.md).
+
+- **A. Correct.** The topology and device evidence agree on the actual test interface.
+- **B. Incorrect.** The first interface is not the approved virtual link and already has an address.
+- **C. Incorrect.** Interface numbering differs by platform and is not guaranteed by OS family.
+- **D. Incorrect.** This exceeds scope and introduces address collisions.
+
+Official reference: https://developer.cisco.com/docs/modeling-labs/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z116 — B (2.6)
+
+Source: [A174](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** Stable identity does not establish that the approved intent remains current.
+- **B. Correct.** The digest mismatch shows the relevant intent changed; reapproval restores the required link between intent and authorization.
+- **C. Incorrect.** Editing the approval record bypasses review.
+- **D. Incorrect.** Source-of-truth authority is not equivalent to deployment approval.
+
+Official reference: https://netbox.readthedocs.io/en/stable/integrations/rest-api/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z117 — C (2.1.a)
+
+Source: [A152](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** S is an ordinary single-parent commit.
+- **B. Incorrect.** Squashing does not rewrite the source branch's ancestry.
+- **C. Correct.** The histories diverge from B; an ordinary merge compares changes since their common ancestor, so earlier edits can be revisited.
+- **D. Incorrect.** The merge base is a common ancestor, not necessarily either tip.
+
+Official reference: https://git-scm.com/docs/git-merge/2.43.0
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
