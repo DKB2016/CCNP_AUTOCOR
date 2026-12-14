@@ -485,3 +485,86 @@ Source: [A298](ai-automation-b.md).
 Official reference: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## X036 — B (4.1)
+
+Source: [A247](ai-automation-a.md).
+
+- **A. Incorrect.** Missing schema and fixture.
+- **B. Correct.** Supplies the required interfaces and respects the restriction.
+- **C. Incorrect.** Still includes restricted inventory.
+- **D. Incorrect.** Restricted and lacks implementation.
+
+Official reference: https://doi.org/10.6028/NIST.AI.600-1
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X037 — C (4.1)
+
+Source: [A250](ai-automation-a.md).
+
+- **A. Incorrect.** Removal does not restore the prior value.
+- **B. Incorrect.** Saved state is unknown and reload is broader than required.
+- **C. Correct.** Uses captured prior state and verifies recovery.
+- **D. Incorrect.** Repeats the forward change.
+
+Official reference: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_interfaces_module.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X038 — A (4.1)
+
+Source: [A251](ai-automation-a.md).
+
+- **A. Correct.** Fixed rendering provides the required repeatability.
+- **B. Incorrect.** Differs from the required output.
+- **C. Incorrect.** Random selection does not ensure repeatability.
+- **D. Incorrect.** Case differs at the byte level.
+
+Official reference: https://jinja.palletsprojects.com/en/stable/templates/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X039 — D (4.2)
+
+Source: [A263](ai-automation-a.md).
+
+- **A. Incorrect.** Loses denied-attempt evidence.
+- **B. Incorrect.** Violates credential policy.
+- **C. Incorrect.** Falsifies the decision.
+- **D. Correct.** Preserves attribution and reason without the secret.
+
+Official reference: https://csrc.nist.gov/publications/detail/sp/800-92/final
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X040 — B (4.4)
+
+Source: [A287](ai-automation-b.md).
+
+- **A. Incorrect.** a is verified changed.
+- **B. Correct.** Matches all evidence and preserves the approval boundary.
+- **C. Incorrect.** Timeout and unavailable readback do not prove change.
+- **D. Incorrect.** Writes are not approved and success is unverified.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X041 — C (4.5)
+
+Source: [A293](ai-automation-b.md).
+
+- **A. Incorrect.** False negative.
+- **B. Incorrect.** True positive.
+- **C. Correct.** False positive: normal event flagged as incident.
+- **D. Incorrect.** True negative.
+
+Official reference: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
