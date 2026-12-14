@@ -602,7 +602,7 @@ Arrival order    Source time (s)   Octets
 
 Which rate should it emit at source time 30 s? (Choose one.)
 
-A. 200 octets/s, using the delayed sample.
+A. 133.3 octets/s, using the delayed sample.
 B. 100 octets/s, reusing the previous interval.
 C. 150 octets/s, discarding the stale sample and using 20 to 30 s.
 D. 0 octets/s, treating reordering as a reset.
