@@ -207,23 +207,61 @@ Official references
 
 ## Z020 — A (1.4, 3.3)
 
-A: Correct. Each Future is already mapped to its originating host. Looking up that mapping preserves attribution regardless of completion order, and the existing timeout handler records False for the correct device. B: Sorting submission order does not constrain completion order. C: done() reports completion or cancellation, not successful ACL validation; a failed future can be done. D: Omitting a failed observation can allow all() to return True over the remaining successful results (even an empty collection). In the supplied trace the original code incorrectly attributes the timeout to access-02; the corrected code attributes it to access-01. Both deny deployment for this particular trace, but only the corrected version produces reliable evidence. Reference: https://docs.python.org/3.12/library/concurrent.futures.html#concurrent.futures.as_completed and https://docs.python.org/3.12/library/concurrent.futures.html#concurrent.futures.Future.result (retrieved 2026-12-10). Synthetic trace; no device execution.
+- **A. Correct.** Each Future is already mapped to its originating host. Looking up that mapping preserves attribution regardless of completion order, and the existing timeout handler records False for the correct device.
+- **B. Incorrect.** Sorting submission order does not constrain completion order.
+- **C. Incorrect.** done() reports completion or cancellation, not successful ACL validation; a failed future can be done.
+- **D. Incorrect.** Omitting a failed observation can allow all() to return True over the remaining successful results (even an empty collection). In the supplied trace the original code incorrectly attributes the timeout to access-02; the corrected code attributes it to access-01. Both deny deployment for this particular trace, but only the corrected version produces reliable evidence.
+
+Official references
+
+- https://docs.python.org/3.12/library/concurrent.futures.html#concurrent.futures.as_completed and https://docs.python.org/3.12/library/concurrent.futures.html#concurrent.futures.Future.result (retrieved 2026-12-10). Synthetic trace; no device execution.
 
 ## Z021 — A, D (1.1, 3.3)
 
-A: Correct. A successful rescue recovers the failed block for play execution; the following success task can run even though the postcheck failed. B: always executes regardless of the block outcome; moving rollback there also restores successful changes and does not itself establish a failure gate. C: Ignoring the assertion failure prevents normal rescue triggering for that ignored failure. D: Correct. After successful restoration, explicitly fail with a message such as "Postcheck failed; baseline restored". The always section still runs, but the subsequent ordinary success task does not execute for the failed host; the single-host playbook exits nonzero. E: changed_when affects change reporting, not failure propagation. This scenario assumes ordinary task failure, not an unreachable host or invalid task definition; those do not trigger rescue in the same way. Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_blocks.html and https://docs.ansible.com/ansible/core/2.19/collections/ansible/builtin/fail_module.html . Author reasoning only; source retrieval unavailable this run and no Ansible execution claimed.
+- **A. Correct.** A successful rescue recovers the failed block for play execution; the following success task can run even though the postcheck failed.
+- **B. Incorrect.** always executes regardless of the block outcome; moving rollback there also restores successful changes and does not itself establish a failure gate.
+- **C. Incorrect.** Ignoring the assertion failure prevents normal rescue triggering for that ignored failure.
+- **D. Correct.** After successful restoration, explicitly fail with a message such as "Postcheck failed; baseline restored". The always section still runs, but the subsequent ordinary success task does not execute for the failed host; the single-host playbook exits nonzero.
+- **E. Incorrect.** changed_when affects change reporting, not failure propagation. This scenario assumes ordinary task failure, not an unreachable host or invalid task definition; those do not trigger rescue in the same way.
+
+Official references
+
+- https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_blocks.html and https://docs.ansible.com/ansible/core/2.19/collections/ansible/builtin/fail_module.html . Author reasoning only; source retrieval unavailable this run and no Ansible execution claimed.
 
 ## Z022 — B, D (1.4, 3.3)
 
-A: Incorrect. The outer list is copied, so appending to candidate does not extend baseline. B: Correct. The outer copy retains references to the same rule dictionaries; editing the first dictionary changes the baseline's first rule. C: Incorrect. list(baseline) also makes a shallow outer copy. D: Correct. Copying each rule dictionary creates independent dictionaries, sufficient because the stated field values are immutable integers and strings. A nested mutable schema would require a deeper copy or explicit reconstruction. E: Incorrect. Sorting changes order, not object identity. The illustrative defect compromises rollback evidence even before any device call. Reference: https://docs.python.org/3.12/library/stdtypes.html#mutable-sequence-types and https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict (retrieved 2026-12-10).
+- **A. Incorrect.** The outer list is copied, so appending to candidate does not extend baseline.
+- **B. Correct.** The outer copy retains references to the same rule dictionaries; editing the first dictionary changes the baseline's first rule.
+- **C. Incorrect.** list(baseline) also makes a shallow outer copy.
+- **D. Correct.** Copying each rule dictionary creates independent dictionaries, sufficient because the stated field values are immutable integers and strings. A nested mutable schema would require a deeper copy or explicit reconstruction.
+- **E. Incorrect.** Sorting changes order, not object identity. The illustrative defect compromises rollback evidence even before any device call.
+
+Official references
+
+- https://docs.python.org/3.12/library/stdtypes.html#mutable-sequence-types and https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict (retrieved 2026-12-10).
 
 ## Z023 — C (1.4, 3.6)
 
-A: Incorrect. Non-strict parsing masks host bits; printing the network address loses the intended host. B: Incorrect. ip_address does not accept a slash prefix, and address equality cannot detect overlapping networks. C: Correct. Import IPv4Interface, assign iface = IPv4Interface(cidr), then net = iface.network; retain the per-VRF overlap check and print(port, iface). All three rows are permitted: the blue networks are disjoint, and the red overlap is isolated by VRF. D: Incorrect. A global overlap check rejects the permitted red assignment. The original code fails on the first row because ip_network defaults to strict=True. Reference: https://docs.python.org/3.12/library/ipaddress.html (retrieved 2026-12-10).
+- **A. Incorrect.** Non-strict parsing masks host bits; printing the network address loses the intended host.
+- **B. Incorrect.** ip_address does not accept a slash prefix, and address equality cannot detect overlapping networks.
+- **C. Correct.** Import IPv4Interface, assign iface = IPv4Interface(cidr), then net = iface.network; retain the per-VRF overlap check and print(port, iface). All three rows are permitted: the blue networks are disjoint, and the red overlap is isolated by VRF.
+- **D. Incorrect.** A global overlap check rejects the permitted red assignment. The original code fails on the first row because ip_network defaults to strict=True.
+
+Official references
+
+- https://docs.python.org/3.12/library/ipaddress.html (retrieved 2026-12-10).
 
 ## Z024 — A, D (1.4, 3.6)
 
-A: Correct. Strict parsing rejects the third request because host bits are set. B: Incorrect. The direction is reversed: the larger /24 contains the allocation and would be accepted. C: Incorrect. The /24 starts inside the allocation but extends outside it. D: Correct. subnet_of checks complete containment, rejecting the /24 while accepting the /26. E: Incorrect. Invalid network definitions raise ValueError or its subclasses; changing the handler would let those errors escape. The original output is [True, True, True]; the corrected output is [True, False, False]. This is a pure preflight policy, not an ACL forwarding simulation. Reference: https://docs.python.org/3.12/library/ipaddress.html (retrieved 2026-12-10).
+- **A. Correct.** Strict parsing rejects the third request because host bits are set.
+- **B. Incorrect.** The direction is reversed: the larger /24 contains the allocation and would be accepted.
+- **C. Incorrect.** The /24 starts inside the allocation but extends outside it.
+- **D. Correct.** subnet_of checks complete containment, rejecting the /24 while accepting the /26.
+- **E. Incorrect.** Invalid network definitions raise ValueError or its subclasses; changing the handler would let those errors escape. The original output is [True, True, True]; the corrected output is [True, False, False]. This is a pure preflight policy, not an ACL forwarding simulation.
+
+Official references
+
+- https://docs.python.org/3.12/library/ipaddress.html (retrieved 2026-12-10).
 
 ## Z025 — B (1.2)
 
