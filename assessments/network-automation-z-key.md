@@ -135,31 +135,75 @@ Official references
 
 ## Z014 — A (1.6)
 
-A: Correct; the documented continuation pointer, not item count, defines completion. B: discards URL validation and mishandles null. C: contradicts the permitted empty intermediate page. D: risks repeated requests without advancing. Reference: https://requests.readthedocs.io/en/latest/user/quickstart/#json-response-content ; https://docs.python.org/3.12/library/urllib.parse.html#urllib.parse.urljoin . Pagination contract is fictional, not a Requests default.
+- **A. Correct.** the documented continuation pointer, not item count, defines completion.
+- **B. Incorrect.** discards URL validation and mishandles null.
+- **C. Incorrect.** contradicts the permitted empty intermediate page.
+- **D. Incorrect.** risks repeated requests without advancing.
+
+Official references
+
+- https://requests.readthedocs.io/en/latest/user/quickstart/#json-response-content
+- https://docs.python.org/3.12/library/urllib.parse.html#urllib.parse.urljoin . Pagination contract is fictional, not a Requests default.
 
 ## Z015 — C (1.2)
 
-A: refresh reconciles tracked resources, not arbitrary unmanaged inventory. B: removes an unrelated binding and does not adopt VLAN 210. C: Correct; import binds the remote identity to the declared address; a subsequent plan reveals any configuration mismatch. D: disabling refresh does not turn creation into adoption. Reference: https://developer.hashicorp.com/terraform/cli/commands/import
+- **A. Incorrect.** refresh reconciles tracked resources, not arbitrary unmanaged inventory.
+- **B. Incorrect.** removes an unrelated binding and does not adopt VLAN 210.
+- **C. Correct.** import binds the remote identity to the declared address; a subsequent plan reveals any configuration mismatch.
+- **D. Incorrect.** disabling refresh does not turn creation into adoption.
+
+Official references
+
+- https://developer.hashicorp.com/terraform/cli/commands/import
 
 ## Z016 — D (1.3, 3.6)
 
-A: wildcard checks existence rather than matching the previously read version. B: stale replacement can overwrite the concurrent enabled change. C: 412 indicates the precondition failed, not successful application. D: Correct; re-read, reconcile, and conditionally update only authorized intent. Reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1 ; https://www.rfc-editor.org/rfc/rfc8040.html#section-3.4.1 ; https://www.rfc-editor.org/rfc/rfc8072.html
+- **A. Incorrect.** wildcard checks existence rather than matching the previously read version.
+- **B. Incorrect.** stale replacement can overwrite the concurrent enabled change.
+- **C. Incorrect.** 412 indicates the precondition failed, not successful application.
+- **D. Correct.** re-read, reconcile, and conditionally update only authorized intent.
+
+Official references
+
+- https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1
+- https://www.rfc-editor.org/rfc/rfc8040.html#section-3.4.1
+- https://www.rfc-editor.org/rfc/rfc8072.html
 
 ## Z017 — A, D (1.1, 3.3)
 
-A: Correct. A task-level check_mode: false forces normal execution even when the playbook is invoked with --check. B: changed_when changes reporting, not external effects. C: normal execution does not make a mutating executable read-only. D: Correct. The magic variable reflects the playbook's check-mode invocation; the conditional skips the task in preview and allows normal execution otherwise. E: register captures a result and does not suppress execution. The executable contract is illustrative; no external reservation was performed.
+- **A. Correct.** A task-level check_mode: false forces normal execution even when the playbook is invoked with --check.
+- **B. Incorrect.** changed_when changes reporting, not external effects.
+- **C. Incorrect.** normal execution does not make a mutating executable read-only.
+- **D. Correct.** The magic variable reflects the playbook's check-mode invocation; the conditional skips the task in preview and allows normal execution otherwise.
+- **E. Incorrect.** register captures a result and does not suppress execution. The executable contract is illustrative; no external reservation was performed.
 
-Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_checkmode.html
+Official references
+
+- https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_checkmode.html
 
 ## Z018 — C (1.4)
 
-A: Both an omitted key and explicit false are falsey, so the second interface would be shut down; true also receives no command. B: The default True turns omitted intent into an unauthorized enable command. C: Correct. Membership distinguishes omission from presence; the Boolean selects shutdown or no shutdown only for present keys. D: Both Boolean values are non-None, so explicit false incorrectly enables the first interface. Expected command suffixes are shutdown, no additional command, and no shutdown respectively. No device execution is implied.
+- **A. Incorrect.** Both an omitted key and explicit false are falsey, so the second interface would be shut down; true also receives no command.
+- **B. Incorrect.** The default True turns omitted intent into an unauthorized enable command.
+- **C. Correct.** Membership distinguishes omission from presence; the Boolean selects shutdown or no shutdown only for present keys.
+- **D. Incorrect.** Both Boolean values are non-None, so explicit false incorrectly enables the first interface. Expected command suffixes are shutdown, no additional command, and no shutdown respectively. No device execution is implied.
 
-Reference: https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict ; https://docs.python.org/3.12/library/stdtypes.html#truth-value-testing
+Official references
+
+- https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict
+- https://docs.python.org/3.12/library/stdtypes.html#truth-value-testing
 
 ## Z019 — C, D (1.4, 3.3)
 
-A: Incorrect. The global observed union contains both IDs. B: Incorrect. Both unions are identical, so symmetric difference is also empty. C: Correct. The global aggregation discards router identity. D: Correct. For each router r, compute expected[r] - observed[r]; edge-a then reports 10.0.0.1 and edge-b reports no missing neighbors. E: Incorrect. Sorting cannot recover information discarded by union. Reference: https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset (retrieved 2026-12-10). Exhibit is synthetic; no device output is claimed.
+- **A. Incorrect.** The global observed union contains both IDs.
+- **B. Incorrect.** Both unions are identical, so symmetric difference is also empty.
+- **C. Correct.** The global aggregation discards router identity.
+- **D. Correct.** For each router r, compute expected[r] - observed[r]; edge-a then reports 10.0.0.1 and edge-b reports no missing neighbors.
+- **E. Incorrect.** Sorting cannot recover information discarded by union.
+
+Official references
+
+- https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset (retrieved 2026-12-10). Exhibit is synthetic; no device output is claimed.
 
 ## Z020 — A (1.4, 3.3)
 
