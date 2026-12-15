@@ -1629,43 +1629,40 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 Source: [A044](network-automation-b.md).
 
-- **A. Incorrect.** Unconditional overwrite removes the guard.
-- **B. Incorrect.** The new revision may include conflicting changes.
-- **C. Correct.** A failed precondition requires refreshed evidence and a conditional request based on it.
-- **D. Incorrect.** 412 means the precondition failed.
+- **A. Incorrect.** 304 carries no content.
+- **B. Incorrect.** 304 is a conditional retrieval result, not 404.
+- **C. Correct.** The conditional GET establishes that the cached representation can be reused.
+- **D. Incorrect.** A write is neither required nor authorized.
 
-Official reference: https://www.rfc-editor.org/rfc/rfc8040.html#section-3.4.2
+Official reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.5
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
-
 
 ## Z135 — A (1.3)
 
 Source: [A045](network-automation-b.md).
 
-- **A. Correct.** Plain PATCH merges the supplied data into the target.
-- **B. Incorrect.** PUT replaces the target and can remove omitted optional data.
-- **C. Incorrect.** Delete and recreate would remove the MTU.
-- **D. Incorrect.** Replacing a broader parent increases the deletion scope.
+- **A. Correct.** The key in the body must match the key in the target URI.
+- **B. Incorrect.** A list entry representation must include its key.
+- **C. Incorrect.** PUT does not change an existing resource's key.
+- **D. Incorrect.** A different media type does not repair the mismatch.
 
-Official reference: https://www.rfc-editor.org/rfc/rfc8040.html#section-4.6
+Official reference: https://www.rfc-editor.org/rfc/rfc8040.html#section-4.5
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
-
 
 ## Z136 — D (1.4)
 
 Source: [A046](network-automation-b.md).
 
-- **A. Incorrect.** ip_interface retains the host address.
-- **B. Incorrect.** A /26 increments by 64, not 256.
-- **C. Incorrect.** The network address is masked.
-- **D. Correct.** The host is .129 and the containing /26 begins at .128.
+- **A. Incorrect.** The host identifiers differ.
+- **B. Incorrect.** The network prefixes are equal.
+- **C. Incorrect.** The different spellings do not make the networks unequal.
+- **D. Correct.** The hosts differ but the normalized /64 prefixes match.
 
 Official reference: https://docs.python.org/3.12/library/ipaddress.html#interface-objects
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
-
 
 ## Z137 — B (1.4)
 
@@ -1741,15 +1738,14 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 Source: [A078](network-automation-c.md).
 
-- **A. Incorrect.** Completion order may differ from submission order.
-- **B. Correct.** The future-to-ID mapping is preserved.
-- **C. Incorrect.** The result itself is not necessarily a stable key.
-- **D. Incorrect.** A counter is not a device ID.
+- **A. Incorrect.** Completion does not mean success.
+- **B. Correct.** The worker exception is re-raised by result(); cancellation is checked separately.
+- **C. Incorrect.** The identities are not exchanged.
+- **D. Incorrect.** Both paths explicitly record a status.
 
-Official reference: https://docs.python.org/3.12/library/concurrent.futures.html#concurrent.futures.as_completed
+Official reference: https://docs.python.org/3.12/library/concurrent.futures.html#future-objects
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
-
 
 ## Z143 — C, D (1.4)
 
@@ -1853,11 +1849,12 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 Source: Original scenario; not a legacy conversion.
 
-- **A. Incorrect.** Violates server retry policy.
-- **B. Correct.** No permissible retry fits the remaining budget.
-- **C. Incorrect.** Five seconds is earlier than requested.
-- **D. Incorrect.** Violates the deadline.
+- **A. Incorrect.** HTTP success applies to the status retrieval, not the job outcome.
+- **B. Correct.** The status resource explicitly reports a failed export.
+- **C. Incorrect.** FAILED is terminal under the stated contract.
+- **D. Incorrect.** A successful status retrieval does not authorize repeating the creation.
 
-Official reference: https://www.rfc-editor.org/rfc/rfc6585.html#section-4
+Official reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.1
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
