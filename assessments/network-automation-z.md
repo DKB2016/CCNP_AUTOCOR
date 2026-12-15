@@ -3294,60 +3294,59 @@ D. Remove state before every reorder.
 
 ## Z134
 
-Refer to the exhibit. Assume RESTCONF RFC 8040; the server supports strong ETags on this resource and enforces If-Match. The approved intent was based on revision 7.
+Refer to the exhibit. Assume RESTCONF RFC 8040; strong ETags, If-Match and If-None-Match are supported. The client cached revision 7. It must avoid downloading an unchanged representation, not perform a write.
 
 ```http
-PATCH /restconf/data/lab:interfaces/interface=eth0 HTTP/1.1
-If-Match: "7"
-Content-Type: application/yang-data+json
+GET /restconf/data/lab:system HTTP/1.1
+If-None-Match: "7"
+Accept: application/yang-data+json
 
-{"lab:interface":[{"name":"eth0","description":"uplink"}]}
-
-HTTP/1.1 412 Precondition Failed
-ETag: "8"
+HTTP/1.1 304 Not Modified
+ETag: "7"
 ```
 
-Which action preserves optimistic concurrency? (Choose one.)
+Which action is correct? (Choose one.)
 
-A. Retry without If-Match.
-B. Replace the ETag with 8 without reading.
-C. GET the current resource, reconcile and reapprove if necessary, then use the current validator.
-D. Treat 412 as successful application.
-
+A. Decode a new JSON response body.
+B. Interpret 304 as a missing resource.
+C. Reuse the cached representation for this resource and validator.
+D. Send an unconditional PATCH.
 
 ## Z135
 
-Refer to the exhibit. Assume RESTCONF RFC 8040 with plain YANG JSON. The model allows omitted optional leaves. The goal is to change only the description; the existing MTU must remain explicitly configured.
+Refer to the exhibit. Assume RESTCONF RFC 8040. The request replaces a list entry. The model declares id as the list key. The server receives the following PUT; there is no authorization to rename the entry.
 
-```json
-{"current":{"lab:port":{"description":"old","mtu":9000}},"candidate":{"lab:port":{"description":"new"}}}
+```http
+PUT /restconf/data/lab:vlans/vlan=40 HTTP/1.1
+Content-Type: application/yang-data+json
+
+{"lab:vlan":[{"id":41,"name":"VOICE"}]}
 ```
 
-Which request matches the intended semantics? (Choose one.)
+What must be corrected before replacement? (Choose one.)
 
-A. PATCH the port resource with candidate.
-B. PUT the port resource with candidate.
-C. DELETE the port then POST candidate.
-D. PUT the parent container with candidate.
-
+A. Use id 40 in the representation to match the addressed list entry.
+B. Remove id because PUT ignores list keys.
+C. Use id 41 and rely on PUT to rename the key.
+D. Change the content type to text/plain.
 
 ## Z136
 
-Refer to the exhibit. Assume Python 3.12. The application must retain an interface host address and derive its subnet from a CIDR string.
+Refer to the exhibit. Assume Python 3.12. Two IPv6 interface addresses must be compared by their network prefix, not by their text or host identifier.
 
 ```python
 from ipaddress import ip_interface
-p = ip_interface("192.0.2.129/26")
-print(p.ip, p.network)
+a = ip_interface("2001:db8:1::a/64")
+b = ip_interface("2001:0db8:0001::b/64")
+print(a.ip == b.ip, a.network == b.network)
 ```
 
 What is printed? (Choose one.)
 
-A. 192.0.2.128 192.0.2.128/26
-B. 192.0.2.129 192.0.2.0/26
-C. 192.0.2.129 192.0.2.129/26
-D. 192.0.2.129 192.0.2.128/26
-
+A. True True
+B. True False
+C. False False
+D. False True
 
 ## Z137
 
@@ -3448,24 +3447,27 @@ D. Only the fact that JSON parsing succeeded.
 
 ## Z142
 
-Refer to the exhibit. Assume Python 3.12. Each job queries one stable device ID; futures may complete in any order.
+Refer to the exhibit. Assume Python 3.12. Futures are mapped to device IDs. A result can be cancelled, raise a TimeoutError from the worker, or return a record. Every target must receive a separate status.
 
 ```python
-from concurrent.futures import ThreadPoolExecutor, as_completed
-ids = [17, 29]
-with ThreadPoolExecutor(max_workers=2) as pool:
-    jobs = {pool.submit(read_device, i): i for i in ids}
-    for future in as_completed(jobs):
-        pass  # record result here
+from concurrent.futures import as_completed
+for f in as_completed(jobs):
+    i = jobs[f]
+    if f.cancelled():
+        status[i] = "cancelled"
+    else:
+        try:
+            status[i] = f.result()
+        except TimeoutError:
+            status[i] = "unknown"
 ```
 
-Which replacement correctly associates successful results with devices? (Choose one.)
+A worker for ID 17 raises TimeoutError and ID 29 is cancelled before execution. What is recorded? (Choose one.)
 
-A. results[ids.pop(0)] = future.result()
-B. results[jobs[future]] = future.result()
-C. results[future.result()] = ids[0]
-D. results[len(results)] = future.result()
-
+A. Both are successful because as_completed yielded them.
+B. 17: unknown; 29: cancelled.
+C. 17: cancelled; 29: unknown.
+D. Neither is recorded.
 
 ## Z143
 
@@ -3604,17 +3606,19 @@ D. missing=set(); down={17,31}
 
 ## Z150
 
-Refer to the exhibit. Assume Python 3.12 and Requests 2.32.3. A controller GET returns HTTP 429 with Retry-After in delta-seconds. The client has a strict 5-second remaining total budget, and policy prohibits retrying earlier than the server requests.
+Refer to the exhibit. Assume HTTP RFC 9110 and an API supporting asynchronous export jobs. The documented Location is the status resource. Polling returned the following response, whose job-state field is authoritative.
 
 ```http
-HTTP/1.1 429 Too Many Requests
-Retry-After: 10
-Content-Length: 0
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"jobId":"export-17","state":"FAILED","error":"snapshot unavailable"}
 ```
 
-Which behavior meets both constraints? (Choose one.)
+How must the client report this outcome? (Choose one.)
 
-A. Retry immediately with a shorter read timeout.
-B. Stop this operation with a rate-limit outcome; do not retry within the current budget.
-C. Sleep 5 seconds and retry.
-D. Ignore the total deadline and wait 10 seconds.
+A. Export successful because HTTP 200.
+B. Status retrieval succeeded, but the export job failed.
+C. Job still running because the error is a string.
+D. Reissue the export POST automatically until HTTP 200.
+
