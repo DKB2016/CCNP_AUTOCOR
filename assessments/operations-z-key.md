@@ -572,3 +572,143 @@ Source: [A240](operations-b.md).
 Official reference: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## O042 — A, C (3.2)
+
+Source: [A192](operations-a.md).
+
+- **A. Correct.** local7 matches the audit rule.
+- **B. Incorrect.** This event meets the alert rule but not the local7 audit rule.
+- **C. Correct.** local7 matches independently of severity.
+- **D. Incorrect.** Neither condition for the audit index is met.
+
+Official references: https://www.rfc-editor.org/rfc/rfc5424.html#section-6.2.1
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O043 — D (3.2)
+
+Source: [A193](operations-a.md).
+
+- **A. Incorrect.** Includes the failed discovery.
+- **B. Incorrect.** Includes device 18 and relies on message wording.
+- **C. Incorrect.** Includes the successful deployment.
+- **D. Correct.** Matches all three required structured fields.
+
+Official references: https://docs.python.org/3.12/tutorial/datastructures.html#list-comprehensions
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O044 — B (3.3)
+
+Source: [A205](operations-a.md).
+
+- **A. Incorrect.** Temporal adjacency and rollback alone do not establish causation.
+- **B. Correct.** Both sites lost the same remote prefixes and share the failed upstream dependency.
+- **C. Incorrect.** No evidence shows a deployment at site B.
+- **D. Incorrect.** The evidence supports an alternative hypothesis, not a universal guarantee of irrelevance.
+
+Official references: https://developer.cisco.com/docs/pyats/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O045 — B, D (3.3)
+
+Source: [A208](operations-a.md).
+
+- **A. Incorrect.** Clearing counters is a write and can erase useful history.
+- **B. Correct.** Correlated deltas and transitions help identify the direction and timing of the fault.
+- **C. Incorrect.** Changing the timer can mask symptoms and violates read-only scope.
+- **D. Correct.** Peer logs and change history distinguish shared link events from local or periodic configuration effects.
+- **E. Incorrect.** A coarse average can hide short recurrent drops.
+
+Official references: https://www.rfc-editor.org/rfc/rfc2863.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O046 — A (3.4)
+
+Source: [A216](operations-b.md).
+
+- **A. Correct.** Each owned session gets an attempt, and failures remain visible.
+- **B. Incorrect.** An exception exits the loop and skips later devices.
+- **C. Incorrect.** A failed testcase can bypass the successful final path.
+- **D. Incorrect.** A result call terminates the current section; it does not guarantee cleanup.
+
+Official references: https://devnet-pubhub-site.s3.amazonaws.com/media/pyats/docs/aetest/objects.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O047 — C (3.4)
+
+Source: [A219](operations-b.md).
+
+- **A. Incorrect.** A different peer could contain the desired string.
+- **B. Incorrect.** The default manufactures successful evidence when data is missing.
+- **C. Correct.** Versioned normalization preserves peer attribution and required state while detecting unsupported schema changes.
+- **D. Incorrect.** Identity alone cannot establish operational readiness.
+
+Official references: https://developer.cisco.com/docs/pyats/parsing-device-output/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O048 — B (3.5)
+
+Source: [A223](operations-b.md).
+
+- **A. Incorrect.** cert configures client authentication, not server trust; verification remains disabled.
+- **B. Correct.** A CA bundle enables chain validation, while the matching hostname supports identity validation.
+- **C. Incorrect.** Warning suppression does not restore verification.
+- **D. Incorrect.** The new URL identity would not match the stated certificate.
+
+Official references: https://requests.readthedocs.io/en/stable/user/advanced/#ssl-cert-verification
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O049 — B, C, D (3.5)
+
+Source: [A230](operations-b.md).
+
+- **A. Incorrect.** The stated chain, name and time checks all succeed.
+- **B. Correct.** The identity mismatch fails verification.
+- **C. Correct.** An untrusted anchor fails chain validation.
+- **D. Correct.** An expired or not-yet-valid certificate fails time validation.
+
+Official references: https://requests.readthedocs.io/en/stable/user/advanced/#ssl-cert-verification ; https://www.rfc-editor.org/rfc/rfc5280.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O050 — D (3.6)
+
+Source: [A239](operations-b.md).
+
+- **A. Incorrect.** The nonempty string 'false' is truthy in Python.
+- **B. Incorrect.** Converting before validation hides the contract violation and yields True.
+- **C. Incorrect.** Both 'true' and 'false' are nonempty strings.
+- **D. Correct.** A JSON string does not satisfy type boolean; the invalid observation must not pass.
+
+Official references: https://json-schema.org/understanding-json-schema/reference/boolean
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## O051 — A (3.1)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** The heartbeat interval requests refreshed values even when unchanged.
+- **B. Incorrect.** An initial update becomes stale under the stated policy.
+- **C. Incorrect.** A heartbeat is not merely reconnect behavior.
+- **D. Incorrect.** The gNMI subscription supports heartbeat intervals for ON_CHANGE.
+
+Official references: https://www.openconfig.net/docs/gnmi/gnmi-specification/#subscriptions
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
