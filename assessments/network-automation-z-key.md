@@ -1610,3 +1610,254 @@ Source: Original scenario; not a legacy conversion.
 Official references: https://docs.gitlab.com/ci/jobs/job_control/#types-of-manual-jobs
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## Z133 — B (1.2)
+
+Source: [A039](network-automation-b.md).
+
+- **A. Incorrect.** Output formatting does not change instance identity.
+- **B. Correct.** Stable keys identify each device independent of list order; migrate existing addresses first.
+- **C. Incorrect.** Positional indices still bind different IDs.
+- **D. Incorrect.** Removing state risks duplicate creation.
+
+Official reference: https://developer.hashicorp.com/terraform/language/meta-arguments/for_each
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z134 — C (1.3)
+
+Source: [A044](network-automation-b.md).
+
+- **A. Incorrect.** Unconditional overwrite removes the guard.
+- **B. Incorrect.** The new revision may include conflicting changes.
+- **C. Correct.** A failed precondition requires refreshed evidence and a conditional request based on it.
+- **D. Incorrect.** 412 means the precondition failed.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc8040.html#section-3.4.2
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z135 — A (1.3)
+
+Source: [A045](network-automation-b.md).
+
+- **A. Correct.** Plain PATCH merges the supplied data into the target.
+- **B. Incorrect.** PUT replaces the target and can remove omitted optional data.
+- **C. Incorrect.** Delete and recreate would remove the MTU.
+- **D. Incorrect.** Replacing a broader parent increases the deletion scope.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc8040.html#section-4.6
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z136 — D (1.4)
+
+Source: [A046](network-automation-b.md).
+
+- **A. Incorrect.** ip_interface retains the host address.
+- **B. Incorrect.** A /26 increments by 64, not 256.
+- **C. Incorrect.** The network address is masked.
+- **D. Correct.** The host is .129 and the containing /26 begins at .128.
+
+Official reference: https://docs.python.org/3.12/library/ipaddress.html#interface-objects
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z137 — B (1.4)
+
+Source: [A048](network-automation-b.md).
+
+- **A. Incorrect.** Global transport remains a dependency.
+- **B. Correct.** The pure calculation is independently testable using fixtures.
+- **C. Incorrect.** Mocking print does not remove I/O.
+- **D. Incorrect.** Global caching introduces hidden state.
+
+Official reference: https://docs.python.org/3.12/library/unittest.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z138 — A, D (1.6)
+
+Source: [A054](network-automation-b.md).
+
+- **A. Correct.** The repeated continuation is a cycle.
+- **B. Incorrect.** A non-null continuation indicates incomplete data.
+- **C. Incorrect.** The opaque cursor is not client-owned arithmetic.
+- **D. Correct.** A hard budget bounds loops even with endlessly unique links.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc8288.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z139 — C (1.1)
+
+Source: [A062](network-automation-c.md).
+
+- **A. Incorrect.** Blocks do not provide configuration transactions.
+- **B. Incorrect.** A successful rescue affects control flow, not remote rollback.
+- **C. Correct.** No task restores the prior description.
+- **D. Incorrect.** No reboot task exists.
+
+Official reference: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_blocks.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z140 — D (1.2)
+
+Source: [A067](network-automation-c.md).
+
+- **A. Incorrect.** Providers are not renamed by moved blocks.
+- **B. Incorrect.** The declaration changes an address, not the remote arguments.
+- **C. Incorrect.** It is not an import of another object.
+- **D. Correct.** Terraform recognizes the refactoring and can avoid address-driven destruction and recreation.
+
+Official reference: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z141 — A (1.3)
+
+Source: [A074](network-automation-c.md).
+
+- **A. Correct.** Preserves the protocol-specific validation location and correlation without credentials.
+- **B. Incorrect.** Length does not identify the error.
+- **C. Incorrect.** Logs a secret.
+- **D. Incorrect.** Valid JSON is not evidence of success.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc8040.html#section-7.1
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z142 — B (1.4)
+
+Source: [A078](network-automation-c.md).
+
+- **A. Incorrect.** Completion order may differ from submission order.
+- **B. Correct.** The future-to-ID mapping is preserved.
+- **C. Incorrect.** The result itself is not necessarily a stable key.
+- **D. Incorrect.** A counter is not a device ID.
+
+Official reference: https://docs.python.org/3.12/library/concurrent.futures.html#concurrent.futures.as_completed
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z143 — C, D (1.4)
+
+Source: [A079](network-automation-c.md).
+
+- **A. Incorrect.** One record is silently overwritten.
+- **B. Incorrect.** Evidence is lost.
+- **C. Correct.** Unique asset keys preserve both records.
+- **D. Correct.** The grouping detects duplicate routing identities explicitly.
+
+Official reference: https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z144 — D (1.5)
+
+Source: [A081](network-automation-c.md).
+
+- **A. Incorrect.** Violates separation and unattended-write policy.
+- **B. Incorrect.** Untrusted event data cannot grant authorization.
+- **C. Incorrect.** Read-only detection is already permitted.
+- **D. Correct.** Separates detection, approval and execution.
+
+Official reference: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z145 — A (1.6)
+
+Source: [A088](network-automation-c.md).
+
+- **A. Correct.** The scheme is part of the security boundary.
+- **B. Incorrect.** Matching hostname does not provide TLS.
+- **C. Incorrect.** Method preservation does not authorize a downgrade.
+- **D. Incorrect.** Plain HTTP lacks the required authenticated transport.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc9110.html#section-4.2.2
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z146 — B (1.1)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Delegation does not replace inventory_hostname.
+- **B. Correct.** The magic variable identifies the current play host.
+- **C. Incorrect.** Each host has its own value.
+- **D. Incorrect.** It is not a discovered OS hostname.
+
+Official reference: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_delegation.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z147 — C (1.2)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Labels are not execution order.
+- **B. Incorrect.** Provider namespace does not order these objects.
+- **C. Correct.** Terraform infers a graph edge from the expression.
+- **D. Incorrect.** Declaration order is not the dependency graph.
+
+Official reference: https://developer.hashicorp.com/terraform/language/expressions/references#named-values-and-dependencies
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z148 — D (1.3)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Depth is not pagination.
+- **B. Incorrect.** It is not a value-length parameter.
+- **C. Incorrect.** Content controls config versus state.
+- **D. Correct.** The target is depth 1 and immediate children depth 2.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc8040.html#section-4.8.2
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z149 — A (1.4)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** Only 29 lacks evidence and only 17 has a measured down value.
+- **B. Incorrect.** 17 is present.
+- **C. Incorrect.** 31 is not desired and 29 has no down observation.
+- **D. Incorrect.** 29 is missing and 31 is outside scope.
+
+Official reference: https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z150 — B (1.6)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Violates server retry policy.
+- **B. Correct.** No permissible retry fits the remaining budget.
+- **C. Incorrect.** Five seconds is earlier than requested.
+- **D. Incorrect.** Violates the deadline.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc6585.html#section-4
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
