@@ -3167,27 +3167,24 @@ E. Disable dependency resolution without provisioning its dependencies.
 
 ## Z129
 
-Refer to the exhibit. Assume GitLab 17.11. The postcheck exits nonzero after writing a sanitized report. A failed mandatory postcheck must block promotion and retain its report as a job artifact. No timeout or runner interruption occurs.
+Refer to the exhibit. Assume GitLab 17.11. A failed postcheck produces a sanitized report. Compliance requires the report to remain available for at least 48 hours after upload. Instance policy allows the requested retention; automatic retention of latest successful artifacts does not apply to this failed job.
 
 ```yaml
-stages: [verify, promote]
 postcheck:
   stage: verify
   script: [python verify.py]
   artifacts:
+    when: always
+    expire_in: 1 hour
     paths: [reports/post.json]
-promote:
-  stage: promote
-  script: [python promote.py]
 ```
 
-Which change retains evidence without weakening the gate? (Choose one.)
+Which change satisfies the retention requirement without allowing the failed job to pass? (Choose one.)
 
-A. Set postcheck allow_failure: true.
-B. Set postcheck artifacts:when: always, retaining the default failure policy.
-C. Set promote when: always.
-D. Append `|| true` to the verify command.
-
+A. Set artifacts:when to on_success.
+B. Set artifacts:expire_in to 3 days and keep when: always.
+C. Set allow_failure to true and leave the expiration unchanged.
+D. Set the job timeout to 3 days and leave the expiration unchanged.
 
 ## Z130
 
@@ -3220,11 +3217,16 @@ D. {"lab:vlan":[{"id":"10"}],"lab:access-vlan":10}
 
 Refer to the exhibit. Assume Docker Compose v2.27. The shell exports no TAG or MODE. The project .env and compose.yaml are as shown; the image supplies MODE=base. No CLI environment override or other env file is used.
 
+**Project .env**
+
+```dotenv
+TAG=2.4
+MODE=lab
+```
+
+**compose.yaml**
+
 ```yaml
-# .env (dotenv syntax)
-# TAG=2.4
-# MODE=lab
-# compose.yaml
 services:
   worker:
     image: example/worker:${TAG}
