@@ -712,3 +712,42 @@ Source: Original scenario; not a legacy conversion.
 Official references: https://www.openconfig.net/docs/gnmi/gnmi-specification/#subscriptions
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## O052 — B (3.2)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** TLS reads may split or coalesce application frames.
+- **B. Correct.** The octet-counted format establishes boundaries independently of transport reads.
+- **C. Incorrect.** PRI-like strings can occur inside message content; this is not a framing rule.
+- **D. Incorrect.** Octet-counted framing does not require newline terminators.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc5425.html#section-4.3.1
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## O053 — C (3.4)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Suppressing the assertion can hide failure evidence and does not guarantee resumption inside the try block.
+- **B. Incorrect.** Reporting a pass before executing the check is not a valid assertion.
+- **C. Correct.** AEtest allows later steps to run after a failed step when continue_ is enabled; the failure still contributes to the section result.
+- **D. Incorrect.** The first failed step stops the section before the BGP step is reached by default.
+
+Official reference: https://devnet-pubhub-site.s3.amazonaws.com/media/pyats/docs/aetest/steps.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## O054 — C, D (3.1)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** A delete is not an update carrying the DOWN value.
+- **B. Incorrect.** Retaining the subtree misrepresents the current observed data.
+- **C. Correct.** The delete applies to the specified path and its descendants.
+- **D. Correct.** Absence of the data and an explicit operational DOWN value are different observations.
+
+Official reference: https://www.openconfig.net/docs/gnmi/gnmi-specification/#subscriptions
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
