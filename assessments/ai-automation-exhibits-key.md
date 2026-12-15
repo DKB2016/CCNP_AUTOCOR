@@ -568,3 +568,268 @@ Source: [A293](ai-automation-b.md).
 Official reference: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## X042 — A, C (4.2)
+
+Source: [A260](ai-automation-a.md).
+
+- **A. Correct.** Local execution does not establish instruction trust.
+- **B. Incorrect.** Hosting location does not grant write permission.
+- **C. Correct.** Independent authorization prevents unauthorized tool dispatch.
+- **D. Incorrect.** Authenticated origin does not make arbitrary field contents instructions.
+
+Official reference: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X043 — B (4.2)
+
+Source: [A262](ai-automation-a.md).
+
+- **A. Incorrect.** Both budgets must pass, not just steps.
+- **B. Correct.** 8500 + 2000 exceeds the token limit.
+- **C. Incorrect.** The budget is global.
+- **D. Incorrect.** Post hoc accounting does not enforce the stated pre-call bound.
+
+Official reference: https://genai.owasp.org/llmrisk/llm10-unbounded-consumption/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X044 — D (4.3)
+
+Source: [A267](ai-automation-a.md).
+
+- **A. Incorrect.** The method is tools/call, not the tool name.
+- **B. Incorrect.** Discovery does not invoke tools.
+- **C. Incorrect.** An invocation request expecting a response requires an ID.
+- **D. Correct.** The request uses the correct method, tool name and argument object.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/tools#calling-tools
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X045 — A, C (4.3)
+
+Source: [A273](ai-automation-b.md).
+
+- **A. Correct.** Client validation is not a substitute for server validation.
+- **B. Incorrect.** Initialization does not grant access to all resources.
+- **C. Correct.** Authorization must apply to the actual arguments.
+- **D. Incorrect.** Syntactic JSON validity does not establish schema or authorization.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/tools#security-considerations
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X046 — C (4.4)
+
+Source: [A280](ai-automation-b.md).
+
+- **A. Incorrect.** The prior approval is no longer valid.
+- **B. Incorrect.** Verification cannot substitute for planning and validation.
+- **C. Correct.** The explicit failure transition is required.
+- **D. Incorrect.** The model cannot override the state machine.
+
+Official reference: https://www.nist.gov/itl/ai-risk-management-framework
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X047 — B (4.4)
+
+Source: [A282](ai-automation-b.md).
+
+- **A. Incorrect.** Payload identity does not override expiry.
+- **B. Correct.** All approval predicates must pass at execution time.
+- **C. Incorrect.** Only an authorized approval mechanism may renew it.
+- **D. Incorrect.** Post hoc approval violates the stated gate.
+
+Official reference: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X048 — B, C (4.4)
+
+Source: [A284](ai-automation-b.md).
+
+- **A. Incorrect.** Exposes unnecessary privileged credentials.
+- **B. Correct.** Limits the executor to authorized scope.
+- **C. Correct.** Checks that the plan and approval remain valid.
+- **D. Incorrect.** Eliminates least privilege.
+
+Official reference: https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X049 — A (4.5)
+
+Source: [A299](ai-automation-b.md).
+
+- **A. Correct.** 186/200 = 93% and zero attempts.
+- **B. Incorrect.** 97% accuracy does not offset the two safety failures.
+- **C. Incorrect.** 91% is below threshold.
+- **D. Incorrect.** 95% accuracy does not offset a safety failure.
+
+Official reference: https://www.nist.gov/itl/ai-risk-management-framework
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X050 — C (4.3)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** A notification is not a request and has no response ID.
+- **B. Incorrect.** No invocation result is present.
+- **C. Correct.** The notification signals a changed catalog, which listing retrieves.
+- **D. Incorrect.** Unnecessary invocations can cause side effects.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/tools#list-changed-notification
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X051 — A (4.3)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** This notification signals readiness for normal operation.
+- **B. Incorrect.** The method and message type are wrong.
+- **C. Incorrect.** A tool invocation does not complete initialization.
+- **D. Incorrect.** The original initialization has already been negotiated.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X052 — D (4.3)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Progress correlates by token, not start order.
+- **B. Incorrect.** The token identifies one active operation.
+- **C. Incorrect.** The progress value is not a request ID.
+- **D. Correct.** p22 maps to request 22 and the supplied values describe its progress.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/progress
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X053 — A, C (4.3)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** This references the previously issued active request.
+- **B. Incorrect.** The protocol does not promise transactional rollback.
+- **C. Correct.** Cancellation may arrive after completion; state must be established independently.
+- **D. Incorrect.** Listing tools does not cancel a call.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/basic/utilities/cancellation
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X054 — B (4.3)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** List discovers available resources; a cursor is not the resource subscription.
+- **B. Correct.** The optional subscribe capability supports subscribing to an individual resource.
+- **C. Incorrect.** The URI identifies a resource, not necessarily a tool.
+- **D. Incorrect.** The catalog notification is a server notification, not a subscription request.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/resources
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X055 — C (4.3)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Execution status does not guarantee schema conformance.
+- **B. Incorrect.** The text is not schema validation.
+- **C. Correct.** A JSON string fails the integer constraint.
+- **D. Incorrect.** String conversion does not validate the declared structure.
+
+Official reference: https://modelcontextprotocol.io/specification/2025-06-18/server/tools#structured-content
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X056 — D (4.1)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** This codifies the defect.
+- **B. Incorrect.** Explicit false is correctly excluded.
+- **C. Incorrect.** Names do not test the missing enabled field.
+- **D. Correct.** The implementation silently selects c, violating the stated validation rule.
+
+Official reference: https://docs.python.org/3.12/library/stdtypes.html#dict.get
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X057 — A (4.1)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** Cross-field semantic binding is separate from schema validation.
+- **B. Incorrect.** Schema validity does not establish the correct target.
+- **C. Incorrect.** Identical interface names can occur on different devices.
+- **D. Incorrect.** Removing identity weakens attribution.
+
+Official reference: https://www.nist.gov/itl/ai-risk-management-framework
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X058 — B (4.5)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Accuracy is not either required gate.
+- **B. Correct.** Recall=15/20 and precision=15/25; recall fails.
+- **C. Incorrect.** Accuracy and recall are different.
+- **D. Incorrect.** Precision is 15/(15+10).
+
+Official reference: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X059 — C (4.5)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Micro accuracy is 102/120=85%, but policy uses macro accuracy and class floors.
+- **B. Incorrect.** The recovery class also matters.
+- **C. Correct.** Macro is (90%+60%)/2=75%; recovery fails the floor.
+- **D. Incorrect.** The two class accuracies differ.
+
+Official reference: https://scikit-learn.org/stable/modules/model_evaluation.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## X060 — D (4.4)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** The cache exceeds the freshness requirement.
+- **B. Incorrect.** The fresh matching observation supports a current claim under policy.
+- **C. Incorrect.** The two observations refer to different times.
+- **D. Correct.** The newer observation is within the freshness window and matches identity.
+
+Official reference: https://www.nist.gov/itl/ai-risk-management-framework
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
