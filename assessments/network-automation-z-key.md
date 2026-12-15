@@ -265,7 +265,17 @@ Official references
 
 ## Z025 — B (1.2)
 
-A: Incorrect. Creation ordering does not eliminate the destruction and creation caused by changed instance addresses. B: Correct. The moved block maps the old state address to the new configuration address before planning; unchanged input means no replacement is needed, and access-b retains its address. Expected plan: a move annotation and 0 to add, 0 to change, 0 to destroy. C: Incorrect. The direction is reversed; the existing object is at access-a, not access-east. D: Incorrect. Ignoring an input attribute does not preserve an instance whose for_each key has disappeared. The built-in resource demonstrates address identity without contacting network equipment; provider-specific replacement behavior is outside this exhibit. Reference: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring and https://developer.hashicorp.com/terraform/language/meta-arguments/for_each . Author reasoning; illustrative plan, not captured execution.
+- **A. Incorrect.** Creation ordering does not eliminate destruction and creation caused by changed instance addresses.
+- **B. Correct.** The moved block maps the old state address to the new configuration address before planning. With unchanged input, expect a move annotation and zero additions, changes or destructions. The second switch retains its address.
+- **C. Incorrect.** The direction is reversed: the existing object is at access-a, not access-east.
+- **D. Incorrect.** Ignoring an input attribute does not preserve an instance whose for_each key has disappeared.
+
+Official references
+
+- [Terraform module refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)
+- [Terraform for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)
+
+Author reasoning using the built-in resource; illustrative plan, not captured execution. Provider-specific behavior is outside the exhibit.
 
 ## Z026 — C (1.3)
 
