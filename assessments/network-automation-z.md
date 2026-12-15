@@ -3267,3 +3267,354 @@ A. Set approve allow_failure: true.
 B. Set deploy when: always.
 C. Set approve interruptible: true.
 D. Set approve allow_failure: false.
+
+## Z133
+
+Refer to the exhibit. Assume Terraform 1.9; the provider treats device_id changes as replacement. Existing instances use count and the list is reordered, with no membership change.
+
+```hcl
+variable "devices" {
+  default = ["r2", "r1"]
+}
+resource "example_device" "router" {
+  count     = length(var.devices)
+  device_id = var.devices[count.index]
+}
+# Prior state: router[0]=r1, router[1]=r2
+# example_device is a hypothetical provider resource.
+```
+
+Which design avoids future order-dependent addressing, after an explicit migration of existing state? (Choose one.)
+
+A. Sort only the plan output.
+B. Use for_each = toset(var.devices) and device_id = each.key.
+C. Use count = 2 and retain positional indexing.
+D. Remove state before every reorder.
+
+
+## Z134
+
+Refer to the exhibit. Assume RESTCONF RFC 8040; the server supports strong ETags on this resource and enforces If-Match. The approved intent was based on revision 7.
+
+```http
+PATCH /restconf/data/lab:interfaces/interface=eth0 HTTP/1.1
+If-Match: "7"
+Content-Type: application/yang-data+json
+
+{"lab:interface":[{"name":"eth0","description":"uplink"}]}
+
+HTTP/1.1 412 Precondition Failed
+ETag: "8"
+```
+
+Which action preserves optimistic concurrency? (Choose one.)
+
+A. Retry without If-Match.
+B. Replace the ETag with 8 without reading.
+C. GET the current resource, reconcile and reapprove if necessary, then use the current validator.
+D. Treat 412 as successful application.
+
+
+## Z135
+
+Refer to the exhibit. Assume RESTCONF RFC 8040 with plain YANG JSON. The model allows omitted optional leaves. The goal is to change only the description; the existing MTU must remain explicitly configured.
+
+```json
+{"current":{"lab:port":{"description":"old","mtu":9000}},"candidate":{"lab:port":{"description":"new"}}}
+```
+
+Which request matches the intended semantics? (Choose one.)
+
+A. PATCH the port resource with candidate.
+B. PUT the port resource with candidate.
+C. DELETE the port then POST candidate.
+D. PUT the parent container with candidate.
+
+
+## Z136
+
+Refer to the exhibit. Assume Python 3.12. The application must retain an interface host address and derive its subnet from a CIDR string.
+
+```python
+from ipaddress import ip_interface
+p = ip_interface("192.0.2.129/26")
+print(p.ip, p.network)
+```
+
+What is printed? (Choose one.)
+
+A. 192.0.2.128 192.0.2.128/26
+B. 192.0.2.129 192.0.2.0/26
+C. 192.0.2.129 192.0.2.129/26
+D. 192.0.2.129 192.0.2.128/26
+
+
+## Z137
+
+Refer to the exhibit. Assume Python 3.12. The goal is to test intended command generation without opening any connection or using global device state.
+
+```python
+def deploy(conn, desired):
+    observed = conn.get_vlan_ids()
+    for vid in sorted(set(desired) - set(observed)):
+        conn.send_config(f"vlan {vid}")
+```
+
+Which refactor best separates intent from transport? (Choose one.)
+
+A. Move conn into a module-level variable.
+B. Define plan(desired, observed) returning a list of commands; let deploy retrieve state and execute that list.
+C. Mock print while leaving all network calls in plan.
+D. Cache conn.get_vlan_ids() globally.
+
+
+## Z138
+
+Refer to the exhibit. Assume Python 3.12; the API contract requires following opaque next links on the already validated origin. The server returns the same cursor due to a defect.
+
+```json
+{"pages":[{"url":"/devices?cursor=1","next":"/devices?cursor=2"},{"url":"/devices?cursor=2","next":"/devices?cursor=2"}]}
+```
+
+Which two safeguards are required to avoid treating this discovery as complete? (Choose two.)
+
+A. Track canonical requested URLs and reject a repeated next URL.
+B. Stop after page 2 and declare complete.
+C. Increment the opaque cursor numerically.
+D. Set a maximum page budget and mark any exhausted or cyclic collection incomplete.
+
+
+## Z139
+
+Refer to the exhibit. Assume ansible-core 2.17. An IOS XE task changes an interface description, then an ordinary validation task fails and enters rescue. No rollback task is defined elsewhere.
+
+```yaml
+- block:
+    - cisco.ios.ios_config:
+        parents: interface GigabitEthernet1
+        lines: [description NEW]
+    - ansible.builtin.fail:
+        msg: postcheck failed
+  rescue:
+    - ansible.builtin.debug:
+        msg: recovery required
+```
+
+What is true after the rescue completes? (Choose one.)
+
+A. The description is automatically reverted.
+B. The successful rescue automatically restores the previous running configuration.
+C. The applied description can remain; explicit recovery using prior state is required.
+D. Ansible reboots the device to recover.
+
+
+## Z140
+
+Refer to the exhibit. Assume Terraform 1.9. An existing managed object is moved into a child module without changing its remote identity or arguments. The provider and resource type are unchanged.
+
+```hcl
+# Old address: example_vlan.voice
+# New address: module.campus.example_vlan.voice
+# example_vlan is a hypothetical resource.
+moved {
+  from = example_vlan.voice
+  to   = module.campus.example_vlan.voice
+}
+```
+
+What is the intended effect? (Choose one.)
+
+A. Rename the provider plugin.
+B. Change the remote VLAN ID.
+C. Import a second copy of the remote object.
+D. Tell Terraform to associate the existing state binding with the new configuration address.
+
+
+## Z141
+
+Refer to the exhibit. Assume RESTCONF RFC 8040. A failed update must be diagnosed without logging Authorization headers or sensitive request bodies.
+
+```json
+{"ietf-restconf:errors":{"error":[{"error-type":"application","error-tag":"invalid-value","error-path":"/lab:interfaces/interface[name='eth0']/mtu"}]}}
+```
+
+Which record is most useful and consistent with the restriction? (Choose one.)
+
+A. HTTP status, sanitized error-tag and error-path, and request correlation ID.
+B. Only the response byte length.
+C. The complete request including Authorization.
+D. Only the fact that JSON parsing succeeded.
+
+
+## Z142
+
+Refer to the exhibit. Assume Python 3.12. Each job queries one stable device ID; futures may complete in any order.
+
+```python
+from concurrent.futures import ThreadPoolExecutor, as_completed
+ids = [17, 29]
+with ThreadPoolExecutor(max_workers=2) as pool:
+    jobs = {pool.submit(read_device, i): i for i in ids}
+    for future in as_completed(jobs):
+        pass  # record result here
+```
+
+Which replacement correctly associates successful results with devices? (Choose one.)
+
+A. results[ids.pop(0)] = future.result()
+B. results[jobs[future]] = future.result()
+C. results[future.result()] = ids[0]
+D. results[len(results)] = future.result()
+
+
+## Z143
+
+Refer to the exhibit. Assume Python 3.12. Inventory IDs are unique, but router IDs may be misconfigured. Both records must remain available for diagnosis.
+
+```json
+[{"id":17,"router_id":"192.0.2.1"},{"id":29,"router_id":"192.0.2.1"}]
+```
+
+Which two actions preserve evidence and detect the routing identity conflict? (Choose two.)
+
+A. Key device records by router_id and keep the last one.
+B. Drop both records without reporting.
+C. Index the devices by stable id.
+D. Group router_id values and flag groups containing more than one distinct device ID.
+
+
+## Z144
+
+Refer to the exhibit. Assume A network automation service has two identities. The policy requires continuous discovery and separate approval of every proposed write. Both services can use independent scoped credentials.
+
+```yaml
+detector:
+  permissions: [read]
+  output: drift_event
+remediator:
+  permissions: [read, write]
+  input: approved_change
+policy:
+  unattended_writes: false
+```
+
+Which flow satisfies the policy? (Choose one.)
+
+A. Give the detector the remediator token and apply fixes on every event.
+B. Allow the event payload to grant write scope.
+C. Disable discovery until change approval exists.
+D. Create a proposed plan from the drift event, require approval of its target and intent, then invoke the scoped remediator.
+
+
+## Z145
+
+Refer to the exhibit. Assume Requests 2.32.3. A client is authorized to communicate with the controller only over HTTPS. Redirects are disabled pending explicit validation.
+
+```http
+HTTP/1.1 307 Temporary Redirect
+Location: http://controller.example.net/api/v1/devices
+Content-Length: 0
+```
+
+What should the client do? (Choose one.)
+
+A. Reject the scheme downgrade and investigate the documented HTTPS endpoint.
+B. Follow because hostname matches.
+C. Follow because 307 preserves the method.
+D. Follow without credentials and accept the response as authenticated inventory.
+
+
+## Z146
+
+Refer to the exhibit. Assume ansible-core 2.17. The play targets two IOS XE devices. The task is delegated to the controller and uses default variable resolution. No delegation-specific facts are needed.
+
+```yaml
+- hosts: routers
+  gather_facts: false
+  tasks:
+    - ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}"
+      delegate_to: localhost
+```
+
+Which identity does inventory_hostname represent? (Choose one.)
+
+A. localhost for both invocations.
+B. The original inventory host for each invocation.
+C. The first router for every invocation.
+D. The controller operating-system hostname.
+
+
+## Z147
+
+Refer to the exhibit. Assume Terraform 1.9; the hypothetical provider defines the interface resource as shown. No dependencies other than the expression are involved.
+
+```hcl
+resource "example_vlan" "voice" {
+  vlan_id = 40
+}
+resource "example_port" "access" {
+  vlan_id = example_vlan.voice.vlan_id
+}
+```
+
+What establishes the ordering constraint? (Choose one.)
+
+A. Alphabetical ordering of resource labels.
+B. The provider type prefix example.
+C. The resource attribute reference creates an implicit dependency.
+D. The file order alone.
+
+
+## Z148
+
+Refer to the exhibit. Assume RESTCONF RFC 8040. The server supports the depth query parameter. The target is an existing modeled container, and only immediate child nodes are required.
+
+```http
+GET /restconf/data/lab:system?depth=2 HTTP/1.1
+Accept: application/yang-data+json
+```
+
+What does depth=2 request? (Choose one.)
+
+A. Two matching resources per page.
+B. Two bytes of each value.
+C. Only configuration nodes, regardless of model.
+D. The target node plus its immediate child nodes, limited by subtree depth.
+
+
+## Z149
+
+Refer to the exhibit. Assume Python 3.12. Interface status observations are keyed by stable ID. The desired set contains IDs 17 and 29. A missing observation must not count as down.
+
+```python
+desired = {17, 29}
+observed = {17: "down", 31: "up"}
+missing = desired - observed.keys()
+down = {i for i in desired & observed.keys() if observed[i] == "down"}
+```
+
+Which values result? (Choose one.)
+
+A. missing={29}; down={17}
+B. missing={17,29}; down={17}
+C. missing={31}; down={17,29}
+D. missing=set(); down={17,31}
+
+
+## Z150
+
+Refer to the exhibit. Assume Python 3.12 and Requests 2.32.3. A controller GET returns HTTP 429 with Retry-After in delta-seconds. The client has a strict 5-second remaining total budget, and policy prohibits retrying earlier than the server requests.
+
+```http
+HTTP/1.1 429 Too Many Requests
+Retry-After: 10
+Content-Length: 0
+```
+
+Which behavior meets both constraints? (Choose one.)
+
+A. Retry immediately with a shorter read timeout.
+B. Stop this operation with a rate-limit outcome; do not retry within the current budget.
+C. Sleep 5 seconds and retry.
+D. Ignore the total deadline and wait 10 seconds.
