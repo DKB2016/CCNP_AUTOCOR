@@ -251,3 +251,254 @@ Source: [A148](infrastructure-as-code-b.md).
 Official references
 
 - [RFC 7951 §6.9, the empty type](https://www.rfc-editor.org/rfc/rfc7951.html#section-6.9)
+
+## I019 — B (2.5)
+
+Source: [A113](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** Down without -v does not remove declared named volumes.
+- **B. Correct.** The project volume survives and is mounted again.
+- **C. Incorrect.** Down removes the service containers.
+- **D. Incorrect.** Image removal requires an explicit option.
+
+Official reference: https://docs.docker.com/reference/cli/docker/compose/down/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I020 — A, C (2.3.a)
+
+Source: [A131](infrastructure-as-code-b.md).
+
+- **A. Correct.** A trusted manifest binds the expected bytes.
+- **B. Incorrect.** An attacker can replace both artifact and unsigned digest.
+- **C. Correct.** Signature verification authenticates the manifest under the stated trust model.
+- **D. Incorrect.** A short commit identifier is not authentication.
+
+Official reference: https://slsa.dev/spec/v1.0/provenance
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I021 — C (2.4)
+
+Source: [A138](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Link state does not prove the intended forwarding behavior.
+- **B. Incorrect.** Adjacency alone does not guarantee a particular prefix.
+- **C. Correct.** The measured result fails a required invariant.
+- **D. Incorrect.** The test ran and produced evidence.
+
+Official reference: https://developer.cisco.com/docs/modeling-labs/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I022 — D (2.6)
+
+Source: [A143](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Result ordering is not authorization.
+- **B. Incorrect.** The other site is outside scope.
+- **C. Incorrect.** Numerical order has no authorization meaning.
+- **D. Correct.** Stable ID and site scope satisfy the explicit approval.
+
+Official reference: https://netbox.readthedocs.io/en/stable/integrations/rest-api/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I023 — A (2.6)
+
+Source: [A145](infrastructure-as-code-b.md).
+
+- **A. Correct.** Separates nonsecret inventory data from runtime credentials.
+- **B. Incorrect.** Base64 is reversible encoding.
+- **C. Incorrect.** Renaming does not protect contents.
+- **D. Incorrect.** Masking job logs does not sanitize artifact bytes.
+
+Official reference: https://docs.gitlab.com/ci/variables/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I024 — A, C (2.3.c)
+
+Source: [A163](infrastructure-as-code-c.md).
+
+- **A. Correct.** The limit intersects the play's hosts with sw02.
+- **B. Incorrect.** Serial limits batch size, not total scope.
+- **C. Correct.** Host-list verification checks the actual selected target.
+- **D. Incorrect.** Forks limits concurrency rather than authorization.
+
+Official reference: https://docs.ansible.com/ansible/latest/cli/ansible-playbook.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I025 — B (2.4)
+
+Source: [A167](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** Violates the explicit isolation constraint.
+- **B. Correct.** Exercises both negative and restoration paths with bounded scope.
+- **C. Incorrect.** Does not execute failure logic.
+- **D. Incorrect.** Without a baseline the test cannot attribute the outcome to the injected fault.
+
+Official reference: https://developer.cisco.com/docs/modeling-labs/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I026 — C (2.6)
+
+Source: [A176](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** A partial page is not the full inventory.
+- **B. Incorrect.** 503 is a failed retrieval, not absence evidence.
+- **C. Correct.** The failure prevents a complete absence assertion.
+- **D. Incorrect.** This discards previous evidence and risks destructive reconciliation.
+
+Official reference: https://netbox.readthedocs.io/en/stable/integrations/rest-api/#pagination
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I027 — D (2.1.c)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Only the index is restored.
+- **B. Incorrect.** The staged change is removed from the index.
+- **C. Incorrect.** No --worktree flag was supplied.
+- **D. Correct.** With --staged the default source is HEAD and the working tree is unchanged.
+
+Official reference: https://git-scm.com/docs/git-restore
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I028 — A (2.1.b)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** Skip omits the current commit and resumes the sequence.
+- **B. Incorrect.** Abort returns to the pre-sequence state.
+- **C. Incorrect.** Quit clears sequencer state without continuing the sequence.
+- **D. Incorrect.** Reset changes HEAD and does not express skipping the conflict.
+
+Official reference: https://git-scm.com/docs/git-cherry-pick
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I029 — B (2.2)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** That changes failure behavior of deploy itself.
+- **B. Correct.** An optional need can be absent; when present it remains a dependency.
+- **C. Incorrect.** Always can bypass a failed required gate.
+- **D. Incorrect.** Artifact selection does not allow a missing dependency.
+
+Official reference: https://docs.gitlab.com/ci/yaml/#needsoptional
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I030 — C (2.2)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Rules are evaluated in order until the first match.
+- **B. Incorrect.** Later rules are not evaluated after a match.
+- **C. Correct.** The main rule matches and when: never excludes this job.
+- **D. Incorrect.** Job rules do not delete the entire pipeline.
+
+Official reference: https://docs.gitlab.com/ci/jobs/job_rules/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I031 — A, D (2.5)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** Service DNS and the container port address the peer.
+- **B. Incorrect.** Container loopback is not host loopback.
+- **C. Incorrect.** Remote loopback addresses that remote host itself.
+- **D. Correct.** The publication binds host loopback port 9000.
+
+Official reference: https://docs.docker.com/compose/how-tos/networking/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I032 — B (2.5)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Bind mounts do not merge files.
+- **B. Correct.** The mounted file obscures the image path and ro prevents container-side writes through it.
+- **C. Incorrect.** Read-only does not disable mounting.
+- **D. Incorrect.** A runtime mount does not build an image layer.
+
+Official reference: https://docs.docker.com/engine/storage/bind-mounts/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I033 — C (2.7)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Below the restricted range.
+- **B. Incorrect.** Above the restricted range.
+- **C. Correct.** Within range and encoded as a JSON number.
+- **D. Incorrect.** uint16 is not encoded as a JSON string.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc7950.html#section-9.2.4
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I034 — D (2.7)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** User ordering need not follow key order.
+- **B. Incorrect.** Each entry still requires its key.
+- **C. Incorrect.** RFC 7951 encodes lists as arrays.
+- **D. Correct.** Preserving sequence and unique keys respects both model constraints.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc7951.html#section-5.4
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I035 — A (2.7)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** The JSON boolean false is explicit and valid.
+- **B. Incorrect.** A string does not encode a YANG boolean.
+- **C. Incorrect.** A number is not a boolean encoding.
+- **D. Incorrect.** Omission does not explicitly disable and the model has a true default.
+
+Official reference: https://www.rfc-editor.org/rfc/rfc7951.html#section-6.3
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## I036 — B (2.3.b)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Normalization changes the approved-byte contract.
+- **B. Correct.** The bytes differ and the digest check detects that difference in this fixture.
+- **C. Incorrect.** Line count is not byte equality.
+- **D. Incorrect.** Visual similarity does not meet the stated control.
+
+Official reference: https://docs.python.org/3.12/library/hashlib.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
