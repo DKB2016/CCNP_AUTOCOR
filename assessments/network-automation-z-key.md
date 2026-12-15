@@ -1468,3 +1468,146 @@ Source: [A083](network-automation-c.md).
 Official reference: https://csrc.nist.gov/publications/detail/sp/800-218/final
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+## Z123 — A, C (2.1.c)
+
+Source: [A097](infrastructure-as-code-a.md).
+
+- **A. Correct.** Both index and worktree are reset to HEAD.
+- **B. Incorrect.** The untracked file does not obstruct a tracked path, so it remains.
+- **C. Correct.** The tracked unstaged change is discarded.
+- **D. Incorrect.** The target is HEAD, not HEAD~1.
+- **E. Incorrect.** The index is reset too.
+
+Official references: https://git-scm.com/docs/git-reset/2.43.0
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z124 — B (2.3.b)
+
+Source: [A106](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** One free ID does not satisfy the two-ID invariant.
+- **B. Correct.** The occupied ID violates an explicit allocation policy; no write should occur.
+- **C. Incorrect.** Merged may modify an existing VLAN and cannot authorize reuse.
+- **D. Incorrect.** Removing the name check would conceal the observed conflict.
+
+Official references: https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z125 — B, C (2.6)
+
+Source: [A117](infrastructure-as-code-a.md).
+
+- **A. Incorrect.** The unseen record has not been retrieved.
+- **B. Correct.** The results array has two entries.
+- **C. Correct.** A non-null next link and count of three show an incomplete first page.
+- **D. Incorrect.** Null previous indicates no preceding page.
+- **E. Incorrect.** Count describes the matching collection, not this page's contents.
+
+Official references: https://netbox.readthedocs.io/en/stable/integrations/rest-api/#pagination
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z126 — C (2.4)
+
+Source: [A135](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Display labels are not unique in this fixture.
+- **B. Incorrect.** Concurrent resets would contaminate both jobs.
+- **C. Correct.** Unique owned IDs separate state and scope cleanup.
+- **D. Incorrect.** The other pipeline's lab is outside the job's ownership.
+
+Official references: https://developer.cisco.com/docs/modeling-labs/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z127 — D (2.6)
+
+Source: [A146](infrastructure-as-code-b.md).
+
+- **A. Incorrect.** Completeness does not establish ownership or authorization.
+- **B. Incorrect.** Automatic adoption changes approved intent without review.
+- **C. Incorrect.** Repeated reads do not grant permission.
+- **D. Correct.** The unknown ownership and missing approval are independent reasons to withhold deletion.
+
+Official references: https://netbox.readthedocs.io/en/stable/integrations/rest-api/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z128 — A, C (2.2)
+
+Source: [A158](infrastructure-as-code-c.md).
+
+- **A. Correct.** A constraint restricts the permitted transitive version.
+- **B. Incorrect.** Unbounded updates introduce new variation.
+- **C. Correct.** Reproducing and testing the full dependency set establishes evidence for the target environment.
+- **D. Incorrect.** The top-level pin already exists and does not fix transitive selection.
+- **E. Incorrect.** Disabling resolution alone can leave requirements unsatisfied.
+
+Official references: https://pip.pypa.io/en/stable/user_guide/#constraints-files
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z129 — B (2.3.d)
+
+Source: [A165](infrastructure-as-code-c.md).
+
+- **A. Incorrect.** An allowed failure can permit promotion.
+- **B. Correct.** Artifact upload runs on ordinary job failure too, while the failing exit still blocks the default later stage.
+- **C. Incorrect.** This schedules promotion even after the failed gate.
+- **D. Incorrect.** This masks the failing exit code.
+
+Official references: https://docs.gitlab.com/ci/yaml/#artifactswhen
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z130 — C (2.7)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** A leafref follows the JSON encoding of its referenced uint16, not a string.
+- **B. Incorrect.** The referenced VLAN 20 does not exist; require-instance defaults to true.
+- **C. Correct.** The referenced instance exists and both values are JSON numbers.
+- **D. Incorrect.** The VLAN key has the wrong JSON type.
+
+Official references: https://www.rfc-editor.org/rfc/rfc7950.html#section-9.9 ; https://www.rfc-editor.org/rfc/rfc7951.html#section-6.5
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z131 — A, C (2.5)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Correct.** The project .env supplies the interpolation value for TAG.
+- **B. Incorrect.** The explicitly configured container environment wins.
+- **C. Correct.** The environment mapping sets MODE directly.
+- **D. Incorrect.** Interpolation inputs are not automatically exported into the container.
+- **E. Incorrect.** Compose environment overrides image ENV.
+
+Official references: https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/ ; https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
+
+
+## Z132 — D (2.2)
+
+Source: Original scenario; not a legacy conversion.
+
+- **A. Incorrect.** Outside rules, manual jobs default to optional; true preserves that behavior.
+- **B. Incorrect.** Always can run despite a failed approval.
+- **C. Incorrect.** Interruptibility controls cancellation, not blocking behavior.
+- **D. Correct.** False makes this manual job blocking and its successful completion required before the later default stage.
+
+Official references: https://docs.gitlab.com/ci/jobs/job_control/#types-of-manual-jobs
+
+Illustrative exhibit; author-reviewed, independent and runtime validation pending.
