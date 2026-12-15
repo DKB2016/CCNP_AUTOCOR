@@ -1560,15 +1560,14 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 Source: [A165](infrastructure-as-code-c.md).
 
-- **A. Incorrect.** An allowed failure can permit promotion.
-- **B. Correct.** Artifact upload runs on ordinary job failure too, while the failing exit still blocks the default later stage.
-- **C. Incorrect.** This schedules promotion even after the failed gate.
-- **D. Incorrect.** This masks the failing exit code.
+- **A. Incorrect.** This would not upload the report on ordinary job failure.
+- **B. Correct.** Three days exceeds the 48-hour minimum; always preserves upload on failure and the default job failure behavior remains unchanged.
+- **C. Incorrect.** This weakens the gate and does not extend artifact retention.
+- **D. Incorrect.** A job execution timeout does not determine artifact expiration.
 
-Official references: https://docs.gitlab.com/ci/yaml/#artifactswhen
+Official references: https://docs.gitlab.com/ci/yaml/#artifactsexpire_in ; https://docs.gitlab.com/ci/yaml/#artifactswhen
 
 Illustrative exhibit; author-reviewed, independent and runtime validation pending.
-
 
 ## Z130 — C (2.7)
 
