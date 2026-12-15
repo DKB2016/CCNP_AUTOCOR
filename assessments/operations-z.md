@@ -1122,3 +1122,67 @@ A. B, because the heartbeat requests periodic updates even without a value chang
 B. A, because the initial update proves permanent freshness.
 C. A, because heartbeat intervals apply only to transport reconnects.
 D. Neither; ON_CHANGE cannot support heartbeat updates.
+
+## O052
+
+Refer to the exhibit. Assume RFC 5425 syslog over TLS with octet-counted framing. The ASCII bytes below represent two complete syslog messages carried in one TLS connection. The application reads chunks that do not align with message boundaries.
+
+```text
+read 1: "31 <165>1 - r1 app -"
+read 2: " - - link down29 <16"
+read 3: "5>1 - r2 app - - - link up"
+No newline characters are transmitted.
+```
+
+Which receiver design extracts the messages correctly? (Choose one.)
+
+A. Treat each read as one complete syslog message.
+B. Buffer bytes, parse each decimal length prefix and following space, consume exactly that many message octets, and retain partial or excess bytes for the next frame.
+C. Split the stream at each occurrence of the text <165>.
+D. Wait for a newline after each message.
+
+## O053
+
+Refer to the exhibit. Assume pyATS AEtest 24.x. A test section must collect both interface and BGP evidence even when the first assertion fails, while retaining a failed section result if either required check fails. Both observations are already available. The following method belongs to an AEtest testcase.
+
+```python
+@aetest.test
+def verify(self, steps):
+    with steps.start('interface'):
+        assert False
+    with steps.start('bgp'):
+        assert True
+```
+
+Which change allows the second step to run and preserves the failed result? (Choose one.)
+
+A. Wrap both assertions in one try/except AssertionError and suppress it.
+B. Mark the first step passed before its assertion.
+C. Add continue_=True to steps.start('interface').
+D. Add continue_=True only to steps.start('bgp').
+
+## O054
+
+Refer to the exhibit. Assume gNMI 0.10. The collector maintains a current-state cache from an initialized STREAM subscription. The simplified decoded notification uses absolute paths and contains an explicit delete. No other observation exists for Ethernet2.
+
+```json
+{
+  "cache_before": {
+    "/interfaces/interface[name=Ethernet1]/state/oper-status": "UP",
+    "/interfaces/interface[name=Ethernet2]/state/oper-status": "UP"
+  },
+  "notification": {
+    "delete": [
+      "/interfaces/interface[name=Ethernet2]"
+    ],
+    "update": []
+  }
+}
+```
+
+Which two actions reflect the notification without inventing a state measurement? (Choose two.)
+
+A. Set Ethernet2 oper-status to DOWN.
+B. Keep Ethernet2's old UP value indefinitely.
+C. Remove cached Ethernet2 descendants covered by the deleted path.
+D. Report Ethernet2 as removed from current observed data, not as a measured DOWN state.
