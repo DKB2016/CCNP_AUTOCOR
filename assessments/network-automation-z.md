@@ -3046,3 +3046,222 @@ A. Choose the GUI because initial implementation is faster.
 B. Choose Git + Python and include the additional implementation effort in the delivery plan.
 C. Choose the GUI and assume exports can be added later.
 D. Choose based solely on number of controller API calls.
+
+## Z123
+
+Refer to the exhibit. Assume Git 2.43. The repository has no unmerged entries. The engineer has explicitly authorized discarding tracked edits. notes.txt is untracked and does not obstruct a tracked path.
+
+```console
+$ git status --short
+MM intent.yml
+ M inventory.yml
+?? notes.txt
+$ git reset --hard HEAD
+```
+
+Which two outcomes follow? (Choose two.)
+
+A. Both staged and unstaged modifications to intent.yml are discarded.
+B. notes.txt is necessarily removed.
+C. inventory.yml returns to its HEAD version.
+D. HEAD moves to its parent.
+E. The staged version of intent.yml survives in the index.
+
+
+## Z124
+
+Refer to the exhibit. Assume IOS XE 17.15 and a deterministic prevalidation policy. VLAN IDs 220 and 221 are reserved for a new tenant. No automatic adoption or renaming of existing VLANs is permitted.
+
+```yaml
+approved:
+  vlans:
+    - {id: 220, name: TENANT-A}
+    - {id: 221, name: TENANT-B}
+observed:
+  vlans:
+    - {id: 220, name: SECURITY}
+policy:
+  allow_existing_id_reuse: false
+```
+
+Which prevalidation result is correct? (Choose one.)
+
+A. Pass because VLAN 221 is available.
+B. Fail because VLAN 220 conflicts with the approved exclusive allocation; reconcile the intent before deployment.
+C. Pass if the module uses merged rather than overridden.
+D. Pass if the existing name is excluded from validation.
+
+
+## Z125
+
+Refer to the exhibit. Assume NetBox 4.x. The discovery contract requires a complete inventory before detecting absent devices. The fixture represents the first successful API response; there are no filters beyond the site.
+
+```json
+{"count":3,"next":"https://netbox.example/api/dcim/devices/?site=lab&limit=2&offset=2","previous":null,"results":[{"id":11,"name":"r1"},{"id":12,"name":"r2"}]}
+```
+
+Which two conclusions are supported? (Choose two.)
+
+A. Device ID 13 is absent from the site's inventory.
+B. Two device records have been retrieved successfully.
+C. The snapshot is incomplete; follow the authorized next URL and require successful completion before reporting absence.
+D. A null previous field means the last page was reached.
+E. The count field proves all three device records are already present in results.
+
+
+## Z126
+
+Refer to the exhibit. Assume CML 2.x. Two concurrent CI jobs require independent router configuration and lifecycle ownership. Lab names are display labels; each created lab receives its own unique ID. Both jobs are authorized to create disposable labs.
+
+```text
+Pipeline 501: lab_id=L501, label=ospf-test
+Pipeline 502: lab_id=L502, label=ospf-test
+Cleanup input currently uses label=ospf-test
+Policy: a job may remove only its own lab
+```
+
+Which change satisfies the isolation and cleanup requirement? (Choose one.)
+
+A. Select the first lab with label ospf-test.
+B. Share L501 and reset its routers before each job.
+C. Have each job persist its returned lab ID and use that ID for all lifecycle actions, including cleanup.
+D. Delete every lab labelled ospf-test after either job finishes.
+
+
+## Z127
+
+Refer to the exhibit. Assume NetBox 4.x and an IOS XE 17.15 reconciliation pipeline. Only interfaces explicitly marked managed by this application can be removed, and deletion requires complete observation plus approval.
+
+```json
+{"intent":[{"id":17,"name":"Loopback17","managed":true}],"observed":[{"name":"Loopback17"},{"name":"Loopback99"}],"observation_complete":true,"ownership":{"Loopback99":"unknown"},"deletion_approved":false}
+```
+
+What should the reconciler do with Loopback99? (Choose one.)
+
+A. Remove it because observation is complete.
+B. Add it automatically to approved intent.
+C. Remove it after a second successful discovery.
+D. Report an unexpected interface and require ownership and deletion authorization before removal.
+
+
+## Z128
+
+Refer to the exhibit. Assume Python 3.12 and pip 24.x. Both Linux runners install into fresh virtual environments from the same approved index. The application package is fictional; the resolved dependencies below are illustrative.
+
+```text
+requirements.in: network-client==2.0
+network-client metadata: Requires-Dist: http-lib>=1.0,<3.0
+Runner A resolved http-lib==1.8
+Runner B resolved http-lib==2.1
+Compatibility tests passed only with 1.8
+```
+
+Which two actions improve reproducibility? (Choose two.)
+
+A. Add a tested constraint pinning http-lib==1.8 and apply it during installation.
+B. Use pip install --upgrade on every build.
+C. Record and test the resolved dependency set on the intended Python/platform before promotion.
+D. Pin only network-client==2.0 again.
+E. Disable dependency resolution without provisioning its dependencies.
+
+
+## Z129
+
+Refer to the exhibit. Assume GitLab 17.11. The postcheck exits nonzero after writing a sanitized report. A failed mandatory postcheck must block promotion and retain its report as a job artifact. No timeout or runner interruption occurs.
+
+```yaml
+stages: [verify, promote]
+postcheck:
+  stage: verify
+  script: [python verify.py]
+  artifacts:
+    paths: [reports/post.json]
+promote:
+  stage: promote
+  script: [python promote.py]
+```
+
+Which change retains evidence without weakening the gate? (Choose one.)
+
+A. Set postcheck allow_failure: true.
+B. Set postcheck artifacts:when: always, retaining the default failure policy.
+C. Set promote when: always.
+D. Append `|| true` to the verify command.
+
+
+## Z130
+
+Refer to the exhibit. Assume YANG 1.1 and RFC 7951. The complete intended configuration has no VLAN other than the one shown. The model is an illustrative complete module.
+
+```yang
+module lab {
+  yang-version 1.1;
+  namespace "urn:lab";
+  prefix l;
+  list vlan {
+    key "id";
+    leaf id { type uint16; }
+  }
+  leaf access-vlan {
+    type leafref { path "/l:vlan/l:id"; }
+  }
+}
+```
+
+Which JSON configuration satisfies both type and referential constraints? (Choose one.)
+
+A. {"lab:vlan":[{"id":10}],"lab:access-vlan":"10"}
+B. {"lab:vlan":[{"id":10}],"lab:access-vlan":20}
+C. {"lab:vlan":[{"id":10}],"lab:access-vlan":10}
+D. {"lab:vlan":[{"id":"10"}],"lab:access-vlan":10}
+
+
+## Z131
+
+Refer to the exhibit. Assume Docker Compose v2.27. The shell exports no TAG or MODE. The project .env and compose.yaml are as shown; the image supplies MODE=base. No CLI environment override or other env file is used.
+
+```yaml
+# .env (dotenv syntax)
+# TAG=2.4
+# MODE=lab
+# compose.yaml
+services:
+  worker:
+    image: example/worker:${TAG}
+    environment:
+      MODE: production
+```
+
+Which two outcomes occur when the service is created? (Choose two.)
+
+A. The image tag resolves to 2.4.
+B. The container receives MODE=lab because .env has highest precedence.
+C. The container receives MODE=production.
+D. TAG is automatically injected as a container environment variable.
+E. The image's MODE=base overrides the Compose environment mapping.
+
+
+## Z132
+
+Refer to the exhibit. Assume GitLab 17.11. A successful build is followed by the approval stage and then deployment. No needs dependencies bypass stages. The manual job is defined outside rules. Deployment must wait for successful human approval.
+
+```yaml
+stages: [build, approve, deploy]
+build:
+  stage: build
+  script: [python build.py]
+approve:
+  stage: approve
+  when: manual
+  script: [python validate_approval.py]
+deploy:
+  stage: deploy
+  script: [python deploy.py]
+```
+
+Which edit makes the manual approval a blocking gate? (Choose one.)
+
+A. Set approve allow_failure: true.
+B. Set deploy when: always.
+C. Set approve interruptible: true.
+D. Set approve allow_failure: false.
