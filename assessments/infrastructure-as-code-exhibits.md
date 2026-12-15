@@ -460,7 +460,7 @@ D. `"log-changes": [null]`
 
 ## I019
 
-Refer to the exhibit. Assume Docker Compose v2.27. The named volume is declared by this project, is not external, and is mounted at /var/lib/db. No other process deletes it.
+Refer to the exhibit. Assume Docker Compose v2.27. The named volume is declared by this project, is not external, and is mounted at /var/lib/postgresql/data. No other process deletes it.
 
 ```yaml
 services:
