@@ -16,7 +16,7 @@ The Infrastructure as Code bank now includes all 90 questions and answers (36 I-
 
 ## Interactive academy
 
-**Domain 1 · Network Automation:** [Download/open the standalone HTML source](interactive-domain1.html) in a local browser. 50 construction missions plus 90 existing interactive drills, objective filtering, local progress and missed-item review. [Objective-level coverage and acceptance](interactive-domain1-coverage.md). Offline simulations only; browser and independent technical acceptance pending.
+**Domain 1 · Network Automation:** [Download/open the standalone HTML source](interactive-domain1.html) in a local browser. 50 construction missions plus 90 existing interactive drills, objective filtering, local progress, missed-item review and six state simulators. [Objective-level coverage and acceptance](interactive-domain1-coverage.md). Offline simulations only; browser and independent technical acceptance pending.
 
 ## Interactive exhibit playground
 

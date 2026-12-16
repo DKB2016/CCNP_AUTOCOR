@@ -71,3 +71,10 @@ Blueprint: [Cisco 350-901 AUTOCOR v2]( https://learningcontent.cisco.com/documen
 - Provider-specific and YANG exercises explicitly use supplied schemas/fixtures where exact platform implementations differ. Real syntax, provider schema, Ansible convergence, live API and browser acceptance have not been executed. Official references are supplied per mission; selected platform auth contracts were cross-checked against vendor documentation, not every source-bank rationale independently re-reviewed.
 - Suggested readiness: complete every mission without hints on retry, ≥90% first-attempt accuracy on fresh independent practice, explain why alternatives fail, and construct equivalent solutions outside the guided UI. This is a study recommendation, not an official Cisco threshold or exam pass guarantee.
 - User acceptance pending; do not begin Domain 2 until review.
+
+## Interactive behavior verification (second pass)
+
+- Exact committed application script executed using a minimal DOM double: 10 checks passed for initial render, incomplete-input guard, correct/incorrect mission feedback, progress persistence, missed-item filtering, quiz navigation and grading, objective filtering, reset. Not a real browser.
+- Added six separate state simulators, one per objective: VLAN resource effects, Terraform state/plan, conditional RESTCONF edits, first-match ACL evaluation, architecture trade-offs, REST API authentication/rate-limit/pagination recovery.
+- 19 expected-outcome assertions passed; 53 possible input combinations enumerated and checked for well-formed results. These models are not additional scored items and do not execute vendor software.
+- Manual real-browser acceptance, independent technical review and live device/provider verification remain open. Do not interpret coverage as proof of exam readiness.

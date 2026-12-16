@@ -264,3 +264,5 @@ Retire the six old short-answer mock files and two older exam-style pilots from 
 ## 2026-12-16 — Domain 1 interactive academy
 
 - Published 50 guided construction missions and 90 existing interactive exhibit drills. All six primary objectives mapped, including five configuration categories for each of 1.1–1.4 and six named Cisco REST platforms. 749 deterministic grading/substitution checks passed at authoring time. See [coverage evidence](assessments/interactive-domain1-coverage.md). Browser, real tooling and independent technical acceptance remain pending. User review required before starting Domain 2.
+
+- Domain 1 second pass: exact application script passed 10 DOM-double checks. Six objective-specific state simulators added; 19 expected outcomes and 53 input combinations checked. Manual real-browser and live-tool acceptance pending.
