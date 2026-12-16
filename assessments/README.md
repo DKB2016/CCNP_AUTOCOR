@@ -18,6 +18,8 @@ The Infrastructure as Code bank now includes all 90 questions and answers (36 I-
 
 **Domain 1 · Network Automation:** [Download/open the standalone HTML source](interactive-domain1.html) in a local browser. 50 construction missions plus 90 existing interactive drills, objective filtering, local progress, missed-item review and six state simulators. [Objective-level coverage and acceptance](interactive-domain1-coverage.md). Offline simulations only; browser and independent technical acceptance pending.
 
+**Domain 2 · Infrastructure as Code:** [Open/download HTML source](interactive-domain2.html) and open locally in a browser. 48 guided construction missions, 90 existing exhibit drills and 7 state simulators. [Coverage and acceptance](interactive-domain2-coverage.md). Offline only; real-browser and independent validation pending.
+
 ## Interactive exhibit playground
 
 [Open the standalone HTML source](interactive-exhibits.html) and download the raw file, then open it in your local browser. It includes Git reset, Ansible VLAN state, and YANG constraint simulations with immediate feedback. GitHub's Markdown viewer does not execute JavaScript. The exercises are offline simulations, not live device tests or additional scored bank items.
