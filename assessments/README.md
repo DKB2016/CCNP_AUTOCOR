@@ -14,6 +14,10 @@ Choose an entire domain. Each question includes its answer, explanation and refe
 
 The Infrastructure as Code bank now includes all 90 questions and answers (36 I-series and 54 Z-series). Original IDs are retained. The source banks, keys and legacy mappings remain in Git for traceability and are not part of the recommended study navigation.
 
+## Interactive academy
+
+**Domain 1 · Network Automation:** [Download/open the standalone HTML source](interactive-domain1.html) in a local browser. 50 construction missions plus 90 existing interactive drills, objective filtering, local progress and missed-item review. [Objective-level coverage and acceptance](interactive-domain1-coverage.md). Offline simulations only; browser and independent technical acceptance pending.
+
 ## Interactive exhibit playground
 
 [Open the standalone HTML source](interactive-exhibits.html) and download the raw file, then open it in your local browser. It includes Git reset, Ansible VLAN state, and YANG constraint simulations with immediate feedback. GitHub's Markdown viewer does not execute JavaScript. The exercises are offline simulations, not live device tests or additional scored bank items.

@@ -203,3 +203,7 @@ Retire the six old short-answer mock files and two older exam-style pilots from 
 - Consolidated 300 existing professional items into four domain study files (90/90/60/60), matching question IDs to key primary objective codes. IaC now has all 90 answers inline behind collapsible reveals.
 - Preserved original source banks, keys, legacy mappings and timed mock exams. The study views are not additional items.
 - Structural checks: 300 unique question and key IDs, matched answer letters, domain totals and complete question/key text copied. Independent technical acceptance and runtime verification remain pending.
+
+## 2026-12-16 — Domain 1 interactive academy
+
+- Published 50 guided construction missions and 90 existing interactive exhibit drills. All six primary objectives mapped, including five configuration categories for each of 1.1–1.4 and six named Cisco REST platforms. 749 deterministic grading/substitution checks passed at authoring time. See [coverage evidence](assessments/interactive-domain1-coverage.md). Browser, real tooling and independent technical acceptance remain pending. User review required before starting Domain 2.

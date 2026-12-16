@@ -260,3 +260,7 @@ Retire the six old short-answer mock files and two older exam-style pilots from 
 
 - [x] Author standalone interactive exhibit prototype (Git reset, VLAN resource modes, YANG constraints); offline simulations only.
 - [ ] Browser acceptance test interactive prototype and expand based on feedback.
+
+## 2026-12-16 — Domain 1 interactive academy
+
+- Published 50 guided construction missions and 90 existing interactive exhibit drills. All six primary objectives mapped, including five configuration categories for each of 1.1–1.4 and six named Cisco REST platforms. 749 deterministic grading/substitution checks passed at authoring time. See [coverage evidence](assessments/interactive-domain1-coverage.md). Browser, real tooling and independent technical acceptance remain pending. User review required before starting Domain 2.
