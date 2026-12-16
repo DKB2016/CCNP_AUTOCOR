@@ -1,18 +1,18 @@
 # AUTOCOR v2 exhibit-driven practice
 
-Start with the questions and use the separate key after answering. Each new item states its assumptions and selection count. The keys provide per-option reasoning, official references and legacy source mappings where applicable.
+## Study mode — start here
 
-| Domain | Exam weight | Practice items | Questions and keys |
+Choose an entire domain. Each question includes its answer, explanation and references behind a collapsed reveal. No separate answer file required.
+
+| Domain | Exam weight | Study questions | Open study bank |
 |---|---:|---:|---|
-| Network Automation | 30% | 90 | [Bank Z](network-automation-z.md) · [Key](network-automation-z-key.md) |
-| Infrastructure as Code | 30% | 90 | [I001–I036](infrastructure-as-code-exhibits.md) · [Key](infrastructure-as-code-exhibits-key.md) · [Earlier Bank Z items](network-automation-z.md#z031) |
-| Operations | 20% | 60 | [O001–O054](operations-z.md) · [Key](operations-z-key.md) · [Earlier Bank Z items](network-automation-z.md#z035) |
-| AI Automation | 20% | 60 | [X001–X060](ai-automation-exhibits.md) · [Key](ai-automation-exhibits-key.md) |
+| Network Automation | 30% | 90 | [Study Network Automation](study-network-automation.md) |
+| Infrastructure as Code | 30% | 90 | [Study Infrastructure as Code](study-infrastructure-as-code.md) |
+| Operations | 20% | 60 | [Study Operations](study-operations.md) |
+| AI Automation | 20% | 60 | [Study AI Automation](study-ai-automation.md) |
 | **Total** | **100%** | **300** | |
 
-The Network Automation items are Z001–Z030, Z041–Z048 and Z054–Z082 and Z118–Z122 and Z133–Z150. For Infrastructure as Code, also use Z031–Z034, Z049–Z053 and Z083–Z117 and Z123–Z132 with the Bank Z key. For Operations, also use Z035–Z040 with that key. The counts assign each question to its primary domain.
-
-All four authoring targets are now met (90/90/60/60). All three replacement full-length mocks are published and structurally verified; independent technical acceptance remains pending.
+The Infrastructure as Code bank now includes all 90 questions and answers (36 I-series and 54 Z-series). Original IDs are retained. The source banks, keys and legacy mappings remain in Git for traceability and are not part of the recommended study navigation.
 
 ## Full-length timed mock exams
 
@@ -35,8 +35,13 @@ Score one point only for an exact correct answer set. No partial credit. These a
 
 The exhibit banks provide practice across the blueprint's numbered objectives. The [coverage ledger](../COVERAGE.md) records the scope and [backlog](../BACKLOG.md) records offline checks and remaining targets. Independent acceptance and live validation are pending. [Cisco AUTOCOR v2 blueprint](https://learningcontent.cisco.com/documents/marketing/exam-topics/350-901-AUTOCOR-v2.0-7-9-2025.pdf)
 
+
 ## Legacy question retirement
 
 Replaced source rows link to their professional exhibits and separate keys, and retain a permanent historical source link. Unconverted legacy source rows remain available. The six obsolete short-answer mock files and two older pilots were retired after verifying all three replacement forms. Historical copies remain available at the archived commit. See the coverage ledger for the migration record.
 
 Historical exam archive (not current practice forms): [mock-1.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-1.md) · [mock-1-key.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-1-key.md) · [mock-2.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-2.md) · [mock-2-key.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-2-key.md) · [mock-3.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-3.md) · [mock-3-key.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-3-key.md) · [exam-style-network-a.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/exam-style-network-a.md) · [exam-style-pilot-01.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/exam-style-pilot-01.md)
+
+## Source maintenance
+
+The four study banks consolidate the professional source questions and keys; do not count them as additional questions. Keep source and study views synchronized when revising content. Legacy files are retained until acceptance and migration are complete. See [coverage](../COVERAGE.md) and [backlog](../BACKLOG.md). Independent technical acceptance is still pending.
