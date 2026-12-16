@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AUTOCOR interactive exhibit playground</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}body{max-width:850px;margin:0 auto;padding:24px;line-height:1.5}h1{font-size:1.8rem}h2{font-size:1.25rem}article{border:1px solid #8888;border-radius:12px;padding:20px;margin:20px 0}pre{overflow:auto;background:#8882;padding:12px;border-radius:8px;font-size:.9rem}button,select{font:inherit;padding:9px 12px;margin:5px 5px 5px 0;max-width:100%}button{cursor:pointer}label{display:block;font-weight:600;margin-top:10px}.states{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.state{flex:1;min-width:110px;border:1px solid #8888;border-radius:8px;padding:10px}.state b,.state span{display:block}.state span{font-family:monospace;font-size:1.15rem}.feedback{border-left:4px solid #888;padding:10px;min-height:1.5em}.correct{border-color:#178850}.incorrect{border-color:#c56b32}.muted{opacity:.8;font-size:.9rem}code{overflow-wrap:anywhere}a{color:inherit} 
+</style></head><body>
+<header><h1>AUTOCOR exhibit playground</h1><p>Three interactive practice simulations. Predict the result, run your choice, inspect the resulting state, then retry. No login, network connection, external scripts, or device access required.</p><p class="muted">Illustrative models, not actual Git, Ansible or NETCONF execution. These bonus exercises are not counted toward the 300-question bank or timed mocks.</p></header>
+<article><h2>Challenge 1 · Git time machine</h2><p>Git 2.43. HEAD is on commit C, following B. The index and tracked working tree are clean at C. Move HEAD back to B while preserving C's changes staged for a new commit. Choose one command.</p>
+<pre>A ── B ── C (HEAD)</pre>
+<label for="git-command">Command</label><select id="git-command"><option value="">Choose a command</option><option value="soft">git reset --soft HEAD~1</option><option value="mixed">git reset --mixed HEAD~1</option><option value="hard">git reset --hard HEAD~1</option></select><button id="git-run">Run simulation</button><button id="git-reset">Reset</button>
+<div class="states"><div class="state"><b>HEAD</b><span id="git-head">C</span></div><div class="state"><b>Index</b><span id="git-index">C</span></div><div class="state"><b>Working tree</b><span id="git-worktree">C</span></div></div>
+<p id="git-result" class="feedback" aria-live="polite">Predict the three states before running.</p><p><a href="https://git-scm.com/docs/git-reset/2.43.0">Official Git reset reference</a></p></article>
+<article><h2>Challenge 2 · VLAN intent simulator</h2><p>Assume ansible-core 2.19 and cisco.ios 11.4.1. The following table represents only ordinary user VLANs; platform-reserved VLANs and unrelated configuration are excluded. Rename VLAN 200 to VOICE without removing VLANs 100 and 300. Which modes meet this requirement? Try each mode. More than one can satisfy the stated outcome.</p>
+<pre>- cisco.ios.ios_vlans:
+    config:
+      - vlan_id: 200
+        name: VOICE
+    state: &lt;your selection&gt;</pre>
+<label for="vlan-mode">Resource state</label><select id="vlan-mode"><option value="">Choose a state</option><option value="merged">merged</option><option value="replaced">replaced</option><option value="overridden">overridden</option><option value="rendered">rendered</option></select><button id="vlan-run">Apply simulation</button><button id="vlan-reset">Reset</button>
+<div class="states" id="vlan-state" aria-live="polite"></div><p class="feedback" id="vlan-result" aria-live="polite">Predict the outcome before applying.</p><p><a href="https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_vlans_module.html">Official Cisco IOS VLAN resource module reference</a></p></article>
+<article><h2>Challenge 3 · YANG gatekeeper</h2><p>YANG 1.1. The interface configuration must be in trunk mode and must pass schema validation. Choose the mode and whether to include the optional access-vlan leaf, then submit a simulated candidate.</p>
+<pre>container interface {
+  must "not(mode = 'trunk' and access-vlan)";
+  leaf mode {
+    type enumeration {
+      enum access;
+      enum trunk;
+    }
+    mandatory true;
+  }
+  leaf access-vlan {
+    type uint16 { range "1..4094"; }
+  }
+}</pre>
+<label for="yang-mode">Interface mode</label><select id="yang-mode"><option value="access">access</option><option value="trunk">trunk</option></select>
+<label for="yang-leaf">access-vlan leaf</label><select id="yang-leaf"><option value="present">Present (200)</option><option value="absent">Absent</option></select><button id="yang-run">Validate candidate</button><button id="yang-reset">Reset</button><pre id="yang-candidate"></pre><p id="yang-result" class="feedback" aria-live="polite">Select a candidate to test.</p><p><a href="https://www.rfc-editor.org/rfc/rfc7950#section-7.5.3">Official YANG must constraint reference</a></p></article>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+function feedback(id, message, result) {const n=el(id);n.textContent=message;n.className="feedback"+(result===true?" correct":result===false?" incorrect":"");}
+function gitOutcome(mode){const results={soft:["B","C","C"],mixed:["B","B","C"],hard:["B","B","B"]};return results[mode];}
+function showGit(states){["git-head","git-index","git-worktree"].forEach((id,i)=>{el(id).textContent=states[i];});}
+el("git-run").addEventListener("click",()=>{const mode=el("git-command").value;if(!mode){feedback("git-result","Choose a command first.");return;}showGit(gitOutcome(mode));const messages={soft:"Correct. HEAD moves, but the index and working tree stay at C. Changes remain staged.",mixed:"Not quite. HEAD and index move to B; C's changes remain unstaged in the working tree.",hard:"Not quite. HEAD, index and tracked working tree move to B; C's tracked changes are not preserved in the index."};feedback("git-result",messages[mode],mode==="soft");});
+el("git-reset").addEventListener("click",()=>{el("git-command").value="";showGit(["C","C","C"]);feedback("git-result","Predict the three states before running.");});
+function vlanOutcome(mode){const original=[[100,"USERS"],[200,"LEGACY"],[300,"MGMT"]];if(mode==="rendered")return original;if(mode==="overridden")return [[200,"VOICE"]];return [[100,"USERS"],[200,"VOICE"],[300,"MGMT"]];}
+function showVlans(rows){const box=el("vlan-state");box.replaceChildren();for(const [id,name] of rows){const div=document.createElement("div");div.className="state";const b=document.createElement("b");b.textContent="VLAN "+id;const span=document.createElement("span");span.textContent=name;div.append(b,span);box.append(div);}}
+showVlans(vlanOutcome("rendered"));
+el("vlan-run").addEventListener("click",()=>{const mode=el("vlan-mode").value;if(!mode){feedback("vlan-result","Choose a state first.");return;}showVlans(vlanOutcome(mode));const messages={merged:"Correct. Merged changes VLAN 200's name and preserves the others.",replaced:"Correct for this exhibit. Replaced targets the listed resource instance; the other user VLANs remain. Omitted attributes of the listed instance may be affected in a real device.",overridden:"Not quite. Overridden can remove unlisted user VLANs.",rendered:"Not quite. Rendered generates native configuration without applying it; the device remains unchanged."};feedback("vlan-result",messages[mode],mode==="merged"||mode==="replaced");});
+el("vlan-reset").addEventListener("click",()=>{el("vlan-mode").value="";showVlans(vlanOutcome("rendered"));feedback("vlan-result","Predict the outcome before applying.");});
+function yangOutcome(mode,present){return {valid:!(mode==="trunk"&&present),meets:mode==="trunk"&&!present};}
+function candidate(){const mode=el("yang-mode").value,present=el("yang-leaf").value==="present";const data={mode};if(present)data["access-vlan"]=200;el("yang-candidate").textContent=JSON.stringify(data,null,2);return {mode,present};}
+["yang-mode","yang-leaf"].forEach(id=>el(id).addEventListener("change",()=>{candidate();feedback("yang-result","Candidate changed; validate it to see the result.");}));candidate();
+el("yang-run").addEventListener("click",()=>{const {mode,present}=candidate();const result=yangOutcome(mode,present);feedback("yang-result",!result.valid?"Rejected: trunk mode and access-vlan coexist, violating must.":result.meets?"Correct. Trunk mode without access-vlan is valid and meets the intent.":"Schema-valid, but the requested trunk intent is not met.",result.meets);});
+el("yang-reset").addEventListener("click",()=>{el("yang-mode").value="access";el("yang-leaf").value="present";candidate();feedback("yang-result","Select a candidate to test.");});
+</script></body></html>
