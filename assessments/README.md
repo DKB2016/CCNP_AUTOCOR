@@ -12,7 +12,7 @@ Choose an entire domain. Each question includes its answer, explanation and refe
 | AI Automation | 20% | 60 | [Study AI Automation](study-ai-automation.md) |
 | **Total** | **100%** | **300** | |
 
-The Infrastructure as Code bank now includes all 90 questions and answers (36 I-series and 54 Z-series). Original IDs are retained. The source banks, keys and legacy mappings remain in Git for traceability and are not part of the recommended study navigation.
+The Infrastructure as Code bank now includes all 90 questions and answers (36 I-series and 54 Z-series). Original IDs are retained. The older short-answer banks and duplicate split professional banks/keys were removed from the active directory. Original sources remain accessible at the pinned historical commit; the four self-contained study banks are now canonical.
 
 ## Interactive academy
 
@@ -46,12 +46,10 @@ Score one point only for an exact correct answer set. No partial credit. These a
 The exhibit banks provide practice across the blueprint's numbered objectives. The [coverage ledger](../COVERAGE.md) records the scope and [backlog](../BACKLOG.md) records offline checks and remaining targets. Independent acceptance and live validation are pending. [Cisco AUTOCOR v2 blueprint](https://learningcontent.cisco.com/documents/marketing/exam-topics/350-901-AUTOCOR-v2.0-7-9-2025.pdf)
 
 
-## Legacy question retirement
+## Historical sources
 
-Replaced source rows link to their professional exhibits and separate keys, and retain a permanent historical source link. Unconverted legacy source rows remain available. The six obsolete short-answer mock files and two older pilots were retired after verifying all three replacement forms. Historical copies remain available at the archived commit. See the coverage ledger for the migration record.
-
-Historical exam archive (not current practice forms): [mock-1.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-1.md) · [mock-1-key.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-1-key.md) · [mock-2.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-2.md) · [mock-2-key.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-2-key.md) · [mock-3.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-3.md) · [mock-3-key.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/mock-3-key.md) · [exam-style-network-a.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/exam-style-network-a.md) · [exam-style-pilot-01.md](https://github.com/DKB2016/CCNP_AUTOCOR/blob/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments/exam-style-pilot-01.md)
+[Pre-cleanup assessment directory](https://github.com/DKB2016/CCNP_AUTOCOR/tree/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments) retains every legacy and split-format file, including unconverted source material. Prior obsolete mocks remain in [their historical archive](https://github.com/DKB2016/CCNP_AUTOCOR/tree/b962b58bb6d5ce7dafade04c0eec4c8af166cc43/assessments).
 
 ## Source maintenance
 
-The four study banks consolidate the professional source questions and keys; do not count them as additional questions. Keep source and study views synchronized when revising content. Legacy files are retained until acceptance and migration are complete. See [coverage](../COVERAGE.md) and [backlog](../BACKLOG.md). Independent technical acceptance is still pending.
+The four self-contained banks are the canonical 300-question inventory. Maintain their IDs, source references and explanations; synchronize affected mock and interactive content when revising an item. Independent technical acceptance is still pending.

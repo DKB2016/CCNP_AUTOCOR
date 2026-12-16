@@ -69,18 +69,18 @@
 - [ ] Complete 300 questions, three exams, four capstones and dependency lock.
 
 ## December 3 assessment increment
-- [x] Author 30 original explained questions A001–A030 covering 1.1–1.6: [bank A](assessments/network-automation-a.md).
+- [x] Author 30 original explained questions A001–A030 covering 1.1–1.6: [bank A](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 - [ ] Remaining target: 60 additional network automation, 90 infrastructure as code, 60 operations, 60 AI questions; three timed exams and four capstones.
 
-- [x] Add A031–A060 in [bank B](assessments/network-automation-b.md); 60/300 authored. Remaining: 30 network, 90 IaC, 60 operations, 60 AI. Short-answer format; mock exams separate.
+- [x] Add A031–A060 in [bank B](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md); 60/300 authored. Remaining: 30 network, 90 IaC, 60 operations, 60 AI. Short-answer format; mock exams separate.
 
-- [x] Add A061–A090 in [bank C](assessments/network-automation-c.md). Network Automation 90/90 authored; overall 90/300. Remaining: 90 IaC, 60 operations, 60 AI; independent assessment review pending.
+- [x] Add A061–A090 in [bank C](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md). Network Automation 90/90 authored; overall 90/300. Remaining: 90 IaC, 60 operations, 60 AI; independent assessment review pending.
 
-- [x] Add A091–A120 in [IaC bank A](assessments/infrastructure-as-code-a.md), covering 2.1–2.7. Total 120/300 authored; remaining 60 IaC, 60 operations, 60 AI. Independent review pending.
+- [x] Add A091–A120 in [IaC bank A](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md), covering 2.1–2.7. Total 120/300 authored; remaining 60 IaC, 60 operations, 60 AI. Independent review pending.
 
-- [x] Add A121–A150 in [IaC bank B](assessments/infrastructure-as-code-b.md). Total 150/300 authored; remaining 30 IaC, 60 operations, 60 AI. Independent review pending.
+- [x] Add A121–A150 in [IaC bank B](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md). Total 150/300 authored; remaining 30 IaC, 60 operations, 60 AI. Independent review pending.
 
-- [x] Add A151–A180 in [IaC bank C](assessments/infrastructure-as-code-c.md); 180/300 authored, IaC 90/90. Main read-back verified contiguous IDs. Remaining 60 operations and 60 AI; independent review pending.
+- [x] Add A151–A180 in [IaC bank C](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md); 180/300 authored, IaC 90/90. Main read-back verified contiguous IDs. Remaining 60 operations and 60 AI; independent review pending.
 
 2026-12-04: Completed authored assessment inventory A001–A300 across ten banks. Main readback count 300; contiguous IDs true. Independent technical and semantic duplication review pending. Three timed mocks, four capstones and lab acceptance remain outstanding. No validation status promoted.
 
@@ -140,7 +140,7 @@ Author-reviewed exhibit and separate rationale; independent review, documentatio
 
 ## 2026-12-11 — Bank Z legacy conversions Z026–Z040
 
-Active inventory increased from 25 to 40 questions and from 25 to 40 keys. The 30-question authoring milestone was reached at Z030. Quality accepted remains 0/300 pending independent technical review. The 15 source mappings and objective codes are recorded beside the corresponding explanations in the [Bank Z key](assessments/network-automation-z-key.md). The suggested NETCONF candidate transaction was deferred because the legacy assessment banks did not contain a matching source item.
+Active inventory increased from 25 to 40 questions and from 25 to 40 keys. The 30-question authoring milestone was reached at Z030. Quality accepted remains 0/300 pending independent technical review. The 15 source mappings and objective codes are recorded beside the corresponding explanations in the [Bank Z key](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-z-key.md). The suggested NETCONF candidate transaction was deferred because the legacy assessment banks did not contain a matching source item.
 
 Source screening excluded A044 and A036 because Z016 and Z015 already cover their decisions. A055 was excluded because the write-outcome conclusion needs explicit transport and retry boundaries. A159 was excluded because the original exit-code recall item did not add a distinct troubleshooting decision to this batch.
 
@@ -270,3 +270,8 @@ Retire the six old short-answer mock files and two older exam-style pilots from 
 ## 2026-12-16 — Domain 2 interactive academy
 
 User approved Domain 1 presentation. Domain 2 authored: 48 guided missions, 90 existing drills, 7 state simulators; all 14 leaf objectives mapped. 729 grading checks, 14 model assertions, 75 model combinations, 24 simulated DOM checks passed. [Coverage and limitations](assessments/interactive-domain2-coverage.md). User review, real browser and vendor runtime acceptance pending. No labs, runners, VPNs, capstones or mocks modified.
+
+## 2026-12-16 — active assessment cleanup
+
+- User requested removal of old-format clutter. Retired 10 legacy short-answer banks and 8 duplicate split-format professional bank/key files from active main. [Immutable pre-cleanup source directory](https://github.com/DKB2016/CCNP_AUTOCOR/tree/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments) preserves all original content and mappings, including unconverted source items.
+- Verified four canonical study files contain 300 unique question IDs and 300 inline answers (90/90/60/60) before retirement. Three timed mocks retained with separate keys; mock source links point to canonical study entries and legacy citations point to historical files. No question-content or exam-answer changes. Technical acceptance still pending.

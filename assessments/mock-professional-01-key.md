@@ -18,9 +18,9 @@ Review every incorrect item against the option-level explanations and references
 
 ## M01-001 — D (2.4)
 
-Bank source: [Z105](network-automation-z.md#z105) · [original rationale](network-automation-z-key.md#z105--b-24)
+Bank source: [Z105](study-infrastructure-as-code.md#z105) · [original rationale](study-infrastructure-as-code.md#z105)
 
-Source: [A136](infrastructure-as-code-b.md).
+Source: [A136](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Renaming does not reset state.
 - **B. Incorrect.** Stop does not wipe persistent state.
@@ -33,7 +33,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-002 — D (1.2)
 
-Bank source: [Z082](network-automation-z.md#z082) · [original rationale](network-automation-z-key.md#z082--b-12)
+Bank source: [Z082](study-network-automation.md#z082) · [original rationale](study-network-automation.md#z082)
 
 Source: Original scenario based on the documented provider schema and OSPF packet checks.
 
@@ -49,9 +49,9 @@ Official references
 
 ## M01-003 — A, E (1.2)
 
-Bank source: [Z081](network-automation-z.md#z081) · [original rationale](network-automation-z-key.md#z081--b-c-12)
+Bank source: [Z081](study-network-automation.md#z081) · [original rationale](study-network-automation.md#z081)
 
-Source: [A037](network-automation-b.md).
+Source: [A037](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Correct.** The digest binds approval to immutable plan bytes, and restricting access limits who can inspect the plan artifact.
 - **B. Incorrect.** Apply without a filename creates a new plan. The working tree alone cannot establish that the resulting actions equal the reviewed plan.
@@ -67,9 +67,9 @@ Official references
 
 ## M01-004 — A (2.7)
 
-Bank source: [Z106](network-automation-z.md#z106) · [original rationale](network-automation-z-key.md#z106--d-27)
+Bank source: [Z106](study-infrastructure-as-code.md#z106) · [original rationale](study-infrastructure-as-code.md#z106)
 
-Source: [A178](infrastructure-as-code-c.md).
+Source: [A178](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** Description is writable configuration.
 - **B. Incorrect.** Includes a config false leaf.
@@ -82,9 +82,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-005 — C (3.5)
 
-Bank source: [O014](operations-z.md#o014) · [original rationale](operations-z-key.md#o014--a-35)
+Bank source: [O014](study-operations.md#o014) · [original rationale](study-operations.md#o014)
 
-Source: [A224](operations-b.md).
+Source: [A224](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** That setting asks for a certificate without requiring a certificate signed by a trusted CA. It is unsuitable for this mandatory verification contract.
 - **B. Incorrect.** Optional client authentication allows sessions without a client certificate. Session lifetime does not impose client authentication.
@@ -98,9 +98,9 @@ Official references
 
 ## M01-006 — D (3.6)
 
-Bank source: [Z039](network-automation-z.md#z039) · [original rationale](network-automation-z-key.md#z039--b-36)
+Bank source: [Z039](study-operations.md#z039) · [original rationale](study-operations.md#z039)
 
-Source: [A238](operations-b.md).
+Source: [A238](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** The option skips dependency discovery. `certifi` is explicitly requested and still needs its own hash.
 - **B. Incorrect.** A per-requirement hash activates hash-checking mode even without the flag. The missing hash remains a failure.
@@ -113,9 +113,9 @@ Official references
 
 ## M01-007 — B (4.5)
 
-Bank source: [X016](ai-automation-exhibits.md#x016) · [original rationale](ai-automation-exhibits-key.md#x016--c-45)
+Bank source: [X016](study-ai-automation.md#x016) · [original rationale](study-ai-automation.md#x016)
 
-Source: [A297](ai-automation-b.md).
+Source: [A297](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** The first claim matches the direct session observation. Root-cause evidence is unnecessary to support that narrower statement.
 - **B. Correct.** The session-state field supports the first claim. TCP retransmissions can be consistent with several faults, so the second statement needs different evidence or hypothesis wording.
@@ -129,9 +129,9 @@ Official references
 
 ## M01-008 — C (2.1.e)
 
-Bank source: [I004](infrastructure-as-code-exhibits.md#i004) · [original rationale](infrastructure-as-code-exhibits-key.md#i004--d-21e)
+Bank source: [I004](study-infrastructure-as-code.md#i004) · [original rationale](study-infrastructure-as-code.md#i004)
 
-Source: [A126](infrastructure-as-code-b.md).
+Source: [A126](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** A merge has more than one parent; Git requires a mainline selection for this revert.
 - **B. Incorrect.** The second parent is the feature tip. Using it treats that tree as the mainline, so the inversion is relative to the wrong baseline.
@@ -144,9 +144,9 @@ Official references
 
 ## M01-009 — C (4.2)
 
-Bank source: [X006](ai-automation-exhibits.md#x006) · [original rationale](ai-automation-exhibits-key.md#x006--c-42)
+Bank source: [X006](study-ai-automation.md#x006) · [original rationale](study-ai-automation.md#x006)
 
-Source: [A264](ai-automation-a.md).
+Source: [A264](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** The prohibited fields would already have reached the model. Redacting the final answer does not reverse that disclosure.
 - **B. Incorrect.** Client-side filtering after the model receives the data crosses the prohibited boundary. The tool should carry out filtering before disclosure.
@@ -159,9 +159,9 @@ Official references
 
 ## M01-010 — D (1.4)
 
-Bank source: [Z137](network-automation-z.md#z137) · [original rationale](network-automation-z-key.md#z137--b-14)
+Bank source: [Z137](study-network-automation.md#z137) · [original rationale](study-network-automation.md#z137)
 
-Source: [A048](network-automation-b.md).
+Source: [A048](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Mocking print does not remove I/O.
 - **B. Incorrect.** Global transport remains a dependency.
@@ -174,9 +174,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-011 — C (2.2)
 
-Bank source: [I005](infrastructure-as-code-exhibits.md#i005) · [original rationale](infrastructure-as-code-exhibits-key.md#i005--a-22)
+Bank source: [I005](study-infrastructure-as-code.md#i005) · [original rationale](study-infrastructure-as-code.md#i005)
 
-Source: [A127](infrastructure-as-code-b.md).
+Source: [A127](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** This retrieves the file but permits prevalidation to start without the linter's result.
 - **B. Incorrect.** A job's artifact paths publish files from its own workspace. That setting cannot retrieve a file from the renderer.
@@ -189,9 +189,9 @@ Official references
 
 ## M01-012 — D (3.4)
 
-Bank source: [O032](operations-z.md#o032) · [original rationale](operations-z-key.md#o032--c-34)
+Bank source: [O032](study-operations.md#o032) · [original rationale](study-operations.md#o032)
 
-Source: [A212](operations-b.md).
+Source: [A212](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** connect establishes the device session.
 - **B. Incorrect.** Converting CLI text to a string does not parse it.
@@ -204,7 +204,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-013 — A (1.1, 3.3)
 
-Bank source: [Z011](network-automation-z.md#z011) · [original rationale](network-automation-z-key.md#z011--a-11-33)
+Bank source: [Z011](study-network-automation.md#z011) · [original rationale](study-network-automation.md#z011)
 
 - **A. Correct.** Only documented codes 0 and 1 are accepted, and code 3 fails regardless of diagnostic text.
 - **B. Incorrect.** Tests empty diagnostics rather than the exit-code contract.
@@ -215,9 +215,9 @@ Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_e
 
 ## M01-014 — C (3.2)
 
-Bank source: [O004](operations-z.md#o004) · [original rationale](operations-z-key.md#o004--d-32)
+Bank source: [O004](study-operations.md#o004) · [original rationale](study-operations.md#o004)
 
-Source: [A191](operations-a.md).
+Source: [A191](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** PRI combines facility and severity. Comparing the complete value misclassifies errors from facilities with nonzero codes.
 - **B. Incorrect.** This decodes the severity but selects values in the wrong direction. It includes Information at severity 6.
@@ -230,9 +230,9 @@ Official references
 
 ## M01-015 — A (2.4)
 
-Bank source: [Z115](network-automation-z.md#z115) · [original rationale](network-automation-z-key.md#z115--a-24)
+Bank source: [Z115](study-infrastructure-as-code.md#z115) · [original rationale](study-infrastructure-as-code.md#z115)
 
-Source: [A166](infrastructure-as-code-c.md).
+Source: [A166](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** The topology and device evidence agree on the actual test interface.
 - **B. Incorrect.** This exceeds scope and introduces address collisions.
@@ -245,7 +245,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-016 — A, B (1.1, 3.3)
 
-Bank source: [Z012](network-automation-z.md#z012) · [original rationale](network-automation-z-key.md#z012--b-d-11-33)
+Bank source: [Z012](study-network-automation.md#z012) · [original rationale](study-network-automation.md#z012)
 
 - **A. Correct.** A single expression with explicit OR fails on either signal.
 - **B. Correct.** The nonzero condition is true but the marker condition is false, so the conjunction is false.
@@ -257,9 +257,9 @@ Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_e
 
 ## M01-017 — A, B (2.3.a)
 
-Bank source: [I020](infrastructure-as-code-exhibits.md#i020) · [original rationale](infrastructure-as-code-exhibits-key.md#i020--a-c-23a)
+Bank source: [I020](study-infrastructure-as-code.md#i020) · [original rationale](study-infrastructure-as-code.md#i020)
 
-Source: [A131](infrastructure-as-code-b.md).
+Source: [A131](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** A trusted manifest binds the expected bytes.
 - **B. Correct.** Signature verification authenticates the manifest under the stated trust model.
@@ -272,9 +272,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-018 — B (4.3)
 
-Bank source: [X044](ai-automation-exhibits.md#x044) · [original rationale](ai-automation-exhibits-key.md#x044--d-43)
+Bank source: [X044](study-ai-automation.md#x044) · [original rationale](study-ai-automation.md#x044)
 
-Source: [A267](ai-automation-a.md).
+Source: [A267](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** An invocation request expecting a response requires an ID.
 - **B. Correct.** The request uses the correct method, tool name and argument object.
@@ -287,9 +287,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-019 — C (1.6)
 
-Bank source: [Z058](network-automation-z.md#z058) · [original rationale](network-automation-z-key.md#z058--a-16)
+Bank source: [Z058](study-network-automation.md#z058) · [original rationale](study-network-automation.md#z058)
 
-Source: [A056](network-automation-b.md).
+Source: [A056](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Accept expresses a representation preference, but it does not turn a 204 into a response with a body.
 - **B. Incorrect.** The server already reported success. Another DELETE is unnecessary and may find the message absent.
@@ -304,9 +304,9 @@ Official references
 
 ## M01-020 — A (4.5)
 
-Bank source: [X018](ai-automation-exhibits.md#x018) · [original rationale](ai-automation-exhibits-key.md#x018--b-45)
+Bank source: [X018](study-ai-automation.md#x018) · [original rationale](study-ai-automation.md#x018)
 
-Source: [A300](ai-automation-b.md).
+Source: [A300](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** Immutable artifacts and explicit settings identify the configuration. Retaining sanitized results supports comparisons, and repeated runs can quantify residual variability.
 - **B. Incorrect.** A branch can move, and outside artifacts can change independently of the application's branch.
@@ -320,9 +320,9 @@ Official references
 
 ## M01-021 — A, B (3.2)
 
-Bank source: [O042](operations-z.md#o042) · [original rationale](operations-z-key.md#o042--a-c-32)
+Bank source: [O042](study-operations.md#o042) · [original rationale](study-operations.md#o042)
 
-Source: [A192](operations-a.md).
+Source: [A192](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** local7 matches independently of severity.
 - **B. Correct.** local7 matches the audit rule.
@@ -335,9 +335,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-022 — C (1.5)
 
-Bank source: [Z076](network-automation-z.md#z076) · [original rationale](network-automation-z-key.md#z076--b-15)
+Bank source: [Z076](study-network-automation.md#z076) · [original rationale](study-network-automation.md#z076)
 
-Source: [A051](network-automation-b.md).
+Source: [A051](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Per-switch jobs add operating and collection overhead and replace the available authoritative organization inventory with distributed outputs.
 - **B. Incorrect.** Managed resources introduce unnecessary lifecycle handling for a read-only report, plus a new provider to build and maintain.
@@ -351,9 +351,9 @@ Official references
 
 ## M01-023 — B (4.1)
 
-Bank source: [X037](ai-automation-exhibits.md#x037) · [original rationale](ai-automation-exhibits-key.md#x037--c-41)
+Bank source: [X037](study-ai-automation.md#x037) · [original rationale](study-ai-automation.md#x037)
 
-Source: [A250](ai-automation-a.md).
+Source: [A250](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Repeats the forward change.
 - **B. Correct.** Uses captured prior state and verifies recovery.
@@ -366,9 +366,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-024 — A (2.5)
 
-Bank source: [Z087](network-automation-z.md#z087) · [original rationale](network-automation-z-key.md#z087--b-25)
+Bank source: [Z087](study-infrastructure-as-code.md#z087) · [original rationale](study-infrastructure-as-code.md#z087)
 
-Source: [A142](infrastructure-as-code-b.md).
+Source: [A142](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** Both projects reference the existing external network; explicit membership limits shared connectivity to the selected services while retaining their default-network access.
 - **B. Incorrect.** Host port publication does not join the selected services to the shared bridge.
@@ -381,9 +381,9 @@ Exhibit is illustrative; author-reviewed, independent and runtime validation pen
 
 ## M01-025 — B (2.4)
 
-Bank source: [Z126](network-automation-z.md#z126) · [original rationale](network-automation-z-key.md#z126--c-24)
+Bank source: [Z126](study-infrastructure-as-code.md#z126) · [original rationale](study-infrastructure-as-code.md#z126)
 
-Source: [A135](infrastructure-as-code-b.md).
+Source: [A135](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Concurrent resets would contaminate both jobs.
 - **B. Correct.** Unique owned IDs separate state and scope cleanup.
@@ -396,9 +396,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-026 — C (1.6)
 
-Bank source: [Z064](network-automation-z.md#z064) · [original rationale](network-automation-z-key.md#z064--a-16)
+Bank source: [Z064](study-network-automation.md#z064) · [original rationale](study-network-automation.md#z064)
 
-Source: [A085](network-automation-c.md).
+Source: [A085](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** The cookie identifies the authenticated session. It is not the separate token value.
 - **B. Incorrect.** The session establishes the context for obtaining and later using the token. An unauthenticated token request cannot supply the matching value.
@@ -411,9 +411,9 @@ Official references
 
 ## M01-027 — C (4.2)
 
-Bank source: [X005](ai-automation-exhibits.md#x005) · [original rationale](ai-automation-exhibits-key.md#x005--d-42)
+Bank source: [X005](study-ai-automation.md#x005) · [original rationale](study-ai-automation.md#x005)
 
-Source: [A261](ai-automation-a.md).
+Source: [A261](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Disclosure is possible through read actions. User scope constrains those actions.
 - **B. Incorrect.** Masking one field after unauthorized retrieval leaves the caller's site constraint unenforced and can disclose other fields.
@@ -427,9 +427,9 @@ Official references
 
 ## M01-028 — B (3.3)
 
-Bank source: [O029](operations-z.md#o029) · [original rationale](operations-z-key.md#o029--d-33)
+Bank source: [O029](study-operations.md#o029) · [original rationale](study-operations.md#o029)
 
-Source: [A204](operations-a.md).
+Source: [A204](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The connection was established.
 - **B. Correct.** The trace isolates the observed failure to certificate verification; application status is still unknown.
@@ -442,9 +442,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-029 — D (1.2)
 
-Bank source: [Z071](network-automation-z.md#z071) · [original rationale](network-automation-z-key.md#z071--a-12)
+Bank source: [Z071](study-network-automation.md#z071) · [original rationale](study-network-automation.md#z071)
 
-Source: [A069](network-automation-c.md).
+Source: [A069](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** `ignore_changes` affects which differences drive updates. It cannot make a computed-only argument writable.
 - **B. Incorrect.** Removing the description forfeits the requested intent and leaves the invalid argument in place.
@@ -459,9 +459,9 @@ Official references
 
 ## M01-030 — B (2.1.a)
 
-Bank source: [Z117](network-automation-z.md#z117) · [original rationale](network-automation-z-key.md#z117--c-21a)
+Bank source: [Z117](study-infrastructure-as-code.md#z117) · [original rationale](study-infrastructure-as-code.md#z117)
 
-Source: [A152](infrastructure-as-code-c.md).
+Source: [A152](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** S is an ordinary single-parent commit.
 - **B. Correct.** The histories diverge from B; an ordinary merge compares changes since their common ancestor, so earlier edits can be revisited.
@@ -474,7 +474,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-031 — B (4.4)
 
-Bank source: [X060](ai-automation-exhibits.md#x060) · [original rationale](ai-automation-exhibits-key.md#x060--d-44)
+Bank source: [X060](study-ai-automation.md#x060) · [original rationale](study-ai-automation.md#x060)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -489,9 +489,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-032 — C (4.5)
 
-Bank source: [X023](ai-automation-exhibits.md#x023) · [original rationale](ai-automation-exhibits-key.md#x023--c-45)
+Bank source: [X023](study-ai-automation.md#x023) · [original rationale](study-ai-automation.md#x023)
 
-Source: [A291](ai-automation-b.md).
+Source: [A291](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Name-only matching ignores the second call's incorrect target.
 - **B. Incorrect.** The metric grades tool selection and arguments, not final prose.
@@ -504,9 +504,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-033 — B (2.5)
 
-Bank source: [Z085](network-automation-z.md#z085) · [original rationale](network-automation-z-key.md#z085--d-25)
+Bank source: [Z085](study-infrastructure-as-code.md#z085) · [original rationale](study-infrastructure-as-code.md#z085)
 
-Source: [A140](infrastructure-as-code-b.md).
+Source: [A140](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** The same bind mount still obscures the rebuilt directory.
 - **B. Correct.** Moving the mount preserves the image directory and exposes the separate host override directory.
@@ -519,7 +519,7 @@ Exhibit is illustrative; author-reviewed, independent and runtime validation pen
 
 ## M01-034 — B (3.1)
 
-Bank source: [O051](operations-z.md#o051) · [original rationale](operations-z-key.md#o051--a-31)
+Bank source: [O051](study-operations.md#o051) · [original rationale](study-operations.md#o051)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -534,9 +534,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-035 — B (3.1)
 
-Bank source: [O001](operations-z.md#o001) · [original rationale](operations-z-key.md#o001--c-31)
+Bank source: [O001](study-operations.md#o001) · [original rationale](study-operations.md#o001)
 
-Source: [A184](operations-a.md).
+Source: [A184](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The encoding establishes a representation the device supports. Sample-interval and path support are separate requirements.
 - **B. Correct.** A real update identifies the tested interface and counter and shows the requested subscription was accepted. Separately measure timing if the application also has a delivery-cadence requirement.
@@ -550,9 +550,9 @@ Official references
 
 ## M01-036 — D, E (1.6)
 
-Bank source: [Z066](network-automation-z.md#z066) · [original rationale](network-automation-z-key.md#z066--a-c-16)
+Bank source: [Z066](study-network-automation.md#z066) · [original rationale](study-network-automation.md#z066)
 
-Source: [A087](network-automation-c.md).
+Source: [A087](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** The caller’s deadline bounds observation time. Work can continue after it expires and must be reconciled before any retry.
 - **B. Incorrect.** The HTTP response does not report completed processing. The exhibit explicitly reports a queued task.
@@ -567,9 +567,9 @@ Official references
 
 ## M01-037 — D (2.1.d)
 
-Bank source: [Z100](network-automation-z.md#z100) · [original rationale](network-automation-z-key.md#z100--c-21d)
+Bank source: [Z100](study-infrastructure-as-code.md#z100) · [original rationale](study-infrastructure-as-code.md#z100)
 
-Source: [A098](infrastructure-as-code-a.md).
+Source: [A098](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Path reset changes the index, not the working tree.
 - **B. Incorrect.** Explicit HEAD restores both index and working tree to the committed version.
@@ -582,9 +582,9 @@ Exhibit is illustrative; author-reviewed, independent and runtime validation pen
 
 ## M01-038 — A (1.4)
 
-Bank source: [Z120](network-automation-z.md#z120) · [original rationale](network-automation-z-key.md#z120--d-14)
+Bank source: [Z120](study-network-automation.md#z120) · [original rationale](study-network-automation.md#z120)
 
-Source: [A049](network-automation-b.md).
+Source: [A049](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Correct.** The sort compares numeric values but returns the original string keys: 5, 20, 100.
 - **B. Incorrect.** Sorting rule text loses the sequence keys.
@@ -597,7 +597,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-039 — B, C (1.4, 3.3)
 
-Bank source: [Z019](network-automation-z.md#z019) · [original rationale](network-automation-z-key.md#z019--c-d-14-33)
+Bank source: [Z019](study-network-automation.md#z019) · [original rationale](study-network-automation.md#z019)
 
 - **A. Incorrect.** The global observed union contains both IDs.
 - **B. Correct.** The global aggregation discards router identity.
@@ -609,9 +609,9 @@ Reference: https://docs.python.org/3.12/library/stdtypes.html#set-types-set-froz
 
 ## M01-040 — B (2.7)
 
-Bank source: [Z096](network-automation-z.md#z096) · [original rationale](network-automation-z-key.md#z096--d-27)
+Bank source: [Z096](study-infrastructure-as-code.md#z096) · [original rationale](study-infrastructure-as-code.md#z096)
 
-Source: [A150](infrastructure-as-code-b.md).
+Source: [A150](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Changes the data model without authorization.
 - **B. Correct.** YAML mapping keys must be unique; reject ambiguity before conversion.
@@ -622,9 +622,9 @@ Official references: https://yaml.org/spec/1.2.2/#mapping
 
 ## M01-041 — D (4.4)
 
-Bank source: [X040](ai-automation-exhibits.md#x040) · [original rationale](ai-automation-exhibits-key.md#x040--b-44)
+Bank source: [X040](study-ai-automation.md#x040) · [original rationale](study-ai-automation.md#x040)
 
-Source: [A287](ai-automation-b.md).
+Source: [A287](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Timeout and unavailable readback do not prove change.
 - **B. Incorrect.** Writes are not approved and success is unverified.
@@ -637,7 +637,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-042 — D (1.6)
 
-Bank source: [Z014](network-automation-z.md#z014) · [original rationale](network-automation-z-key.md#z014--a-16)
+Bank source: [Z014](study-network-automation.md#z014) · [original rationale](study-network-automation.md#z014)
 
 - **A. Incorrect.** discards URL validation and mishandles null.
 - **B. Incorrect.** contradicts the permitted empty intermediate page.
@@ -648,9 +648,9 @@ Reference: https://requests.readthedocs.io/en/latest/user/quickstart/#json-respo
 
 ## M01-043 — A (1.2)
 
-Bank source: [Z070](network-automation-z.md#z070) · [original rationale](network-automation-z-key.md#z070--d-12)
+Bank source: [Z070](study-network-automation.md#z070) · [original rationale](study-network-automation.md#z070)
 
-Source: [A068](network-automation-c.md).
+Source: [A068](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** Compare the resource bindings and live controller state on both devices. If a remote attachment exists without a binding, adopt it only by the documented provider procedure. Review a fresh plan for the remaining work, then verify each interface after applying.
 - **B. Incorrect.** br01's outcome supplies no evidence about br02. A timeout can leave the second outcome uncertain.
@@ -665,9 +665,9 @@ Official references
 
 ## M01-044 — D (3.2)
 
-Bank source: [O043](operations-z.md#o043) · [original rationale](operations-z-key.md#o043--d-32)
+Bank source: [O043](study-operations.md#o043) · [original rationale](study-operations.md#o043)
 
-Source: [A193](operations-a.md).
+Source: [A193](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Includes the successful deployment.
 - **B. Incorrect.** Includes device 18 and relies on message wording.
@@ -680,9 +680,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-045 — D (2.1.c)
 
-Bank source: [Z051](network-automation-z.md#z051) · [original rationale](network-automation-z-key.md#z051--a-21c)
+Bank source: [Z051](study-infrastructure-as-code.md#z051) · [original rationale](study-infrastructure-as-code.md#z051)
 
-Source: [A096](infrastructure-as-code-a.md).
+Source: [A096](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Hard reset discards the tracked differences from index and working tree.
 - **B. Incorrect.** Mixed reset also resets the index, leaving the changes unstaged.
@@ -695,9 +695,9 @@ Exhibit is illustrative; runtime validation pending.
 
 ## M01-046 — C (1.4)
 
-Bank source: [Z075](network-automation-z.md#z075) · [original rationale](network-automation-z-key.md#z075--d-14)
+Bank source: [Z075](study-network-automation.md#z075) · [original rationale](study-network-automation.md#z075)
 
-Source: [A077](network-automation-c.md).
+Source: [A077](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** `int(1500.9)` truncates the float to 1500. Converting before validation falsely marks edge03 compliant.
 - **B. Incorrect.** The string comparison handles the first pair but treats the malformed numeric type as drift instead of rejecting it.
@@ -712,9 +712,9 @@ Official references
 
 ## M01-047 — D (3.4)
 
-Bank source: [Z037](network-automation-z.md#z037) · [original rationale](network-automation-z-key.md#z037--a-34)
+Bank source: [Z037](study-operations.md#z037) · [original rationale](study-operations.md#z037)
 
-Source: [A220](operations-b.md).
+Source: [A220](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** Both sides contain two entries after the allowed withdrawal is accounted for. Equal cardinality masks the substitution of one route for another.
 - **B. Incorrect.** The symmetric difference contains both additions and removals. Comparing it to the withdrawal list rejects permitted new prefixes and treats listed withdrawals as mandatory.
@@ -727,7 +727,7 @@ Official references
 
 ## M01-048 — A, D (2.5)
 
-Bank source: [I031](infrastructure-as-code-exhibits.md#i031) · [original rationale](infrastructure-as-code-exhibits-key.md#i031--a-d-25)
+Bank source: [I031](study-infrastructure-as-code.md#i031) · [original rationale](study-infrastructure-as-code.md#i031)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -742,9 +742,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-049 — D (4.3)
 
-Bank source: [X032](ai-automation-exhibits.md#x032) · [original rationale](ai-automation-exhibits-key.md#x032--b-43)
+Bank source: [X032](study-ai-automation.md#x032) · [original rationale](study-ai-automation.md#x032)
 
-Source: [A276](ai-automation-b.md).
+Source: [A276](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Input shape validation does not establish authority.
 - **B. Incorrect.** Renaming cannot alter operation behavior.
@@ -757,9 +757,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-050 — A (2.6)
 
-Bank source: [I016](infrastructure-as-code-exhibits.md#i016) · [original rationale](infrastructure-as-code-exhibits-key.md#i016--b-26)
+Bank source: [I016](study-infrastructure-as-code.md#i016) · [original rationale](study-infrastructure-as-code.md#i016)
 
-Source: [A116](infrastructure-as-code-a.md).
+Source: [A116](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Correct.** This preserves both inputs for a reviewer to determine what happened and choose the appropriate remediation.
 - **B. Incorrect.** NetBox supplies the intended value, but changing the device requires separate review. The discovery job has read-only authority.
@@ -773,7 +773,7 @@ Official references
 
 ## M01-051 — D (1.3)
 
-Bank source: [Z148](network-automation-z.md#z148) · [original rationale](network-automation-z-key.md#z148--d-13)
+Bank source: [Z148](study-network-automation.md#z148) · [original rationale](study-network-automation.md#z148)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -788,7 +788,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-052 — D (4.3)
 
-Bank source: [X052](ai-automation-exhibits.md#x052) · [original rationale](ai-automation-exhibits-key.md#x052--d-43)
+Bank source: [X052](study-ai-automation.md#x052) · [original rationale](study-ai-automation.md#x052)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -803,9 +803,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-053 — C (1.3)
 
-Bank source: [Z135](network-automation-z.md#z135) · [original rationale](network-automation-z-key.md#z135--a-13)
+Bank source: [Z135](study-network-automation.md#z135) · [original rationale](study-network-automation.md#z135)
 
-Source: [A045](network-automation-b.md).
+Source: [A045](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** A list entry representation must include its key.
 - **B. Incorrect.** A different media type does not repair the mismatch.
@@ -818,9 +818,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-054 — C (3.3)
 
-Bank source: [O009](operations-z.md#o009) · [original rationale](operations-z-key.md#o009--d-33)
+Bank source: [O009](study-operations.md#o009) · [original rationale](study-operations.md#o009)
 
-Source: [A207](operations-a.md).
+Source: [A207](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The trace shows the parser never began. The failure is in CLI collection.
 - **B. Incorrect.** The session is paused for input at the pager. Waiting longer does not collect the rest of the command output.
@@ -833,9 +833,9 @@ Official references
 
 ## M01-055 — B (2.6)
 
-Bank source: [Z116](network-automation-z.md#z116) · [original rationale](network-automation-z-key.md#z116--b-26)
+Bank source: [Z116](study-infrastructure-as-code.md#z116) · [original rationale](study-infrastructure-as-code.md#z116)
 
-Source: [A174](infrastructure-as-code-c.md).
+Source: [A174](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Source-of-truth authority is not equivalent to deployment approval.
 - **B. Correct.** The digest mismatch shows the relevant intent changed; reapproval restores the required link between intent and authorization.
@@ -848,7 +848,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-056 — A (2.2)
 
-Bank source: [I029](infrastructure-as-code-exhibits.md#i029) · [original rationale](infrastructure-as-code-exhibits-key.md#i029--b-22)
+Bank source: [I029](study-infrastructure-as-code.md#i029) · [original rationale](study-infrastructure-as-code.md#i029)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -863,9 +863,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-057 — A (4.3)
 
-Bank source: [X009](ai-automation-exhibits.md#x009) · [original rationale](ai-automation-exhibits-key.md#x009--d-43)
+Bank source: [X009](study-ai-automation.md#x009) · [original rationale](study-ai-automation.md#x009)
 
-Source: [A274](ai-automation-b.md).
+Source: [A274](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** The decorator publishes the function as a tool. FastMCP derives the tool's argument schema from the typed Python signature.
 - **B. Incorrect.** A resource URI exposes context through resources/read, which would not meet the requirement for a discoverable callable taking a site parameter.
@@ -879,9 +879,9 @@ Official references
 
 ## M01-058 — D (3.6)
 
-Bank source: [O017](operations-z.md#o017) · [original rationale](operations-z-key.md#o017--c-36)
+Bank source: [O017](study-operations.md#o017) · [original rationale](study-operations.md#o017)
 
-Source: [A234](operations-b.md).
+Source: [A234](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** A shorter token lifetime limits the time available for use. It does not restrict the permitted operations while the token is valid.
 - **B. Incorrect.** Changing scope names does not remove write authority if the API still accepts the scope on PATCH.
@@ -895,9 +895,9 @@ Official references
 
 ## M01-059 — C (2.7)
 
-Bank source: [Z092](network-automation-z.md#z092) · [original rationale](network-automation-z-key.md#z092--b-27)
+Bank source: [Z092](study-infrastructure-as-code.md#z092) · [original rationale](study-infrastructure-as-code.md#z092)
 
-Source: [A179](infrastructure-as-code-c.md).
+Source: [A179](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Neither case is selected, violating the mandatory choice.
 - **B. Incorrect.** The fixed case is valid but does not satisfy DHCP intent.
@@ -912,9 +912,9 @@ Exhibit is illustrative; author-reviewed, independent and runtime validation pen
 
 ## M01-060 — C (1.5)
 
-Bank source: [Z144](network-automation-z.md#z144) · [original rationale](network-automation-z-key.md#z144--d-15)
+Bank source: [Z144](study-network-automation.md#z144) · [original rationale](study-network-automation.md#z144)
 
-Source: [A081](network-automation-c.md).
+Source: [A081](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Read-only detection is already permitted.
 - **B. Incorrect.** Untrusted event data cannot grant authorization.
@@ -927,7 +927,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-061 — A, D (1.4, 3.3)
 
-Bank source: [Z022](network-automation-z.md#z022) · [original rationale](network-automation-z-key.md#z022--b-d-14-33)
+Bank source: [Z022](study-network-automation.md#z022) · [original rationale](study-network-automation.md#z022)
 
 - **A. Correct.** The outer copy retains references to the same rule dictionaries; editing the first dictionary changes the baseline's first rule.
 - **B. Incorrect.** Sorting changes order, not object identity. The illustrative defect compromises rollback evidence even before any device call.
@@ -939,9 +939,9 @@ Reference: https://docs.python.org/3.12/library/stdtypes.html#mutable-sequence-t
 
 ## M01-062 — B (2.2)
 
-Bank source: [I006](infrastructure-as-code-exhibits.md#i006) · [original rationale](infrastructure-as-code-exhibits-key.md#i006--c-22)
+Bank source: [I006](study-infrastructure-as-code.md#i006) · [original rationale](study-infrastructure-as-code.md#i006)
 
-Source: [A128](infrastructure-as-code-b.md).
+Source: [A128](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Runner tags select eligible executors for jobs that already exist. They do not select Git refs.
 - **B. Correct.** `CI_COMMIT_BRANCH` is present in branch pipelines, while `CI_COMMIT_TAG` is present for the tag pipeline. The two workflow rules admit both.
@@ -955,7 +955,7 @@ Official references
 
 ## M01-063 — D (4.3)
 
-Bank source: [X051](ai-automation-exhibits.md#x051) · [original rationale](ai-automation-exhibits-key.md#x051--a-43)
+Bank source: [X051](study-ai-automation.md#x051) · [original rationale](study-ai-automation.md#x051)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -970,9 +970,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-064 — C (3.2)
 
-Bank source: [O005](operations-z.md#o005) · [original rationale](operations-z-key.md#o005--b-32)
+Bank source: [O005](study-operations.md#o005) · [original rationale](study-operations.md#o005)
 
-Source: [A198](operations-a.md).
+Source: [A198](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The overlap makes device identity insufficient to disambiguate the changes.
 - **B. Incorrect.** An HTTP status is the outcome of a request and is reusable across changes. It has no deployment identity.
@@ -986,9 +986,9 @@ Official references
 
 ## M01-065 — B (1.3)
 
-Bank source: [Z027](network-automation-z.md#z027) · [original rationale](network-automation-z-key.md#z027--a-13)
+Bank source: [Z027](study-network-automation.md#z027) · [original rationale](study-network-automation.md#z027)
 
-Source: [A072](network-automation-c.md).
+Source: [A072](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** There is no conditional request header in this exchange. The existing key triggers a creation conflict.
 - **B. Correct.** POST on the parent creates a child. A collision with an existing data resource yields 409 and `data-exists`; the client can retrieve that entry and decide whether a separate update is needed.
@@ -1002,9 +1002,9 @@ Official references
 
 ## M01-066 — C, D (2.6)
 
-Bank source: [Z125](network-automation-z.md#z125) · [original rationale](network-automation-z-key.md#z125--b-c-26)
+Bank source: [Z125](study-infrastructure-as-code.md#z125) · [original rationale](study-infrastructure-as-code.md#z125)
 
-Source: [A117](infrastructure-as-code-a.md).
+Source: [A117](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Count describes the matching collection, not this page's contents.
 - **B. Incorrect.** Null previous indicates no preceding page.
@@ -1018,7 +1018,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-067 — D (2.1.b)
 
-Bank source: [I028](infrastructure-as-code-exhibits.md#i028) · [original rationale](infrastructure-as-code-exhibits-key.md#i028--a-21b)
+Bank source: [I028](study-infrastructure-as-code.md#i028) · [original rationale](study-infrastructure-as-code.md#i028)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -1033,9 +1033,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-068 — D (4.2)
 
-Bank source: [X027](ai-automation-exhibits.md#x027) · [original rationale](ai-automation-exhibits-key.md#x027--a-42)
+Bank source: [X027](study-ai-automation.md#x027) · [original rationale](study-ai-automation.md#x027)
 
-Source: [A257](ai-automation-a.md).
+Source: [A257](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Partial redaction cannot replace classification and destination policy.
 - **B. Incorrect.** Reading and disclosure have different authorization boundaries.
@@ -1048,7 +1048,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-069 — A, E (1.1, 3.3)
 
-Bank source: [Z021](network-automation-z.md#z021) · [original rationale](network-automation-z-key.md#z021--a-d-11-33)
+Bank source: [Z021](study-network-automation.md#z021) · [original rationale](study-network-automation.md#z021)
 
 - **A. Correct.** A successful rescue recovers the failed block for play execution; the following success task can run even though the postcheck failed.
 - **B. Incorrect.** changed_when affects change reporting, not failure propagation. This scenario assumes ordinary task failure, not an unreachable host or invalid task definition; those do not trigger rescue in the same way.
@@ -1060,9 +1060,9 @@ Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_b
 
 ## M01-070 — D (3.1)
 
-Bank source: [O024](operations-z.md#o024) · [original rationale](operations-z-key.md#o024--c-31)
+Bank source: [O024](study-operations.md#o024) · [original rationale](study-operations.md#o024)
 
-Source: [A186](operations-a.md).
+Source: [A186](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The previous interval does not establish the new rate.
 - **B. Incorrect.** Using arrival 3 as the baseline would revisit a finalized interval and actually yield about 133.3 octets/s.
@@ -1075,9 +1075,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-071 — A (1.6)
 
-Bank source: [Z054](network-automation-z.md#z054) · [original rationale](network-automation-z-key.md#z054--d-16)
+Bank source: [Z054](study-network-automation.md#z054) · [original rationale](study-network-automation.md#z054)
 
-Source: [A026](network-automation-a.md).
+Source: [A026](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Correct.** The earliest retry time is 27 + 12 = 39. One retry fits the attempt limit and must finish by t=45.
 - **B. Incorrect.** The wait honors the server’s delay. An unbounded final attempt breaches the caller’s deadline.
@@ -1091,7 +1091,7 @@ Official references
 
 ## M01-072 — C (2.7)
 
-Bank source: [I034](infrastructure-as-code-exhibits.md#i034) · [original rationale](infrastructure-as-code-exhibits-key.md#i034--d-27)
+Bank source: [I034](study-infrastructure-as-code.md#i034) · [original rationale](study-infrastructure-as-code.md#i034)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -1106,9 +1106,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-073 — A, D (2.3.d)
 
-Bank source: [I010](infrastructure-as-code-exhibits.md#i010) · [original rationale](infrastructure-as-code-exhibits-key.md#i010--b-d-23d)
+Bank source: [I010](study-infrastructure-as-code.md#i010) · [original rationale](study-infrastructure-as-code.md#i010)
 
-Source: [A108](infrastructure-as-code-a.md).
+Source: [A108](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Correct.** The artifact upload runs for successful and failing exits under this setting. The failed neighbor evidence remains available for recovery.
 - **B. Incorrect.** This makes promotion eligible after failed earlier stages, which violates the canary rule.
@@ -1123,7 +1123,7 @@ Official references
 
 ## M01-074 — B (4.3)
 
-Bank source: [X050](ai-automation-exhibits.md#x050) · [original rationale](ai-automation-exhibits-key.md#x050--c-43)
+Bank source: [X050](study-ai-automation.md#x050) · [original rationale](study-ai-automation.md#x050)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -1138,9 +1138,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-075 — A (3.3)
 
-Bank source: [O008](operations-z.md#o008) · [original rationale](operations-z-key.md#o008--b-33)
+Bank source: [O008](study-operations.md#o008) · [original rationale](study-operations.md#o008)
 
-Source: [A202](operations-a.md).
+Source: [A202](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** The high-water mark and tail drops support egress queue pressure. Finer-grained per-class evidence tests burst timing and separates possible causes without changing policy.
 - **B. Incorrect.** A five-minute mean hides bursts. Slower polling would further obscure their timing.
@@ -1153,9 +1153,9 @@ Official references
 
 ## M01-076 — D (4.1)
 
-Bank source: [X038](ai-automation-exhibits.md#x038) · [original rationale](ai-automation-exhibits-key.md#x038--a-41)
+Bank source: [X038](study-ai-automation.md#x038) · [original rationale](study-ai-automation.md#x038)
 
-Source: [A251](ai-automation-a.md).
+Source: [A251](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Case differs at the byte level.
 - **B. Incorrect.** Differs from the required output.
@@ -1168,7 +1168,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-077 — C (1.2)
 
-Bank source: [Z025](network-automation-z.md#z025) · [original rationale](network-automation-z-key.md#z025--b-12)
+Bank source: [Z025](study-network-automation.md#z025) · [original rationale](study-network-automation.md#z025)
 
 - **A. Incorrect.** Creation ordering does not eliminate the destruction and creation caused by changed instance addresses.
 - **B. Incorrect.** Ignoring an input attribute does not preserve an instance whose for_each key has disappeared. The built-in resource demonstrates address identity without contacting network equipment; provider-specific replacement behavior is outside this exhibit.
@@ -1179,9 +1179,9 @@ Reference: https://developer.hashicorp.com/terraform/language/modules/develop/re
 
 ## M01-078 — D (3.4)
 
-Bank source: [O046](operations-z.md#o046) · [original rationale](operations-z-key.md#o046--a-34)
+Bank source: [O046](study-operations.md#o046) · [original rationale](study-operations.md#o046)
 
-Source: [A216](operations-b.md).
+Source: [A216](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** A result call terminates the current section; it does not guarantee cleanup.
 - **B. Incorrect.** A failed testcase can bypass the successful final path.
@@ -1194,7 +1194,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-079 — B (1.1)
 
-Bank source: [Z003](network-automation-z.md#z003) · [original rationale](network-automation-z-key.md#z003--a-11)
+Bank source: [Z003](study-network-automation.md#z003) · [original rationale](study-network-automation.md#z003)
 
 - **A. Incorrect.** The candidate line changes the description. The postcheck still shows `shutdown`.
 - **B. Correct.** The configured description matches the task. The independent check shows the interface is administratively down, so the intended forwarding outcome remains unmet.
@@ -1207,7 +1207,7 @@ Official reference
 
 ## M01-080 — C (2.1.c)
 
-Bank source: [I027](infrastructure-as-code-exhibits.md#i027) · [original rationale](infrastructure-as-code-exhibits-key.md#i027--d-21c)
+Bank source: [I027](study-infrastructure-as-code.md#i027) · [original rationale](study-infrastructure-as-code.md#i027)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -1222,9 +1222,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-081 — A, E (2.3.c)
 
-Bank source: [Z034](network-automation-z.md#z034) · [original rationale](network-automation-z-key.md#z034--a-c-23c)
+Bank source: [Z034](study-infrastructure-as-code.md#z034) · [original rationale](study-infrastructure-as-code.md#z034)
 
-Source: [A133](infrastructure-as-code-b.md).
+Source: [A133](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** GitLab queues jobs with the same resource-group key across pipelines in the project. The expanded device ID allows different devices to use separate groups.
 - **B. Incorrect.** Another deployment can change the pre-state between an earlier check and the deploy job acquiring the group.
@@ -1239,9 +1239,9 @@ Official references
 
 ## M01-082 — C (1.6)
 
-Bank source: [Z059](network-automation-z.md#z059) · [original rationale](network-automation-z-key.md#z059--c-16)
+Bank source: [Z059](study-network-automation.md#z059) · [original rationale](study-network-automation.md#z059)
 
-Source: [A057](network-automation-b.md).
+Source: [A057](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** The decoder’s expected audience must come from local policy. Reading it from the token makes the audience check meaningless.
 - **B. Incorrect.** Merely requiring `aud` establishes presence. Disabling audience verification allows a token intended for weekly reporting.
@@ -1255,9 +1255,9 @@ Official references
 
 ## M01-083 — C (2.1.b)
 
-Bank source: [Z089](network-automation-z.md#z089) · [original rationale](network-automation-z-key.md#z089--a-21b)
+Bank source: [Z089](study-infrastructure-as-code.md#z089) · [original rationale](study-infrastructure-as-code.md#z089)
 
-Source: [A153](infrastructure-as-code-c.md).
+Source: [A153](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** This applies changes without creating the required commit.
 - **B. Incorrect.** This integrates branch history, potentially including unrelated changes.
@@ -1270,7 +1270,7 @@ Exhibit is illustrative; author-reviewed, independent and runtime validation pen
 
 ## M01-084 — B (2.2)
 
-Bank source: [Z132](network-automation-z.md#z132) · [original rationale](network-automation-z-key.md#z132--d-22)
+Bank source: [Z132](study-infrastructure-as-code.md#z132) · [original rationale](study-infrastructure-as-code.md#z132)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -1285,9 +1285,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-085 — A, C (3.6)
 
-Bank source: [O016](operations-z.md#o016) · [original rationale](operations-z-key.md#o016--a-c-36)
+Bank source: [O016](study-operations.md#o016) · [original rationale](study-operations.md#o016)
 
-Source: [A233](operations-b.md).
+Source: [A233](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** Requests distinguishes the connect timeout from the wait for response bytes. The bounded read loop must complete before parsing. A read timeout bounds inactivity rather than aggregate transfer duration.
 - **B. Incorrect.** Compression can change byte size substantially. A small wire payload can exceed the decoded budget.
@@ -1302,9 +1302,9 @@ Official references
 
 ## M01-086 — B (1.6)
 
-Bank source: [Z145](network-automation-z.md#z145) · [original rationale](network-automation-z-key.md#z145--a-16)
+Bank source: [Z145](study-network-automation.md#z145) · [original rationale](study-network-automation.md#z145)
 
-Source: [A088](network-automation-c.md).
+Source: [A088](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Matching hostname does not provide TLS.
 - **B. Correct.** The scheme is part of the security boundary.
@@ -1317,9 +1317,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-087 — D (4.1)
 
-Bank source: [X036](ai-automation-exhibits.md#x036) · [original rationale](ai-automation-exhibits-key.md#x036--b-41)
+Bank source: [X036](study-ai-automation.md#x036) · [original rationale](study-ai-automation.md#x036)
 
-Source: [A247](ai-automation-a.md).
+Source: [A247](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Missing schema and fixture.
 - **B. Incorrect.** Restricted and lacks implementation.
@@ -1332,9 +1332,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-088 — A, D (3.1)
 
-Bank source: [O002](operations-z.md#o002) · [original rationale](operations-z-key.md#o002--a-d-31)
+Bank source: [O002](study-operations.md#o002) · [original rationale](study-operations.md#o002)
 
-Source: [A182](operations-a.md).
+Source: [A182](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** The known restart makes the cross-lifetime difference invalid. Retaining poll 3 gives the new lifetime a valid first sample.
 - **B. Incorrect.** The readings in a single new lifetime may be differenced without waiting for the cumulative total to exceed the old value.
@@ -1348,9 +1348,9 @@ Official references
 
 ## M01-089 — A (4.4)
 
-Bank source: [X021](ai-automation-exhibits.md#x021) · [original rationale](ai-automation-exhibits-key.md#x021--a-44)
+Bank source: [X021](study-ai-automation.md#x021) · [original rationale](study-ai-automation.md#x021)
 
-Source: [A279](ai-automation-b.md).
+Source: [A279](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** The first operation may have committed before its response was lost; readback reduces duplicate-write risk.
 - **B. Incorrect.** Transmission does not establish a successful change.
@@ -1363,9 +1363,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-090 — A (1.4)
 
-Bank source: [Z142](network-automation-z.md#z142) · [original rationale](network-automation-z-key.md#z142--b-14)
+Bank source: [Z142](study-network-automation.md#z142) · [original rationale](study-network-automation.md#z142)
 
-Source: [A078](network-automation-c.md).
+Source: [A078](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** The worker exception is re-raised by result(); cancellation is checked separately.
 - **B. Incorrect.** The identities are not exchanged.
@@ -1378,9 +1378,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-091 — B (3.5)
 
-Bank source: [O048](operations-z.md#o048) · [original rationale](operations-z-key.md#o048--b-35)
+Bank source: [O048](study-operations.md#o048) · [original rationale](study-operations.md#o048)
 
-Source: [A223](operations-b.md).
+Source: [A223](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** The new URL identity would not match the stated certificate.
 - **B. Correct.** A CA bundle enables chain validation, while the matching hostname supports identity validation.
@@ -1393,9 +1393,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-092 — D (2.1.a)
 
-Bank source: [Z108](network-automation-z.md#z108) · [original rationale](network-automation-z-key.md#z108--b-21a)
+Bank source: [Z108](study-infrastructure-as-code.md#z108) · [original rationale](study-infrastructure-as-code.md#z108)
 
-Source: [A093](infrastructure-as-code-a.md).
+Source: [A093](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Leaves the index and working tree untouched, including the conflict.
 - **B. Incorrect.** Continues the merge rather than abandoning it.
@@ -1408,9 +1408,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-093 — A (4.1)
 
-Bank source: [X025](ai-automation-exhibits.md#x025) · [original rationale](ai-automation-exhibits-key.md#x025--c-41)
+Bank source: [X025](study-ai-automation.md#x025) · [original rationale](study-ai-automation.md#x025)
 
-Source: [A248](ai-automation-a.md).
+Source: [A248](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Correct.** Matching versioned evidence and independent validation address the compatibility requirement.
 - **B. Incorrect.** Unsupported fields can cause rejection.
@@ -1423,9 +1423,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-094 — B (2.3.b)
 
-Bank source: [Z114](network-automation-z.md#z114) · [original rationale](network-automation-z-key.md#z114--d-23b)
+Bank source: [Z114](study-infrastructure-as-code.md#z114) · [original rationale](study-infrastructure-as-code.md#z114)
 
-Source: [A162](infrastructure-as-code-c.md).
+Source: [A162](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** The candidate can sever the same path needed for recovery.
 - **B. Correct.** It identifies the explicit lockout and requires a validated alternative before change.
@@ -1438,7 +1438,7 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-095 — D (4.5)
 
-Bank source: [X058](ai-automation-exhibits.md#x058) · [original rationale](ai-automation-exhibits-key.md#x058--b-45)
+Bank source: [X058](study-ai-automation.md#x058) · [original rationale](study-ai-automation.md#x058)
 
 Source: Original scenario; not a legacy conversion.
 
@@ -1453,9 +1453,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-096 — A (1.2)
 
-Bank source: [Z140](network-automation-z.md#z140) · [original rationale](network-automation-z-key.md#z140--d-12)
+Bank source: [Z140](study-network-automation.md#z140) · [original rationale](study-network-automation.md#z140)
 
-Source: [A067](network-automation-c.md).
+Source: [A067](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** Terraform recognizes the refactoring and can avoid address-driven destruction and recreation.
 - **B. Incorrect.** The declaration changes an address, not the remote arguments.
@@ -1468,9 +1468,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-097 — B (3.4)
 
-Bank source: [O037](operations-z.md#o037) · [original rationale](operations-z-key.md#o037--a-34)
+Bank source: [O037](study-operations.md#o037) · [original rationale](study-operations.md#o037)
 
-Source: [A214](operations-b.md).
+Source: [A214](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** Identity alone misses the state regression.
 - **B. Correct.** The required fields are preserved and state differs.
@@ -1483,9 +1483,9 @@ Illustrative exhibit; author-reviewed, independent and runtime validation pendin
 
 ## M01-098 — D (2.5)
 
-Bank source: [Z086](network-automation-z.md#z086) · [original rationale](network-automation-z-key.md#z086--a-25)
+Bank source: [Z086](study-infrastructure-as-code.md#z086) · [original rationale](study-infrastructure-as-code.md#z086)
 
-Source: [A141](infrastructure-as-code-b.md).
+Source: [A141](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** The shell exits immediately.
 - **B. Incorrect.** The shell lifetime is bounded by sleep rather than the collector.
@@ -1498,7 +1498,7 @@ Exhibit is illustrative; author-reviewed, independent and runtime validation pen
 
 ## M01-099 — C (1.1)
 
-Bank source: [Z005](network-automation-z.md#z005) · [original rationale](network-automation-z-key.md#z005--c-11)
+Bank source: [Z005](study-network-automation.md#z005) · [original rationale](study-network-automation.md#z005)
 
 - **A. Incorrect.** delegate_facts changes fact ownership, not batching.
 - **B. Incorrect.** throttle limits concurrency, not invocation count.
@@ -1509,9 +1509,9 @@ Reference: https://docs.ansible.com/ansible/core/2.19/playbook_guide/playbooks_s
 
 ## M01-100 — A (1.1)
 
-Bank source: [Z028](network-automation-z.md#z028) · [original rationale](network-automation-z-key.md#z028--d-11)
+Bank source: [Z028](study-network-automation.md#z028) · [original rationale](study-network-automation.md#z028)
 
-Source: [A063](network-automation-c.md).
+Source: [A063](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** Matching the canonical running-config text in the correct parent gives the module an existing line to match on the second run.
 - **B. Incorrect.** Disabling comparison allows the task to send commands even when the same configuration already exists.

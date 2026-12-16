@@ -1252,7 +1252,7 @@ D. `/restconf/data/site-ports:ports/subinterface=Ethernet1%2F1%2C210`
 
 **Answer: C** · Objectives 1.3
 
-Source: [A073](network-automation-c.md).
+Source: [A073](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** The URI orders the key values by the YANG `key` statement. Putting the port second also puts a nonnumeric string in the `uint16` slot.
 - **B. Incorrect.** The literal slash splits the request into path segments inside what should be one list instance identifier.
@@ -1292,7 +1292,7 @@ D. `412 Precondition Failed` with an ETag mismatch
 
 **Answer: A** · Objectives 1.3
 
-Source: [A072](network-automation-c.md).
+Source: [A072](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** POST on the parent creates a child. A collision with an existing data resource yields 409 and `data-exists`; the client can retrieve that entry and decide whether a separate update is needed.
 - **B. Incorrect.** Creation via POST does not merge into an existing child. A scoped update uses a separate request.
@@ -1339,7 +1339,7 @@ D. Use `switchport access vlan 210` under the same parent.
 
 **Answer: D** · Objectives 1.1
 
-Source: [A063](network-automation-c.md).
+Source: [A063](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Disabling comparison allows the task to send commands even when the same configuration already exists.
 - **B. Incorrect.** Block replacement controls what gets sent when a difference is detected. The abbreviated candidate still differs from canonical device text.
@@ -1381,7 +1381,7 @@ D. Use `terraform show` on the existing state snapshot to make Terraform reread 
 
 **Answer: B** · Objectives 1.2
 
-Source: [A066](network-automation-c.md).
+Source: [A066](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** There is no saved plan to apply from the command shown. The refresh-disabled result supplies no comparison against the live description.
 - **B. Correct.** Normal planning refreshes managed objects before calculating changes. Given the stated provider behavior and current CLI evidence, the plan should identify the differing description.
@@ -1426,7 +1426,7 @@ D. Pass `local.site_name` to both modules instead of using the same literal twic
 
 **Answer: A** · Objectives 1.2
 
-Source: [A070](network-automation-c.md).
+Source: [A070](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** The edge requires Terraform to complete the prerequisite module's actions before operating on the dependent module. A module-wide dependency fits the stated scenario because there is no narrower data dependency shown.
 - **B. Incorrect.** Terraform evaluates dependencies from the graph. File and declaration order do not guarantee operation order.
@@ -1469,7 +1469,7 @@ D. Set changed_when: false without changing state.
 
 **Answer: B** · Objectives 1.1
 
-Source: [A003](network-automation-a.md).
+Source: [A003](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** Execution mode does not narrow resource ownership.
 - **B. Correct.** Merged updates supplied VLAN attributes without removing omitted VLANs.
@@ -1514,7 +1514,7 @@ D. Wait using a bounded -lock-timeout; generate and review a fresh plan after A 
 
 **Answer: D** · Objectives 1.2
 
-Source: [A009](network-automation-a.md).
+Source: [A009](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** The lock owner is active; removing its lock is unsafe.
 - **B. Incorrect.** Disabling locking allows competing state operations.
@@ -1566,7 +1566,7 @@ D. Read VLAN device state from the lock file.
 
 **Answer: C** · Objectives 1.2
 
-Source: [A010](network-automation-a.md).
+Source: [A010](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** Normal init honors the compatible recorded selection.
 - **B. Incorrect.** The dependency lock does not pin the CLI executable.
@@ -1609,7 +1609,7 @@ D. Change GET to PUT and retain the Accept header.
 
 **Answer: A** · Objectives 1.3
 
-Source: [A012](network-automation-a.md).
+Source: [A012](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Correct.** Accept specifies acceptable response media types.
 - **B. Incorrect.** Content-Type describes the request representation; it does not fix the incompatible Accept.
@@ -1658,7 +1658,7 @@ E. PUT /restconf/data/ietf-interfaces:interfaces/interface=GigabitEthernet1/desc
 
 **Answer: B, E** · Objectives 1.3
 
-Source: [A014](network-automation-a.md).
+Source: [A014](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** PUT on the entry replaces its representation, risking omitted attributes or rejection.
 - **B. Correct.** Plain PATCH merges the supplied entry attributes.
@@ -1709,7 +1709,7 @@ D. Sort by sequence ascending and return the first match.
 
 **Answer: D** · Objectives 1.4
 
-Source: [A018](network-automation-a.md).
+Source: [A018](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** The explicit host permit still wins incorrectly before the default is reached.
 - **B. Incorrect.** An ACL does not aggregate matches with permit precedence.
@@ -1756,7 +1756,7 @@ E. TLS certificate verification is disabled by default.
 
 **Answer: A, C** · Objectives 1.6
 
-Source: [A024](network-automation-a.md).
+Source: [A024](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Correct.** Connection pooling can reuse an available connection; reuse is not guaranteed.
 - **B. Incorrect.** No refresh logic exists in this exhibit.
@@ -1807,7 +1807,7 @@ D. Check that the response contains a nonempty results array.
 
 **Answer: B** · Objectives 1.6
 
-Source: [A025](network-automation-a.md).
+Source: [A025](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** A prefix comparison accepts the lookalike hostname shown.
 - **B. Correct.** Resolving against the response URL preserves query-only and path-relative pagination. The parsed origin check then authorizes the actual destination before attaching credentials.
@@ -1844,7 +1844,7 @@ D. Wait until t=39 and allow one GET under the remaining six-second hard deadlin
 
 **Answer: D** · Objectives 1.6
 
-Source: [A026](network-automation-a.md).
+Source: [A026](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** A read timeout limits waiting for response bytes. It does not delay the start of the request.
 - **B. Incorrect.** Five seconds is less than the 12-second retry delay.
@@ -1891,7 +1891,7 @@ D. Treat the 403 as an empty inventory because authentication already succeeded.
 
 **Answer: B** · Objectives 1.6
 
-Source: [A027](network-automation-a.md).
+Source: [A027](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** Issuing another token for the same account usually preserves its effective permissions. Inspect the denial before deciding whether credentials are involved.
 - **B. Correct.** The account can obtain a token and the endpoint is reachable, but those facts do not establish authorization for inventory. Compare the roles and applicable policy before changing access.
@@ -1933,7 +1933,7 @@ D. `GET /api/mo/uni/tn-LAB.json?rsp-subtree=full&rsp-subtree-class=fvAp`
 
 **Answer: C** · Objectives 1.6
 
-Source: [A029](network-automation-a.md).
+Source: [A029](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** A class query for bridge domains is not scoped to this tenant and does not return the tenant itself.
 - **B. Incorrect.** `query-target=children` changes which objects are targeted. The selected bridge domains can be returned without the tenant object the audit requires.
@@ -1979,7 +1979,7 @@ D. Normalize any parser error or missing array to an empty inventory.
 
 **Answer: B** · Objectives 1.6
 
-Source: [A030](network-automation-a.md).
+Source: [A030](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** The final response in the trace is already 200. Status does not establish the representation.
 - **B. Correct.** The representation check rejects the login page, decoding rejects malformed JSON, and schema checks reject valid JSON with the wrong structure.
@@ -2025,7 +2025,7 @@ D. Add `Accept: application/json` and require the server to return the deleted o
 
 **Answer: A** · Objectives 1.6
 
-Source: [A056](network-automation-b.md).
+Source: [A056](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Correct.** 204 signals successful fulfillment and has no response content. The message ID is already available from the requested operation.
 - **B. Incorrect.** An empty byte sequence is not JSON. Even an empty object would contain no ID.
@@ -2071,7 +2071,7 @@ D. `audience=claims_from_example_token['aud'], options={'require': ['exp']}`
 
 **Answer: C** · Objectives 1.6
 
-Source: [A057](network-automation-b.md).
+Source: [A057](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** The audience is checked, but an expired token can pass because expiry verification is disabled.
 - **B. Incorrect.** Merely requiring `aud` establishes presence. Disabling audience verification allows a token intended for weekly reporting.
@@ -2111,7 +2111,7 @@ D. Increment an integer `page` parameter and retain the current query’s cursor
 
 **Answer: A** · Objectives 1.6
 
-Source: [A058](network-automation-b.md).
+Source: [A058](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Correct.** The pagination contract provides the continuation URL through `rel="next"`. Validating then following it preserves the server’s query and cursor.
 - **B. Incorrect.** The first link here points backward. Link positions do not define their relations.
@@ -2157,7 +2157,7 @@ D. Refresh once after the invalid-token challenge and retry the GET. Stop on ins
 
 **Answer: D** · Objectives 1.6
 
-Source: [A059](network-automation-b.md).
+Source: [A059](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Retrying an invalid token unchanged does not address the challenge. An authorization failure cannot establish that inventory is empty.
 - **B. Incorrect.** A second refresh neither respects the budget nor adds a scope that was not granted.
@@ -2207,7 +2207,7 @@ D. `POST /ers/config/networkdevice` with the summary ID to request expansion.
 
 **Answer: B** · Objectives 1.6
 
-Source: [A060](network-automation-b.md).
+Source: [A060](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Changing list page size affects how many summaries arrive. It does not convert summary records into full representations.
 - **B. Correct.** The versioned API supports Get by ID on that path. The collector can construct the path from the validated ID on the configured origin and check that the detail yields the expected record.
@@ -2249,7 +2249,7 @@ D. Keep the bot outside the space and set `roomId` directly on every post.
 
 **Answer: C** · Objectives 1.6
 
-Source: [A084](network-automation-c.md).
+Source: [A084](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Page size controls the visibility window within the accessible result set. It does not add membership.
 - **B. Incorrect.** The human token changes the acting identity and grants the workflow that user’s permissions.
@@ -2299,7 +2299,7 @@ D. Convert the original login form values to Basic authentication on `/dataservi
 
 **Answer: A** · Objectives 1.6
 
-Source: [A085](network-automation-c.md).
+Source: [A085](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** The Manager token endpoint supplies the anti-CSRF value associated with the authenticated session. The protected request carries both the session cookie and the token header.
 - **B. Incorrect.** The cookie identifies the authenticated session. It is not the separate token value.
@@ -2343,7 +2343,7 @@ D. Interpret the string total as a representation error and assume there are two
 
 **Answer: B** · Objectives 1.6
 
-Source: [A086](network-automation-c.md).
+Source: [A086](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** A full page may have another page behind it. The result gives three matches and only two records.
 - **B. Correct.** Page is the page index, not the number of rows already seen. Keeping the size and ordering constant retrieves the remaining page and comparing unique DNs with the total guards against overlap or loss in the stated stable inventory.
@@ -2389,7 +2389,7 @@ E. Treat timeout waiting for a terminal state as evidence that no configuration 
 
 **Answer: A, C** · Objectives 1.6
 
-Source: [A087](network-automation-c.md).
+Source: [A087](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** 202 confirms acceptance for processing. The task contract provides the final controller outcome.
 - **B. Incorrect.** The HTTP response does not report completed processing. The exhibit explicitly reports a queued task.
@@ -2434,7 +2434,7 @@ D. Report partial failure with per-device outcomes, verify the successful device
 
 **Answer: D** · Objectives 1.6
 
-Source: [A090](network-automation-c.md).
+Source: [A090](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** A terminal job is finished processing. Its per-device outcomes include a failure.
 - **B. Incorrect.** Reordering the original operations does not invert their effects. Recovery changes require separately established pre-state and authorization.
@@ -2498,7 +2498,7 @@ D. Put the unsupported host at the end of the inventory and use `throttle: 1` on
 
 **Answer: B** · Objectives 1.1
 
-Source: [A061](network-automation-c.md).
+Source: [A061](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** A task condition skips br02 but still attaches the ACL on br01. That violates the all-or-stop rule.
 - **B. Correct.** The preflight assertion runs on the entire eligible batch before the attachment. br02 fails, so Ansible completes the failing task on the current batch and skips subsequent tasks in the play.
@@ -2603,7 +2603,7 @@ D. Inspect current Terraform state and both live attachments, reconcile their ac
 
 **Answer: D** · Objectives 1.2
 
-Source: [A068](network-automation-c.md).
+Source: [A068](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Terraform retains recorded progress from a partially failed apply. The old saved plan was calculated against the pre-rollout state and may be stale.
 - **B. Incorrect.** Removing br01's state binding would leave the confirmed remote attachment unmanaged. A new plan could attempt duplicate creation or replacement.
@@ -2662,7 +2662,7 @@ D. Delete the description and leave the rate assignment as the only managed inte
 
 **Answer: A** · Objectives 1.2
 
-Source: [A069](network-automation-c.md).
+Source: [A069](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** The optional description remains configurable. The rate is computed-only, so Terraform reads a value provided at runtime and can expose that value through an output.
 - **B. Incorrect.** `ignore_changes` affects which differences drive updates. It cannot make a computed-only argument writable.
@@ -2729,7 +2729,7 @@ E. Change the first method to PATCH so the response includes both kinds of data.
 
 **Answer: B, C** · Objectives 1.3
 
-Source: [A071](network-automation-c.md).
+Source: [A071](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** `enabled` is configuration intent. The response contains no neighbor identifier or observed state.
 - **B. Correct.** Configuration and operational nodes serve distinct checks. The second GET selects nonconfiguration data and can return the modeled adjacency with its observed state.
@@ -2780,7 +2780,7 @@ D. Use `content=nonconfig` and keep the same `fields` expression.
 
 **Answer: C** · Objectives 1.3
 
-Source: [A075](network-automation-c.md).
+Source: [A075](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** A rejected request supplies no inventory evidence. Reporting an empty result would misstate completeness.
 - **B. Incorrect.** Depth controls how far descendants are returned. It cannot select only the requested leaf names and can omit the leaves at the required level.
@@ -2827,7 +2827,7 @@ D. Apply `default('')` to `ingress_acl` and strip blank lines from the rendered 
 
 **Answer: A** · Objectives 1.4
 
-Source: [A080](network-automation-c.md).
+Source: [A080](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** Strict undefined handling raises a render error when the template tries to print the missing value. Fixing the key in valid intent allows the approved name to render normally.
 - **B. Incorrect.** A placeholder ACL name could let unvalidated intent through the build. It ignores the contract requiring the author to supply the name.
@@ -2870,7 +2870,7 @@ D. Accept exact integers or ASCII decimal strings before conversion. Report edge
 
 **Answer: D** · Objectives 1.4
 
-Source: [A077](network-automation-c.md).
+Source: [A077](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** An integer and its decimal string representation compare unequal. The method also treats invalid observations as drift.
 - **B. Incorrect.** `int(1500.9)` truncates the float to 1500. Converting before validation falsely marks edge03 compliant.
@@ -2920,7 +2920,7 @@ D. Publish every returned page immediately and rely on an operator to recognize 
 
 **Answer: B** · Objectives 1.5
 
-Source: [A051](network-automation-b.md).
+Source: [A051](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Managed resources introduce unnecessary lifecycle handling for a read-only report, plus a new provider to build and maintain.
 - **B. Correct.** The existing connector meets scheduling, managed credentials, pagination, failure, audit and portability requirements. Exercising those behaviors before publishing tests the assumptions on which that selection depends.
@@ -2965,7 +2965,7 @@ D. Model the live inventory rows as Terraform resources and use apply to align d
 
 **Answer: C** · Objectives 1.5
 
-Source: [A022](network-automation-a.md).
+Source: [A022](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-a.md).
 
 - **A. Incorrect.** The connector cannot hold the required recovery state or reconcile the IDs. Partial publishing would expose unvalidated output.
 - **B. Incorrect.** Process memory disappears on failure. An unmanaged execution location also fails the stated managed-runtime and credential assumptions.
@@ -3017,7 +3017,7 @@ D. Model only the intersection of current adapter features and remove the passiv
 
 **Answer: A** · Objectives 1.5
 
-Source: [A052](network-automation-b.md).
+Source: [A052](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Correct.** The shared model retains the approved behavior. Capabilities and tested renderers determine whether a target can implement that behavior, so the unsupported combination fails explicitly.
 - **B. Incorrect.** Authentication proves that access is available. It does not establish that another platform implements IOS XE syntax or passive-policy semantics.
@@ -3064,7 +3064,7 @@ D. Make the approved port change through the authoritative Dashboard template wo
 
 **Answer: D** · Objectives 1.5
 
-Source: [A082](network-automation-c.md).
+Source: [A082](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** A device-local change leaves the policy owner unchanged and may be unavailable for these switches.
 - **B. Incorrect.** A competing local writer creates recurring drift and violates the registered override policy.
@@ -3161,7 +3161,7 @@ E. Run `terraform apply -auto-approve` without a filename because the working tr
 
 **Answer: B, C** · Objectives 1.2
 
-Source: [A037](network-automation-b.md).
+Source: [A037](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** A saved plan can contain sensitive values that Terraform obscures when displaying them. Its storage needs access controls.
 - **B. Correct.** The digest binds approval to immutable plan bytes, and restricting access limits who can inspect the plan artifact.
@@ -3260,7 +3260,7 @@ D. Use -auto-approve to bypass the replacement prompt.
 
 **Answer: B** · Objectives 1.2
 
-Source: [A038](network-automation-b.md).
+Source: [A038](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** A replacement can disrupt the VLAN despite equal displayed IDs.
 - **B. Correct.** The changed provider contract is the variable to isolate; the destructive plan requires review.
@@ -3302,7 +3302,7 @@ D. Set the output description to confidential.
 
 **Answer: C** · Objectives 1.2
 
-Source: [A040](network-automation-b.md).
+Source: [A040](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** The sensitive flag is not encryption.
 - **B. Incorrect.** Terminal redaction leaves persisted values accessible to state readers.
@@ -3339,7 +3339,7 @@ D. sorted(rules, key=int)
 
 **Answer: D** · Objectives 1.4
 
-Source: [A049](network-automation-b.md).
+Source: [A049](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Descending lexical order is not ascending numeric order.
 - **B. Incorrect.** Sorting rule text loses the sequence keys.
@@ -3379,7 +3379,7 @@ D. Assign second = first before calling snapshot.
 
 **Answer: A** · Objectives 1.4
 
-Source: [A076](network-automation-c.md).
+Source: [A076](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** A fresh dictionary is allocated for each defaulted call.
 - **B. Incorrect.** Default expressions are evaluated once at definition time, including dict().
@@ -3417,7 +3417,7 @@ D. Choose based solely on number of controller API calls.
 
 **Answer: B** · Objectives 1.5
 
-Source: [A083](network-automation-c.md).
+Source: [A083](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** It fails all three mandatory governance requirements.
 - **B. Correct.** It satisfies the stated requirements; longer implementation is an explicit tradeoff.
@@ -3460,7 +3460,7 @@ D. Remove state before every reorder.
 
 **Answer: B** · Objectives 1.2
 
-Source: [A039](network-automation-b.md).
+Source: [A039](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Output formatting does not change instance identity.
 - **B. Correct.** Stable keys identify each device independent of list order; migrate existing addresses first.
@@ -3500,7 +3500,7 @@ D. Send an unconditional PATCH.
 
 **Answer: C** · Objectives 1.3
 
-Source: [A044](network-automation-b.md).
+Source: [A044](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** 304 carries no content.
 - **B. Incorrect.** 304 is a conditional retrieval result, not 404.
@@ -3538,7 +3538,7 @@ D. Change the content type to text/plain.
 
 **Answer: A** · Objectives 1.3
 
-Source: [A045](network-automation-b.md).
+Source: [A045](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Correct.** The key in the body must match the key in the target URI.
 - **B. Incorrect.** A list entry representation must include its key.
@@ -3576,7 +3576,7 @@ D. False True
 
 **Answer: D** · Objectives 1.4
 
-Source: [A046](network-automation-b.md).
+Source: [A046](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** The host identifiers differ.
 - **B. Incorrect.** The network prefixes are equal.
@@ -3614,7 +3614,7 @@ D. Cache conn.get_vlan_ids() globally.
 
 **Answer: B** · Objectives 1.4
 
-Source: [A048](network-automation-b.md).
+Source: [A048](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Incorrect.** Global transport remains a dependency.
 - **B. Correct.** The pure calculation is independently testable using fixtures.
@@ -3649,7 +3649,7 @@ D. Set a maximum page budget and mark any exhausted or cyclic collection incompl
 
 **Answer: A, D** · Objectives 1.6
 
-Source: [A054](network-automation-b.md).
+Source: [A054](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-b.md).
 
 - **A. Correct.** The repeated continuation is a cycle.
 - **B. Incorrect.** A non-null continuation indicates incomplete data.
@@ -3692,7 +3692,7 @@ D. Ansible reboots the device to recover.
 
 **Answer: C** · Objectives 1.1
 
-Source: [A062](network-automation-c.md).
+Source: [A062](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Blocks do not provide configuration transactions.
 - **B. Incorrect.** A successful rescue affects control flow, not remote rollback.
@@ -3733,7 +3733,7 @@ D. Tell Terraform to associate the existing state binding with the new configura
 
 **Answer: D** · Objectives 1.2
 
-Source: [A067](network-automation-c.md).
+Source: [A067](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Providers are not renamed by moved blocks.
 - **B. Incorrect.** The declaration changes an address, not the remote arguments.
@@ -3768,7 +3768,7 @@ D. Only the fact that JSON parsing succeeded.
 
 **Answer: A** · Objectives 1.3
 
-Source: [A074](network-automation-c.md).
+Source: [A074](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** Preserves the protocol-specific validation location and correlation without credentials.
 - **B. Incorrect.** Length does not identify the error.
@@ -3812,7 +3812,7 @@ D. Neither is recorded.
 
 **Answer: B** · Objectives 1.4
 
-Source: [A078](network-automation-c.md).
+Source: [A078](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Completion does not mean success.
 - **B. Correct.** The worker exception is re-raised by result(); cancellation is checked separately.
@@ -3847,7 +3847,7 @@ D. Group router_id values and flag groups containing more than one distinct devi
 
 **Answer: C, D** · Objectives 1.4
 
-Source: [A079](network-automation-c.md).
+Source: [A079](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** One record is silently overwritten.
 - **B. Incorrect.** Evidence is lost.
@@ -3889,7 +3889,7 @@ D. Create a proposed plan from the drift event, require approval of its target a
 
 **Answer: D** · Objectives 1.5
 
-Source: [A081](network-automation-c.md).
+Source: [A081](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Incorrect.** Violates separation and unattended-write policy.
 - **B. Incorrect.** Untrusted event data cannot grant authorization.
@@ -3926,7 +3926,7 @@ D. Follow without credentials and accept the response as authenticated inventory
 
 **Answer: A** · Objectives 1.6
 
-Source: [A088](network-automation-c.md).
+Source: [A088](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-c.md).
 
 - **A. Correct.** The scheme is part of the security boundary.
 - **B. Incorrect.** Matching hostname does not provide TLS.

@@ -86,7 +86,7 @@ Prior commit 0476f8e: GitHub workflow lookup returned no PR-triggered runs; this
 
 2026-12-10: Z023–Z024 extend 1.4 and 3.6 with VRF-scoped overlap, interface versus network parsing, strict canonical input and prefix containment. Cisco v2 blueprint and Python 3.12 ipaddress documentation retrieved. Author-reviewed; no objective promotion.
 
-2026-12-11: Bank Z026–Z040 convert existing sources across Network Automation (1.1, 1.2, 1.3), Infrastructure as Code (2.1.c, 2.3.c, 2.5, 2.7) and Operations (3.1, 3.2, 3.4, 3.5, 3.6). The [Bank Z key](assessments/network-automation-z-key.md#z026--c-13) records the source and objective for each item. Author-reviewed and checked offline where applicable. Independent review and live execution pending. Quality accepted 0/300.
+2026-12-11: Bank Z026–Z040 convert existing sources across Network Automation (1.1, 1.2, 1.3), Infrastructure as Code (2.1.c, 2.3.c, 2.5, 2.7) and Operations (3.1, 3.2, 3.4, 3.5, 3.6). The [Bank Z key](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/network-automation-z-key.md#z026--c-13) records the source and objective for each item. Author-reviewed and checked offline where applicable. Independent review and live execution pending. Quality accepted 0/300.
 
 2026-12-11: Z041–Z053 authored conversions: Z041 ← A003 (1.1); Z042 ← A009 (1.2); Z043 ← A010 (1.2); Z044 ← A012 (1.3); Z045 ← A014 (1.3); Z046 ← A018 (1.4); Z047 ← A024 (1.6); Z048 ← A025 (1.6); Z049 ← A091 (2.1.a); Z050 ← A094 (2.1.b); Z051 ← A096 (2.1.c); Z052 ← A100 (2.1.e); Z053 ← A114 (2.5). Cisco AUTOCOR v2 official PDF rechecked (120 minutes; 30/30/20/20). Source existence, duplicate source IDs, exhibit labels and key option counts checked programmatically during assembly. Independent review and runtime evidence pending; no objective promotion.
 
@@ -213,3 +213,8 @@ Retire the six old short-answer mock files and two older exam-style pilots from 
 ## 2026-12-16 — Domain 2 interactive academy
 
 User approved Domain 1 presentation. Domain 2 authored: 48 guided missions, 90 existing drills, 7 state simulators; all 14 leaf objectives mapped. 729 grading checks, 14 model assertions, 75 model combinations, 24 simulated DOM checks passed. [Coverage and limitations](assessments/interactive-domain2-coverage.md). User review, real browser and vendor runtime acceptance pending. No labs, runners, VPNs, capstones or mocks modified.
+
+## 2026-12-16 — active assessment cleanup
+
+- User requested removal of old-format clutter. Retired 10 legacy short-answer banks and 8 duplicate split-format professional bank/key files from active main. [Immutable pre-cleanup source directory](https://github.com/DKB2016/CCNP_AUTOCOR/tree/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments) preserves all original content and mappings, including unconverted source items.
+- Verified four canonical study files contain 300 unique question IDs and 300 inline answers (90/90/60/60) before retirement. Three timed mocks retained with separate keys; mock source links point to canonical study entries and legacy citations point to historical files. No question-content or exam-answer changes. Technical acceptance still pending.

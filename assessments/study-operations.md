@@ -41,7 +41,7 @@ D. Close the RPC and create a new subscription for every subsequent sample.
 
 **Answer: B** · Objectives 3.1
 
-Source: [A185](operations-a.md).
+Source: [A185](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The marker carries no counter value or source timestamp. A rate needs two timestamped counter samples.
 - **B. Correct.** The marker indicates the initial data set has been sent. This is a streaming subscription, so subsequent counter notifications supply the second sample and then refresh the series.
@@ -89,7 +89,7 @@ D. The handshake raises `ssl.SSLCertVerificationError` because the leaf does not
 
 **Answer: D** · Objectives 3.5
 
-Source: [A222](operations-b.md).
+Source: [A222](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** Chain validation establishes trust in the certificate. The default client context separately checks the requested hostname.
 - **B. Incorrect.** Sharing an address does not make two DNS names interchangeable in certificate identity checks.
@@ -127,7 +127,7 @@ D. `assert after ^ before == approved_withdrawals`
 
 **Answer: A** · Objectives 3.4
 
-Source: [A220](operations-b.md).
+Source: [A220](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** The difference computes required pre-change prefixes and the subset test checks that each still exists. `10.20.0.0/24` is missing, so this fails. An added route does not affect the gate.
 - **B. Incorrect.** Both sides contain two entries after the allowed withdrawal is accounted for. Equal cardinality masks the substitution of one route for another.
@@ -166,7 +166,7 @@ D. Return 503 after successful worker processing to make the sender store the ev
 
 **Answer: C** · Objectives 3.2
 
-Source: [A195](operations-a.md).
+Source: [A195](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Signature verification establishes authenticity. A faster memory handoff still disappears in a process crash.
 - **B. Incorrect.** Reading the message into another thread does not survive process termination. The success response would still precede a durable handoff.
@@ -207,7 +207,7 @@ D. Use `--no-deps` while keeping the explicit unhashed `certifi` requirement.
 
 **Answer: B** · Objectives 3.6
 
-Source: [A238](operations-b.md).
+Source: [A238](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** A per-requirement hash activates hash-checking mode even without the flag. The missing hash remains a failure.
 - **B. Correct.** Hash-checking mode requires pinned requirements and approved hashes for the artifacts to be installed. The `certifi` version pin supplies a version constraint but does not verify artifact bytes.
@@ -243,7 +243,7 @@ D. Convert the octet delta to bits, divide by elapsed seconds and by 1,000,000, 
 
 **Answer: D** · Objectives 3.1
 
-Source: [A181](operations-a.md).
+Source: [A181](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The result is 12.5 million octets per second. The display unit is megabits per second, which requires multiplying by eight.
 - **B. Incorrect.** Dividing by the unconverted nanosecond delta yields bits per nanosecond. Scaling that as if it were bits per second gives the wrong rate by a factor of one billion.
@@ -305,7 +305,7 @@ D. A successful Get on the interface's `state/name` leaf establishes that the pr
 
 **Answer: C** · Objectives 3.1
 
-Source: [A184](operations-a.md).
+Source: [A184](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Capabilities list models, encodings, and the service version. They do not establish implementation of every model path.
 - **B. Incorrect.** The encoding establishes a representation the device supports. Sample-interval and path support are separate requirements.
@@ -350,7 +350,7 @@ E. Keep poll 2 as the only baseline until the counter in `boot-b` exceeds the ol
 
 **Answer: A, D** · Objectives 3.1
 
-Source: [A182](operations-a.md).
+Source: [A182](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** The known restart makes the cross-lifetime difference invalid. Retaining poll 3 gives the new lifetime a valid first sample.
 - **B. Incorrect.** Zero would be an invented measurement. The interval is unknown because it spans a discontinuity.
@@ -393,7 +393,7 @@ D. Permit UDP/50000 from the device to the collector and retain the default TCP 
 
 **Answer: B** · Objectives 3.1
 
-Source: [A189](operations-a.md).
+Source: [A189](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The SYN in the exhibit originates on the device. Dial-in would require the opposite direction and a different subscription setup.
 - **B. Correct.** A configured dial-out subscription opens the transport from the publisher to the receiver. The observed SYN and listening socket identify the addresses and destination port.
@@ -432,7 +432,7 @@ D. `priority % 8 <= 3`
 
 **Answer: D** · Objectives 3.2
 
-Source: [A191](operations-a.md).
+Source: [A191](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** PRI combines facility and severity. Comparing the complete value misclassifies errors from facilities with nonzero codes.
 - **B. Incorrect.** Division by eight extracts the facility code. It does not determine urgency.
@@ -471,7 +471,7 @@ D. Join by the controller status alone because `204` identifies a successful cha
 
 **Answer: B** · Objectives 3.2
 
-Source: [A198](operations-a.md).
+Source: [A198](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The overlap makes device identity insufficient to disambiguate the changes.
 - **B. Correct.** The rollout and verifier have the same trace ID. The controller response shown belongs to another trace, even though the target matches.
@@ -519,7 +519,7 @@ D. Remove the whitespace from both the received body and the signing input befor
 
 **Answer: A** · Objectives 3.2
 
-Source: [A200](operations-a.md).
+Source: [A200](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** HMAC must cover the original byte sequence. The raw buffer retains the original key order, spacing, and final newline.
 - **B. Incorrect.** Compact JSON changes whitespace and removes the trailing newline. A matching JSON object can still have different bytes.
@@ -572,7 +572,7 @@ D. Change the local routing distance because a BGP administrative distance misma
 
 **Answer: C** · Objectives 3.3
 
-Source: [A203](operations-a.md).
+Source: [A203](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The retained pre-policy view already shows the /25. The distinction is between what the peer sent and what inbound policy accepted.
 - **B. Incorrect.** Outbound policy controls advertisements from this router. The suspect decision is on the inbound route map.
@@ -616,7 +616,7 @@ D. Raise the queue limit immediately because the evidence establishes a memory l
 
 **Answer: B** · Objectives 3.3
 
-Source: [A202](operations-a.md).
+Source: [A202](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** A five-minute mean hides bursts. Slower polling would further obscure their timing.
 - **B. Correct.** The high-water mark and tail drops support egress queue pressure. Finer-grained per-class evidence tests burst timing and separates possible causes without changing policy.
@@ -657,7 +657,7 @@ D. Set `terminal length 0` for the collector's session, rerun the command, and r
 
 **Answer: D** · Objectives 3.3
 
-Source: [A207](operations-a.md).
+Source: [A207](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The session is paused for input at the pager. Waiting longer does not collect the rest of the command output.
 - **B. Incorrect.** The pager is a continuation prompt. Treating it as end-of-command silently makes the snapshot incomplete.
@@ -711,7 +711,7 @@ D. `self.passed('Baseline missing', goto=['common_cleanup'])`
 
 **Answer: A** · Objectives 3.4
 
-Source: [A215](operations-b.md).
+Source: [A215](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** The result API marks the subsection failed and directs execution to CommonCleanup, bypassing the testcases.
 - **B. Incorrect.** Skipped describes a subsection that did not run its check. It neither records the baseline failure nor requests a direct branch to CommonCleanup.
@@ -752,7 +752,7 @@ D. Change the parser's empty default to `{}` so normal precheck success applies.
 
 **Answer: C** · Objectives 3.4
 
-Source: [A213](operations-b.md).
+Source: [A213](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** The exception reports that parsing did not produce structured data. It does not certify zero neighbors.
 - **B. Incorrect.** The raw CLI response denies access. It supplies no OSPF neighbor state.
@@ -800,7 +800,7 @@ D. Compute a monotonic deadline, re-read the peer within the remaining time, pas
 
 **Answer: D** · Objectives 3.4
 
-Source: [A217](operations-b.md).
+Source: [A217](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** Polling a fixed value cannot observe progression from Init to Full.
 - **B. Incorrect.** Those states indicate progress. Neither fulfills the required protocol state.
@@ -854,7 +854,7 @@ D. Set a new server hostname and keep sending the same leaf only.
 
 **Answer: B** · Objectives 3.5
 
-Source: [A225](operations-b.md).
+Source: [A225](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** The root is a trust anchor, not the endpoint identity certificate. The server must present the matching leaf and prove possession of its key.
 - **B. Correct.** The chain builder can link the server leaf to the intermediate sent by the server, and then to the local trust anchor. The second command demonstrates that path.
@@ -900,7 +900,7 @@ D. Set `ssl_verify_client optional_no_ca;`.
 
 **Answer: A** · Objectives 3.5
 
-Source: [A224](operations-b.md).
+Source: [A224](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** This requests and verifies a client certificate. NGINX rejects API requests when the required certificate is missing or unacceptable. The client's server verification remains separate.
 - **B. Incorrect.** Optional client authentication allows sessions without a client certificate. Session lifetime does not impose client authentication.
@@ -945,7 +945,7 @@ D. Install both roots in all runner bundles, confirm the transition trust, switc
 
 **Answer: D** · Objectives 3.5
 
-Source: [A228](operations-b.md).
+Source: [A228](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** Runners still on the old bundle cannot authenticate the new chain during the rolling transition.
 - **B. Incorrect.** The first runner updated this way would stop trusting the still-active old chain.
@@ -998,7 +998,7 @@ E. Use `response.raw` to count the compressed wire bytes and treat a small wire 
 
 **Answer: A, C** · Objectives 3.6
 
-Source: [A233](operations-b.md).
+Source: [A233](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** `iter_content` decodes gzip for the caller. Counting those bytes before extending a buffer gates the payload size that would reach the parser.
 - **B. Incorrect.** Chunked responses can omit Content-Length. Compressed length would also be the wrong quantity for the decoded limit.
@@ -1067,7 +1067,7 @@ D. Use the same read/write grant and shorten the token's lifetime.
 
 **Answer: C** · Objectives 3.6
 
-Source: [A234](operations-b.md).
+Source: [A234](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** The authority granted to the credential would remain. Code paths do not constrain what the credential holder could request from the authorization server.
 - **B. Incorrect.** Changing scope names does not remove write authority if the API still accepts the scope on PATCH.
@@ -1106,7 +1106,7 @@ D. Add the scrape timestamp as a label.
 
 **Answer: B** · Objectives 3.1
 
-Source: [A187](operations-a.md).
+Source: [A187](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** A changed label set creates a different time series regardless of a counter reset.
 - **B. Correct.** Stable labels preserve series identity; separate metadata can change independently.
@@ -1145,7 +1145,7 @@ D. 100%, because telemetry stopped.
 
 **Answer: C** · Objectives 3.1
 
-Source: [A188](operations-a.md).
+Source: [A188](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Missing evidence is not an observed zero rate.
 - **B. Incorrect.** An older measurement cannot establish current behavior.
@@ -1182,7 +1182,7 @@ D. Verify r1 clock synchronization and timestamp generation, then reconstruct th
 
 **Answer: D** · Objectives 3.2
 
-Source: [A197](operations-a.md).
+Source: [A197](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Severity does not establish event ordering.
 - **B. Incorrect.** r1's source clock appears ahead of the collector; its reported time is not reliable yet.
@@ -1219,7 +1219,7 @@ D. Neither; a self-signed root certificate is automatically created by this comm
 
 **Answer: A** · Objectives 3.5
 
-Source: [A226](operations-b.md).
+Source: [A226](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** The CSR carries the public key, requested subject and proof-of-possession signature; the private key stays local.
 - **B. Incorrect.** The CA needs the request and must not be given the client private key.
@@ -1260,7 +1260,7 @@ D. Accept every device value and replace spaces with underscores before calling 
 
 **Answer: B** · Objectives 3.6
 
-Source: [A231](operations-b.md).
+Source: [A231](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** Quoting a complete interpolated command is not a reliable argument-validation strategy.
 - **B. Correct.** The allowlist validates scope and the argument array with default shell=False avoids shell interpretation.
@@ -1298,7 +1298,7 @@ D. ONCE for both paths.
 
 **Answer: B** · Objectives 3.1
 
-Source: [A183](operations-a.md).
+Source: [A183](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Polling status may delay a transition for up to an interval.
 - **B. Correct.** It uses the supported event mode for state and periodic counter observations.
@@ -1337,7 +1337,7 @@ D. 0 octets/s, treating reordering as a reset.
 
 **Answer: C** · Objectives 3.1
 
-Source: [A186](operations-a.md).
+Source: [A186](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Using arrival 3 as the baseline would revisit a finalized interval and actually yield about 133.3 octets/s.
 - **B. Incorrect.** The previous interval does not establish the new rate.
@@ -1375,7 +1375,7 @@ D. Keep the bounded queue, alert on drops/lag, and reduce subscription load or i
 
 **Answer: D** · Objectives 3.1
 
-Source: [A190](operations-a.md).
+Source: [A190](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Unbounded growth risks exhausting memory.
 - **B. Incorrect.** Resetting evidence hides loss rather than reducing it.
@@ -1414,7 +1414,7 @@ D. Remove the primary key and deduplicate in each worker's local memory.
 
 **Answer: A** · Objectives 3.2
 
-Source: [A194](operations-a.md).
+Source: [A194](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** The unique constraint arbitrates concurrent inserts; a duplicate cannot add another row.
 - **B. Incorrect.** Both workers can observe absence before either inserts.
@@ -1451,7 +1451,7 @@ D. Enable DNS caching on the receiver.
 
 **Answer: B** · Objectives 3.2
 
-Source: [A196](operations-a.md).
+Source: [A196](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Port number does not change UDP reliability.
 - **B. Correct.** TCP provides ordered reliable byte delivery while a connection is healthy; application loss/replay monitoring is still needed.
@@ -1490,7 +1490,7 @@ D. Clear the counters and declare resolution.
 
 **Answer: C** · Objectives 3.3
 
-Source: [A201](operations-a.md).
+Source: [A201](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Low CPU and rising CRC do not point to CPU scheduling.
 - **B. Incorrect.** The egress drop counter is unchanged.
@@ -1529,7 +1529,7 @@ D. IP and TCP connectivity succeeded; investigate the TLS trust chain before dia
 
 **Answer: D** · Objectives 3.3
 
-Source: [A204](operations-a.md).
+Source: [A204](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** The connection was established.
 - **B. Incorrect.** The failure occurred before an HTTP response.
@@ -1566,7 +1566,7 @@ D. Treat UNKNOWN as operationally down and trigger rollback.
 
 **Answer: A** · Objectives 3.3
 
-Source: [A206](operations-a.md).
+Source: [A206](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** The common expired credential explains the observed authorization failure; independent samples also contradict a universal outage claim.
 - **B. Incorrect.** Reloads are unsupported and disruptive.
@@ -1608,7 +1608,7 @@ D. It is a RESTCONF YANG model.
 
 **Answer: B** · Objectives 3.4
 
-Source: [A211](operations-b.md).
+Source: [A211](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** It defines a device rather than command results.
 - **B. Correct.** The testbed supplies platform and connectivity metadata; tests still must be written and run.
@@ -1648,7 +1648,7 @@ D. tb.devices.keys()
 
 **Answer: C** · Objectives 3.4
 
-Source: [A212](operations-b.md).
+Source: [A212](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** connect establishes the device session.
 - **B. Incorrect.** Converting CLI text to a string does not parse it.
@@ -1686,7 +1686,7 @@ D. Block promotion until BGPNeighbors is evaluated and passes.
 
 **Answer: D** · Objectives 3.4
 
-Source: [A218](operations-b.md).
+Source: [A218](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** The policy demands positive evidence, not just absence of failure.
 - **B. Incorrect.** Cleanup does not test BGP.
@@ -1724,7 +1724,7 @@ D. Catch exceptions after unsafe loading and continue.
 
 **Answer: A** · Objectives 3.6
 
-Source: [A232](operations-b.md).
+Source: [A232](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** SafeLoader restricts construction to supported safe tags; schema validation separately checks application semantics.
 - **B. Incorrect.** Size limits do not prevent unsafe object construction.
@@ -1760,7 +1760,7 @@ E. Encrypt future log files without changing their contents.
 
 **Answer: A, C** · Objectives 3.2
 
-Source: [A199](operations-a.md).
+Source: [A199](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** Filtering at emission prevents the credential entering downstream logs.
 - **B. Incorrect.** The failure itself is logged at ERROR.
@@ -1799,7 +1799,7 @@ D. Increase the SSH authentication timeout.
 
 **Answer: B** · Objectives 3.3
 
-Source: [A209](operations-a.md).
+Source: [A209](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Both probes use the same destination port successfully from one source.
 - **B. Correct.** The isolated counter delta identifies the relevant policy decision.
@@ -1834,7 +1834,7 @@ D. Compare uptime alone; pass when uptime decreases.
 
 **Answer: A** · Objectives 3.4
 
-Source: [A214](operations-b.md).
+Source: [A214](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** The required fields are preserved and state differs.
 - **B. Incorrect.** Identity alone misses the state regression.
@@ -1873,7 +1873,7 @@ D. Renew the certificate with a later notBefore.
 
 **Answer: C** · Objectives 3.5
 
-Source: [A227](operations-b.md).
+Source: [A227](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** A trust anchor does not change the validity interval.
 - **B. Incorrect.** Disabling checks bypasses the protection.
@@ -1910,7 +1910,7 @@ D. Reject the cross-origin redirect unless separately approved; never forward th
 
 **Answer: D** · Objectives 3.6
 
-Source: [A235](operations-b.md).
+Source: [A235](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** Method preservation does not extend credential authorization.
 - **B. Incorrect.** TLS does not establish that a destination is authorized for this token.
@@ -1949,7 +1949,7 @@ E. Check that root.exists() only.
 
 **Answer: A, B** · Objectives 3.6
 
-Source: [A237](operations-b.md).
+Source: [A237](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** A full match rejects separators and traversal tokens.
 - **B. Correct.** Resolved path containment verifies the destination boundary.
@@ -1988,7 +1988,7 @@ E. Add the filename to .gitignore and keep the token active.
 
 **Answer: A, C** · Objectives 3.6
 
-Source: [A240](operations-b.md).
+Source: [A240](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** Revocation invalidates the exposed credential.
 - **B. Incorrect.** Earlier commits remain accessible.
@@ -2028,7 +2028,7 @@ D. e4
 
 **Answer: A, C** · Objectives 3.2
 
-Source: [A192](operations-a.md).
+Source: [A192](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Correct.** local7 matches the audit rule.
 - **B. Incorrect.** This event meets the alert rule but not the local7 audit rule.
@@ -2063,7 +2063,7 @@ D. [r for r in records if (r['device_id'], r['phase'], r['outcome']) == (17, 'de
 
 **Answer: D** · Objectives 3.2
 
-Source: [A193](operations-a.md).
+Source: [A193](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Includes the failed discovery.
 - **B. Incorrect.** Includes device 18 and relies on message wording.
@@ -2102,7 +2102,7 @@ D. The description change is proven unrelated because descriptions can never aff
 
 **Answer: B** · Objectives 3.3
 
-Source: [A205](operations-a.md).
+Source: [A205](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Temporal adjacency and rollback alone do not establish causation.
 - **B. Correct.** Both sites lost the same remote prefixes and share the failed upstream dependency.
@@ -2142,7 +2142,7 @@ E. Use a single five-minute average as the complete incident record.
 
 **Answer: B, D** · Objectives 3.3
 
-Source: [A208](operations-a.md).
+Source: [A208](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-a.md).
 
 - **A. Incorrect.** Clearing counters is a write and can erase useful history.
 - **B. Correct.** Correlated deltas and transitions help identify the direction and timing of the fault.
@@ -2184,7 +2184,7 @@ D. Call self.passed() before the loop.
 
 **Answer: A** · Objectives 3.4
 
-Source: [A216](operations-b.md).
+Source: [A216](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Correct.** Each owned session gets an attempt, and failures remain visible.
 - **B. Incorrect.** An exception exits the loop and skips later devices.
@@ -2219,7 +2219,7 @@ D. Remove the state field from the gate.
 
 **Answer: C** · Objectives 3.4
 
-Source: [A219](operations-b.md).
+Source: [A219](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** A different peer could contain the desired string.
 - **B. Incorrect.** The default manufactures successful evidence when data is missing.
@@ -2260,7 +2260,7 @@ D. Set verify=True and change the URL to an IP address absent from the SAN.
 
 **Answer: B** · Objectives 3.5
 
-Source: [A223](operations-b.md).
+Source: [A223](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** cert configures client authentication, not server trust; verification remains disabled.
 - **B. Correct.** A CA bundle enables chain validation, while the matching hostname supports identity validation.
@@ -2299,7 +2299,7 @@ D. Endpoint D
 
 **Answer: B, C, D** · Objectives 3.5
 
-Source: [A230](operations-b.md).
+Source: [A230](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** The stated chain, name and time checks all succeed.
 - **B. Correct.** The identity mismatch fails verification.
@@ -2334,7 +2334,7 @@ D. Validate the original response against the schema and fail on the type mismat
 
 **Answer: D** · Objectives 3.6
 
-Source: [A239](operations-b.md).
+Source: [A239](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/operations-b.md).
 
 - **A. Incorrect.** The nonempty string 'false' is truthy in Python.
 - **B. Incorrect.** Converting before validation hides the contract violation and yields True.

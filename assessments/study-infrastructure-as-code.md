@@ -30,7 +30,7 @@ D. `http://gateway:80/`
 
 **Answer: D** · Objectives 2.5
 
-Source: [A139](infrastructure-as-code-b.md).
+Source: [A139](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Inside the collector, loopback refers to the collector. The 8080 publication belongs to the Docker host.
 - **B. Incorrect.** The service name resolves to the gateway container. That container listens on 80; 8080 is the host-side port.
@@ -74,7 +74,7 @@ D. `"if-index": "12", "rx-octets": 9007199254740993`
 
 **Answer: B** · Objectives 2.7
 
-Source: [A147](infrastructure-as-code-b.md).
+Source: [A147](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** The counter encoding is correct. A YANG `uint32` must be a JSON number.
 - **B. Correct.** RFC 7951 encodes `uint32` as a JSON number and `uint64` as a quoted decimal string. The string also preserves every digit in clients using binary64 for JSON numbers.
@@ -111,7 +111,7 @@ D. `git restore --source=HEAD --staged --worktree -- notes/incident.md`
 
 **Answer: C** · Objectives 2.1.c
 
-Source: [A154](infrastructure-as-code-c.md).
+Source: [A154](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** The default source for worktree-only restore is the index, which already holds the edited note. It leaves the note staged.
 - **B. Incorrect.** A mixed reset to `HEAD` copies `HEAD` into the entire index. The working-tree edits survive, but the VLAN edit also becomes unstaged.
@@ -155,7 +155,7 @@ E. Add a single resource group called `routers` for every device deployment.
 
 **Answer: A, C** · Objectives 2.3.c
 
-Source: [A133](infrastructure-as-code-b.md).
+Source: [A133](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** GitLab queues jobs with the same resource-group key across pipelines in the project. The expanded device ID allows different devices to use separate groups.
 - **B. Incorrect.** Interruptibility controls cancellation behavior. It does not serialize jobs.
@@ -200,7 +200,7 @@ D. git merge --ff-only feature
 
 **Answer: C** · Objectives 2.1.a
 
-Source: [A091](infrastructure-as-code-a.md).
+Source: [A091](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Creates a merge commit with both histories as parents.
 - **B. Incorrect.** Creates three separate commits.
@@ -244,7 +244,7 @@ D. git cherry-pick f00d123
 
 **Answer: D** · Objectives 2.1.b
 
-Source: [A094](infrastructure-as-code-a.md).
+Source: [A094](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Merging also incorporates the experimental controller commit.
 - **B. Incorrect.** Resets release to the development tip including the experimental change.
@@ -288,7 +288,7 @@ D. git revert --no-edit HEAD
 
 **Answer: A** · Objectives 2.1.c
 
-Source: [A096](infrastructure-as-code-a.md).
+Source: [A096](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Correct.** Soft reset moves the branch pointer without changing index or working tree.
 - **B. Incorrect.** Mixed reset also resets the index, leaving the changes unstaged.
@@ -330,7 +330,7 @@ D. git checkout b120000; git push origin main
 
 **Answer: C** · Objectives 2.1.e
 
-Source: [A100](infrastructure-as-code-a.md).
+Source: [A100](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Force push rewrites shared history.
 - **B. Incorrect.** Soft reset rewinds the branch and retains changes staged; a normal push cannot fast-forward remote main.
@@ -381,7 +381,7 @@ D. Remove depends_on and add restart: unless-stopped to cache.
 
 **Answer: B** · Objectives 2.5
 
-Source: [A114](infrastructure-as-code-a.md).
+Source: [A114](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Started does not guarantee health readiness.
 - **B. Correct.** Compose waits for a dependency marked service_healthy to pass its health check.
@@ -419,7 +419,7 @@ D. `git reset --hard feature`
 
 **Answer: B** · Objectives 2.1.a
 
-Source: [A121](infrastructure-as-code-b.md).
+Source: [A121](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Fast-forward moves main to the feature tip without a merge commit.
 - **B. Correct.** --no-ff creates a merge commit even when main is an ancestor of feature.
@@ -458,7 +458,7 @@ D. `git checkout --theirs templates/acl.j2 && git add templates/acl.j2 && git ch
 
 **Answer: C** · Objectives 2.1.b
 
-Source: [A123](infrastructure-as-code-b.md).
+Source: [A123](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Skip omits the selected commit.
 - **B. Incorrect.** Abort restores the pre-operation state.
@@ -501,7 +501,7 @@ D. Change the mount target to /app/overrides and recreate the container.
 
 **Answer: D** · Objectives 2.5
 
-Source: [A140](infrastructure-as-code-b.md).
+Source: [A140](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Read-only controls writes, not whether the mount obscures image files.
 - **B. Incorrect.** Startup ordering cannot change mount visibility.
@@ -539,7 +539,7 @@ D. `CMD ["sh", "-c", "python collector.py & tail -f /dev/null"]`
 
 **Answer: A** · Objectives 2.5
 
-Source: [A141](infrastructure-as-code-b.md).
+Source: [A141](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** The exec-form command makes the foreground collector the main container process, so its lifetime and exit status govern the container.
 - **B. Incorrect.** The shell exits immediately.
@@ -580,7 +580,7 @@ D. Set network_mode: host on both projects' services.
 
 **Answer: B** · Objectives 2.5
 
-Source: [A142](infrastructure-as-code-b.md).
+Source: [A142](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Project-scoped networks are separate by default and attaching every service violates isolation.
 - **B. Correct.** Both projects reference the existing external network; explicit membership limits shared connectivity to the selected services while retaining their default-network access.
@@ -630,7 +630,7 @@ D. Add "ei:router-id": "192.0.2.1" at the JSON root.
 
 **Answer: C** · Objectives 2.7
 
-Source: [A149](infrastructure-as-code-b.md).
+Source: [A149](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** A container is encoded as an object, not null.
 - **B. Incorrect.** Omitting the presence container disables the requested feature.
@@ -667,7 +667,7 @@ D. git cherry-pick --signoff 8f1a2b3
 
 **Answer: A** · Objectives 2.1.b
 
-Source: [A153](infrastructure-as-code-c.md).
+Source: [A153](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** The -x option appends the original commit reference to the new commit message for a conflict-free pick.
 - **B. Incorrect.** This applies changes without creating the required commit.
@@ -705,7 +705,7 @@ D. Set allow_failure: true.
 
 **Answer: C** · Objectives 2.2
 
-Source: [A157](infrastructure-as-code-c.md).
+Source: [A157](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** The job has not started, so pip is not involved.
 - **B. Incorrect.** This drops a required environment constraint.
@@ -750,7 +750,7 @@ D. The worker can reach the database over backend and can use uplink for externa
 
 **Answer: D** · Objectives 2.5
 
-Source: [A170](infrastructure-as-code-c.md).
+Source: [A170](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Both services share backend.
 - **B. Incorrect.** Network membership is per service; the worker does not automatically route database traffic externally.
@@ -800,7 +800,7 @@ D. {"edge-address:interface":{"static-ip":"192.0.2.10"}}
 
 **Answer: B** · Objectives 2.7
 
-Source: [A179](infrastructure-as-code-c.md).
+Source: [A179](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** The two leaves belong to mutually exclusive cases.
 - **B. Correct.** The dynamic case alone is selected; the empty leaf uses the RFC 7951 encoding.
@@ -840,7 +840,7 @@ D. git status --short
 
 **Answer: A** · Objectives 2.1.a
 
-Source: [A122](infrastructure-as-code-b.md).
+Source: [A122](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** Compares the index with HEAD and displays the patch.
 - **B. Incorrect.** Lists paths rather than the patch.
@@ -877,7 +877,7 @@ D. git revert v1.0
 
 **Answer: B** · Objectives 2.1.d
 
-Source: [A155](infrastructure-as-code-c.md).
+Source: [A155](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Moves the current branch.
 - **B. Correct.** Detaches HEAD at the tag without moving main.
@@ -913,7 +913,7 @@ D. git checkout a1a1a1a
 
 **Answer: C** · Objectives 2.1.e
 
-Source: [A156](infrastructure-as-code-c.md).
+Source: [A156](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Moves main and discards later history from its tip.
 - **B. Incorrect.** Attempts to invert the original change again.
@@ -949,7 +949,7 @@ D. Reject duplicate mapping keys before schema validation.
 
 **Answer: D** · Objectives 2.7
 
-Source: [A150](infrastructure-as-code-b.md).
+Source: [A150](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Silently loses the second request.
 - **B. Incorrect.** Silently loses the first request.
@@ -991,7 +991,7 @@ D. {"site":"east","id":120}, {"site":"west","id":"120"}
 
 **Answer: A** · Objectives 2.7
 
-Source: [A177](infrastructure-as-code-c.md).
+Source: [A177](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** The composite keys differ and both IDs are numeric.
 - **B. Incorrect.** The complete key is duplicated.
@@ -1029,7 +1029,7 @@ D. Cache the previous job log.
 
 **Answer: B** · Objectives 2.2
 
-Source: [A129](infrastructure-as-code-b.md).
+Source: [A129](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Relies on undeclared state.
 - **B. Correct.** Installs the declared dependency in a clean environment.
@@ -1065,7 +1065,7 @@ D. git revert HEAD
 
 **Answer: B** · Objectives 2.1.c
 
-Source: [A124](infrastructure-as-code-b.md).
+Source: [A124](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Soft reset keeps the changes staged.
 - **B. Correct.** Mixed reset moves HEAD and resets the index while retaining working-tree changes.
@@ -1107,7 +1107,7 @@ D. git checkout --ours -- vlans.yml
 
 **Answer: C** · Objectives 2.1.d
 
-Source: [A098](infrastructure-as-code-a.md).
+Source: [A098](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Explicit HEAD restores both index and working tree to the committed version.
 - **B. Incorrect.** Path reset changes the index, not the working tree.
@@ -1145,7 +1145,7 @@ D. Test discovery paths and naming conventions
 
 **Answer: D** · Objectives 2.2
 
-Source: [A159](infrastructure-as-code-c.md).
+Source: [A159](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Test failures normally return 1.
 - **B. Incorrect.** Interruption normally returns 2.
@@ -1184,7 +1184,7 @@ D. Move cleanup immediately before run_checks.
 
 **Answer: A** · Objectives 2.4
 
-Source: [A169](infrastructure-as-code-c.md).
+Source: [A169](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** Finally executes on ordinary exception unwinding and targets the owned lab.
 - **B. Incorrect.** Other stopped labs may belong to other users.
@@ -1222,7 +1222,7 @@ D. git reset --hard main
 
 **Answer: A** · Objectives 2.1.d
 
-Source: [A099](infrastructure-as-code-a.md).
+Source: [A099](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Correct.** Creates a branch at the detached commit.
 - **B. Incorrect.** Points at main instead.
@@ -1260,7 +1260,7 @@ D. Increase Python recursion limit.
 
 **Answer: C** · Objectives 2.2
 
-Source: [A104](infrastructure-as-code-a.md).
+Source: [A104](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** No test has started.
 - **B. Incorrect.** Artifact collection happens after execution.
@@ -1298,7 +1298,7 @@ D. Rename the node.
 
 **Answer: B** · Objectives 2.4
 
-Source: [A136](infrastructure-as-code-b.md).
+Source: [A136](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Restart can retain state.
 - **B. Correct.** Wipe resets node state; the scenario authorizes destructive reset.
@@ -1336,7 +1336,7 @@ D. description only
 
 **Answer: D** · Objectives 2.7
 
-Source: [A178](infrastructure-as-code-c.md).
+Source: [A178](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Operational state is not configuration.
 - **B. Incorrect.** Includes a config false leaf.
@@ -1377,7 +1377,7 @@ D. {"urn:acme:port:port":{"name":"eth0"}}
 
 **Answer: C** · Objectives 2.7
 
-Source: [A180](infrastructure-as-code-c.md).
+Source: [A180](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** YANG prefix is not the JSON namespace identifier.
 - **B. Incorrect.** Top-level member requires qualification.
@@ -1417,7 +1417,7 @@ D. git reset --soft HEAD
 
 **Answer: B** · Objectives 2.1.a
 
-Source: [A093](infrastructure-as-code-a.md).
+Source: [A093](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Continues the merge rather than abandoning it.
 - **B. Correct.** Aborts the in-progress merge and reconstructs the clean pre-merge state.
@@ -1456,7 +1456,7 @@ D. Clear the device startup configuration.
 
 **Answer: C** · Objectives 2.2
 
-Source: [A102](infrastructure-as-code-a.md).
+Source: [A102](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Argument validation fails independently of SSH timeout.
 - **B. Incorrect.** An unverified parameter change can alter deployment semantics.
@@ -1493,7 +1493,7 @@ D. rc=0; pytest -q || rc=$?; python report.py; exit "$rc"
 
 **Answer: D** · Objectives 2.2
 
-Source: [A103](infrastructure-as-code-a.md).
+Source: [A103](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Explicitly suppresses the test failure.
 - **B. Incorrect.** Skips the report when tests fail.
@@ -1531,7 +1531,7 @@ D. Leave the bridge and configure a higher OSPF cost on Gi0/2.
 
 **Answer: A** · Objectives 2.4
 
-Source: [A111](infrastructure-as-code-a.md).
+Source: [A111](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Correct.** Removes the Layer 2 path from the routing experiment to the campus while preserving the internal adjacency.
 - **B. Incorrect.** A different timer is not a durable isolation boundary.
@@ -1569,7 +1569,7 @@ D. Move the same token to a different variable name.
 
 **Answer: B** · Objectives 2.2
 
-Source: [A130](infrastructure-as-code-b.md).
+Source: [A130](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Masking does not revoke a credential already exposed.
 - **B. Correct.** Containment limits further disclosure; revocation or rotation invalidates the leaked value, and removing the debug output prevents recurrence.
@@ -1608,7 +1608,7 @@ D. Rerun deployment on all three without inspecting state.
 
 **Answer: C** · Objectives 2.3.d
 
-Source: [A134](infrastructure-as-code-b.md).
+Source: [A134](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** The policy excludes untouched devices and backups are device-specific.
 - **B. Incorrect.** Promotion would expand the incident before recovery.
@@ -1648,7 +1648,7 @@ D. Reject the candidate as written; correct the management permit and verify an 
 
 **Answer: D** · Objectives 2.3.b
 
-Source: [A162](infrastructure-as-code-c.md).
+Source: [A162](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** The earlier matching deny takes precedence.
 - **B. Incorrect.** Encryption does not bypass an IP ACL.
@@ -1688,7 +1688,7 @@ D. Configure every discovered interface with the same point-to-point address.
 
 **Answer: A** · Objectives 2.4
 
-Source: [A166](infrastructure-as-code-c.md).
+Source: [A166](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** The topology and device evidence agree on the actual test interface.
 - **B. Incorrect.** The first interface is not the approved virtual link and already has an address.
@@ -1729,7 +1729,7 @@ D. Deploy the fresh payload because NetBox is authoritative.
 
 **Answer: B** · Objectives 2.6
 
-Source: [A174](infrastructure-as-code-c.md).
+Source: [A174](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Stable identity does not establish that the approved intent remains current.
 - **B. Correct.** The digest mismatch shows the relevant intent changed; reapproval restores the required link between intent and authorization.
@@ -1768,7 +1768,7 @@ D. Every merge always uses the tip of main as the merge base.
 
 **Answer: C** · Objectives 2.1.a
 
-Source: [A152](infrastructure-as-code-c.md).
+Source: [A152](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** S is an ordinary single-parent commit.
 - **B. Incorrect.** Squashing does not rewrite the source branch's ancestry.
@@ -1808,7 +1808,7 @@ E. The staged version of intent.yml survives in the index.
 
 **Answer: A, C** · Objectives 2.1.c
 
-Source: [A097](infrastructure-as-code-a.md).
+Source: [A097](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Correct.** Both index and worktree are reset to HEAD.
 - **B. Incorrect.** The untracked file does not obstruct a tracked path, so it remains.
@@ -1852,7 +1852,7 @@ D. Pass if the existing name is excluded from validation.
 
 **Answer: B** · Objectives 2.3.b
 
-Source: [A106](infrastructure-as-code-a.md).
+Source: [A106](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** One free ID does not satisfy the two-ID invariant.
 - **B. Correct.** The occupied ID violates an explicit allocation policy; no write should occur.
@@ -1888,7 +1888,7 @@ E. The count field proves all three device records are already present in result
 
 **Answer: B, C** · Objectives 2.6
 
-Source: [A117](infrastructure-as-code-a.md).
+Source: [A117](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** The unseen record has not been retrieved.
 - **B. Correct.** The results array has two entries.
@@ -1927,7 +1927,7 @@ D. Delete every lab labelled ospf-test after either job finishes.
 
 **Answer: C** · Objectives 2.4
 
-Source: [A135](infrastructure-as-code-b.md).
+Source: [A135](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Display labels are not unique in this fixture.
 - **B. Incorrect.** Concurrent resets would contaminate both jobs.
@@ -1962,7 +1962,7 @@ D. Report an unexpected interface and require ownership and deletion authorizati
 
 **Answer: D** · Objectives 2.6
 
-Source: [A146](infrastructure-as-code-b.md).
+Source: [A146](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Completeness does not establish ownership or authorization.
 - **B. Incorrect.** Automatic adoption changes approved intent without review.
@@ -2002,7 +2002,7 @@ E. Disable dependency resolution without provisioning its dependencies.
 
 **Answer: A, C** · Objectives 2.2
 
-Source: [A158](infrastructure-as-code-c.md).
+Source: [A158](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** A constraint restricts the permitted transitive version.
 - **B. Incorrect.** Unbounded updates introduce new variation.
@@ -2044,7 +2044,7 @@ D. Set the job timeout to 3 days and leave the expiration unchanged.
 
 **Answer: B** · Objectives 2.3.d
 
-Source: [A165](infrastructure-as-code-c.md).
+Source: [A165](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** This would not upload the report on ordinary job failure.
 - **B. Correct.** Three days exceeds the 48-hour minimum; always preserves upload on failure and the default job failure behavior remains unchanged.
@@ -2228,7 +2228,7 @@ D. `git reset HEAD -- intent/vlan210.yml`, then `git merge --continue`.
 
 **Answer: B** · Objectives 2.1.a
 
-Source: [A092](infrastructure-as-code-a.md).
+Source: [A092](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** The goal includes inspecting the staged resolution before recording it. An all-path commit stages and commits in one step without the specified review.
 - **B. Correct.** Adding the resolved file replaces the unmerged index entries with the reviewed content. The cached diff lets the engineer inspect the proposed resolution, and continuing completes the merge.
@@ -2273,7 +2273,7 @@ D. Cherry-pick `e9661b0` again with `-x` to replay the missing field introductio
 
 **Answer: C** · Objectives 2.1.b
 
-Source: [A095](infrastructure-as-code-a.md).
+Source: [A095](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** The success line shows the pick already made a commit. There is no ongoing pick to continue.
 - **B. Incorrect.** A branch merge also includes the experimental controller commit, exceeding the authorization.
@@ -2313,7 +2313,7 @@ D. `git restore --source=v2.4.1 --worktree -- templates/edge-acl.j2`
 
 **Answer: C** · Objectives 2.1.d
 
-Source: [A125](infrastructure-as-code-b.md).
+Source: [A125](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** This form restores from the index. The current release version is staged there.
 - **B. Incorrect.** A detached checkout moves HEAD to the tag and switches the tree; it does not stage the ACL change for the release branch.
@@ -2354,7 +2354,7 @@ D. `git revert -m 1 c2e4a6a`
 
 **Answer: D** · Objectives 2.1.e
 
-Source: [A126](infrastructure-as-code-b.md).
+Source: [A126](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** A merge has more than one parent; Git requires a mainline selection for this revert.
 - **B. Incorrect.** The second parent is the feature tip. Using it treats that tree as the mainline, so the inversion is relative to the wrong baseline.
@@ -2407,7 +2407,7 @@ D. List only `lint` and add `out/intent.json` to `prevalidate`'s own artifact pa
 
 **Answer: A** · Objectives 2.2
 
-Source: [A127](infrastructure-as-code-b.md).
+Source: [A127](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** Both jobs become scheduling dependencies. Only the renderer supplies the file, and the `needs` entry requests its download.
 - **B. Incorrect.** The scheduling is correct but the only needed file is on the renderer. Disabling the renderer's artifact download leaves the file absent.
@@ -2447,7 +2447,7 @@ D. Add a GitLab runner tag named `v2.4.1` to the runner and job.
 
 **Answer: C** · Objectives 2.2
 
-Source: [A128](infrastructure-as-code-b.md).
+Source: [A128](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** GitLab evaluates workflow rules to decide whether it creates a pipeline. Job rules cannot admit a pipeline that workflow excluded.
 - **B. Incorrect.** The workflow would now admit tag pipelines but lose the intended branch pipelines.
@@ -2497,7 +2497,7 @@ D. Let the review build fetch a live controller token and remove it from the job
 
 **Answer: C** · Objectives 2.3.a
 
-Source: [A161](infrastructure-as-code-c.md).
+Source: [A161](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Variable masking affects applicable job log output. The value serialized in the JSON artifact remains available to artifact readers.
 - **B. Incorrect.** Publishing the secret separately still gives artifact readers access to it. The issue is credential distribution through the build.
@@ -2543,7 +2543,7 @@ D. Build an index by `(routing_domain, mgmt_ip)` and reject if distinct devices 
 
 **Answer: D** · Objectives 2.3.b
 
-Source: [A132](infrastructure-as-code-b.md).
+Source: [A132](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Devices on a shared management domain still collide when their names differ. This key would miss sw17 and sw18.
 - **B. Incorrect.** Global uniqueness also rejects this fixture but would wrongly exclude reuse between isolated management domains.
@@ -2582,7 +2582,7 @@ E. Run the deploy job on the same runner tag as build.
 
 **Answer: A, C** · Objectives 2.3.c
 
-Source: [A107](infrastructure-as-code-a.md).
+Source: [A107](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Correct.** Retrieving the original artifact eliminates a second render against changed inputs and makes the reviewed payload available to deploy.
 - **B. Incorrect.** A matching first line gives no evidence that the rest of the candidate equals the approved bytes.
@@ -2640,7 +2640,7 @@ E. Add an artifacts expiration to `deploy`.
 
 **Answer: B, D** · Objectives 2.3.d
 
-Source: [A108](infrastructure-as-code-a.md).
+Source: [A108](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** A manual promotion would still be eligible despite a failed optional job. It does not enforce the gate.
 - **B. Correct.** A normal failing postcheck blocks later on-success stages. This makes actual neighbor recovery part of the success condition.
@@ -2691,7 +2691,7 @@ D. Install the approved 17.12.04a image and a matching image definition under `c
 
 **Answer: D** · Objectives 2.4
 
-Source: [A137](infrastructure-as-code-b.md).
+Source: [A137](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** The topology already names the requested definition. Naming it again does not install a VM image or its definition.
 - **B. Incorrect.** The server could start a different software release, which fails the required reproduction constraint.
@@ -2729,7 +2729,7 @@ D. Open SSH at 22 seconds and mark the baseline route check passed since the man
 
 **Answer: C** · Objectives 2.4
 
-Source: [A168](infrastructure-as-code-c.md).
+Source: [A168](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** The lab state indicates the lab was started. The transcript shows that authenticated command execution is still unavailable soon after.
 - **B. Incorrect.** A node can be booted before the management service accepts sessions. The evidence would still be incomplete.
@@ -2777,7 +2777,7 @@ D. `docker compose restart --no-deps runner`
 
 **Answer: A** · Objectives 2.5
 
-Source: [A172](infrastructure-as-code-c.md).
+Source: [A172](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** The flag removes the project's declared nonexternal named volume. Compose excludes external volumes from removal, so cml-captures remains available.
 - **B. Incorrect.** The containers and project network are removed, but the named work volume survives and would be reused.
@@ -2822,7 +2822,7 @@ D. Remove `links` and configure `database` as a network alias on `reporter` unde
 
 **Answer: C** · Objectives 2.5
 
-Source: [A173](infrastructure-as-code-c.md).
+Source: [A173](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Declaring a dependency sets startup ordering. It does not define the hostname `database`.
 - **B. Incorrect.** Publishing a port changes host reachability but does not add the missing alias on the project network.
@@ -2872,7 +2872,7 @@ D. Require site ID 14 and active status. Use address 192.0.2.33 for ID 33 becaus
 
 **Answer: A** · Objectives 2.6
 
-Source: [A115](infrastructure-as-code-a.md).
+Source: [A115](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Correct.** The filters enforce approved site and lifecycle status. ID 31 has the required address and ID 33 produces an explicit missing-data result without becoming a target.
 - **B. Incorrect.** Global status and address filtering includes a different site. Deduplicating by name can select the wrong edge01.
@@ -2918,7 +2918,7 @@ D. Drop the sample as an incomplete record and retry until the two names match.
 
 **Answer: B** · Objectives 2.6
 
-Source: [A116](infrastructure-as-code-a.md).
+Source: [A116](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** The working configuration is an observation. Updating NetBox based on the latest read would erase approved intent without review.
 - **B. Correct.** This preserves both inputs for a reviewer to determine what happened and choose the appropriate remediation.
@@ -2969,7 +2969,7 @@ D. Change the top-level name to `cv:service` and retain `label`.
 
 **Answer: B** · Objectives 2.7
 
-Source: [A120](infrastructure-as-code-a.md).
+Source: [A120](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** YAML syntax checks permit the key. The model declares a leaf named vlan-label, so strict validation rejects the undeclared label.
 - **B. Correct.** The edit aligns the input with the YANG leaf while preserving its string value. The qualified top-level container name already uses the module name.
@@ -3017,7 +3017,7 @@ D. `"log-changes": [null]`
 
 **Answer: D** · Objectives 2.7
 
-Source: [A148](infrastructure-as-code-b.md).
+Source: [A148](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** A bare JSON null does not have the representation RFC 7951 defines for a YANG empty leaf.
 - **B. Incorrect.** A boolean true encodes a YANG boolean. This leaf carries presence and has type empty.
@@ -3058,7 +3058,7 @@ D. The image is automatically removed.
 
 **Answer: B** · Objectives 2.5
 
-Source: [A113](infrastructure-as-code-a.md).
+Source: [A113](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-a.md).
 
 - **A. Incorrect.** Down without -v does not remove declared named volumes.
 - **B. Correct.** The project volume survives and is mounted again.
@@ -3093,7 +3093,7 @@ D. Trust the manifest because the commit string has seven characters.
 
 **Answer: A, C** · Objectives 2.3.a
 
-Source: [A131](infrastructure-as-code-b.md).
+Source: [A131](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** A trusted manifest binds the expected bytes.
 - **B. Incorrect.** An attacker can replace both artifact and unsigned digest.
@@ -3132,7 +3132,7 @@ D. Mark the test skipped because the nodes started.
 
 **Answer: C** · Objectives 2.4
 
-Source: [A138](infrastructure-as-code-b.md).
+Source: [A138](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Link state does not prove the intended forwarding behavior.
 - **B. Incorrect.** Adjacency alone does not guarantee a particular prefix.
@@ -3167,7 +3167,7 @@ D. Retrieve device ID 31 and verify site ID 8 before generating inventory.
 
 **Answer: D** · Objectives 2.6
 
-Source: [A143](infrastructure-as-code-b.md).
+Source: [A143](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Incorrect.** Result ordering is not authorization.
 - **B. Incorrect.** The other site is outside scope.
@@ -3207,7 +3207,7 @@ D. Mark the CI variable masked but still render its value into this artifact.
 
 **Answer: A** · Objectives 2.6
 
-Source: [A145](infrastructure-as-code-b.md).
+Source: [A145](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-b.md).
 
 - **A. Correct.** Separates nonsecret inventory data from runtime credentials.
 - **B. Incorrect.** Base64 is reversible encoding.
@@ -3247,7 +3247,7 @@ D. Set forks=1 and deploy all hosts.
 
 **Answer: A, C** · Objectives 2.3.c
 
-Source: [A163](infrastructure-as-code-c.md).
+Source: [A163](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Correct.** The limit intersects the play's hosts with sw02.
 - **B. Incorrect.** Serial limits batch size, not total scope.
@@ -3285,7 +3285,7 @@ D. Inject the fault without checking the initial topology.
 
 **Answer: B** · Objectives 2.4
 
-Source: [A167](infrastructure-as-code-c.md).
+Source: [A167](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** Violates the explicit isolation constraint.
 - **B. Correct.** Exercises both negative and restoration paths with bounded scope.
@@ -3320,7 +3320,7 @@ D. Replace the previous snapshot with [11,12] and proceed.
 
 **Answer: C** · Objectives 2.6
 
-Source: [A176](infrastructure-as-code-c.md).
+Source: [A176](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/infrastructure-as-code-c.md).
 
 - **A. Incorrect.** A partial page is not the full inventory.
 - **B. Incorrect.** 503 is a failed retrieval, not absence evidence.

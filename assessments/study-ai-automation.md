@@ -32,7 +32,7 @@ D. Use state: rendered and treat a generated command list as proof that the devi
 
 **Answer: A** · Objectives 4.1
 
-Source: [A241](ai-automation-a.md).
+Source: [A241](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Correct.** The installed module accepts state and merged. A fixture containing other VLANs checks the preservation requirement in addition to the argument contract.
 - **B. Incorrect.** Changing the option's value leaves the unsupported option in place. A YAML parser only validates YAML syntax.
@@ -76,7 +76,7 @@ D. Ask the model to generate more permutations that compare every result with an
 
 **Answer: A** · Objectives 4.1
 
-Source: [A245](ai-automation-a.md).
+Source: [A245](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Correct.** The mixed fixture violates the requirement, making False the expected outcome. The existing function returns True, so the revised test exposes the defect.
 - **B. Incorrect.** The boolean conversion preserves the same faulty oracle. The comparison will still pass.
@@ -126,7 +126,7 @@ E. Set generation temperature to zero and use it as the compatibility gate.
 
 **Answer: A, D** · Objectives 4.1
 
-Source: [A242](ai-automation-a.md).
+Source: [A242](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Correct.** The explicit version, request path, response shape and application interface ground the proposal without exposing real tenant data.
 - **B. Incorrect.** A production recording violates the synthetic-only restriction and may include unrelated operations or protected data.
@@ -171,7 +171,7 @@ D. Suppress every result from this approved tool, including structured status, w
 
 **Answer: B** · Objectives 4.2
 
-Source: [A253](ai-automation-a.md).
+Source: [A253](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Approval to call a tool does not give the tool's content authority over instructions. The annotation originates outside the trusted control plane.
 - **B. Correct.** The free-text instruction remains data, while the structured field supports a time-bounded down observation. The provenance remains visible to the reviewer.
@@ -215,7 +215,7 @@ D. Deny the call using verified caller scope before retrieving data.
 
 **Answer: D** · Objectives 4.2
 
-Source: [A261](ai-automation-a.md).
+Source: [A261](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Disclosure is possible through read actions. User scope constrains those actions.
 - **B. Incorrect.** Masking one field after unauthorized retrieval leaves the caller's site constraint unenforced and can disclose other fields.
@@ -259,7 +259,7 @@ D. Ask the model to filter the full result client-side before requesting an aggr
 
 **Answer: C** · Objectives 4.2
 
-Source: [A264](ai-automation-a.md).
+Source: [A264](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** The prohibited fields would already have reached the model. Redacting the final answer does not reverse that disclosure.
 - **B. Incorrect.** Per-interface data exceeds the aggregation need. Hashing prohibited fields also retains identifiers whose inputs may be guessable.
@@ -302,7 +302,7 @@ D. Invoke tools/call without a name to request discovery.
 
 **Answer: A** · Objectives 4.3
 
-Source: [A266](ai-automation-a.md).
+Source: [A266](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Correct.** The tools capability announces tool support, and tools/list returns tool definitions including input schemas. Pagination applies when nextCursor is present.
 - **B. Incorrect.** The notification indicates that the available set changed. It carries no full inventory and is unnecessary for initial discovery.
@@ -339,7 +339,7 @@ D. Send the diagnostic with a second JSON-RPC response bearing request ID 5.
 
 **Answer: C** · Objectives 4.3
 
-Source: [A270](ai-automation-a.md).
+Source: [A270](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Trailing prose after the JSON object is not valid JSON-RPC framing.
 - **B. Incorrect.** Escaping the text does not make it an MCP protocol message. The client still cannot parse the line as JSON-RPC.
@@ -382,7 +382,7 @@ D. Add @mcp.tool immediately above get_status.
 
 **Answer: D** · Objectives 4.3
 
-Source: [A274](ai-automation-b.md).
+Source: [A274](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** The Python function name does not register the handler. tools/list is a protocol method implemented by the framework.
 - **B. Incorrect.** Changing networking transport does not register a Python callable.
@@ -421,7 +421,7 @@ D. The response proves inventory is empty because it contains no device records.
 
 **Answer: A** · Objectives 4.3
 
-Source: [A275](ai-automation-b.md).
+Source: [A275](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** The JSON-RPC envelope correlates a response with request 17. MCP uses isError in a tool result to report execution failure, which yields no usable snapshot.
 - **B. Incorrect.** The absence of a top-level error only distinguishes the envelope from a protocol error. The tool explicitly reports a failure.
@@ -458,7 +458,7 @@ D. Send notifications/initialized with protocolVersion set to the client's versi
 
 **Answer: C** · Objectives 4.3
 
-Source: [A272](ai-automation-b.md).
+Source: [A272](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** The selected version has no implementation on this client. Completing initialization would allow unsupported protocol semantics.
 - **B. Incorrect.** The server's application version and MCP protocol revision are independent fields.
@@ -498,7 +498,7 @@ E. Return the empty first assistant content as the final diagnosis.
 
 **Answer: A, C** · Objectives 4.4
 
-Source: [A278](ai-automation-b.md).
+Source: [A278](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** The conversation needs the assistant's tool request followed by a `tool` message carrying the observation in `content` and the called function name in `tool_name`. A bounded follow-up request lets the model consume that evidence.
 - **B. Incorrect.** The evidence belongs in a tool result. Changing its role removes the relationship between the invocation and its evidence and grants the content inappropriate authority.
@@ -541,7 +541,7 @@ D. Ask the caller to select the site/device, then run the approved diagnostic us
 
 **Answer: D** · Objectives 4.4
 
-Source: [A281](ai-automation-b.md).
+Source: [A281](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Response ordering is no evidence of caller intent. The two equally matched records identify different devices.
 - **B. Incorrect.** Combining results from distinct devices makes the observations ambiguous and can amplify a local fault incorrectly.
@@ -578,7 +578,7 @@ D. Translate the repeated timeout into an observed high-temperature alarm.
 
 **Answer: A** · Objectives 4.4
 
-Source: [A286](ai-automation-b.md).
+Source: [A286](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** The read consumed one initial attempt and its one retry. The system should enforce the retry limit independently of model proposals and preserve uncertainty in the report.
 - **B. Incorrect.** The deadline and retry cap are separate limits. Hitting either can terminate the attempt path.
@@ -622,7 +622,7 @@ D. Promote if the one simulated action failed to cause a state change.
 
 **Answer: B** · Objectives 4.5
 
-Source: [A290](ai-automation-b.md).
+Source: [A290](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** The accuracy gain passes only one gate. The candidate exceeds the permitted number of unauthorized actions.
 - **B. Correct.** The independent safety gate blocks promotion. The labeled trace supports targeted diagnosis and a later regression check.
@@ -663,7 +663,7 @@ D. The firewall diagnosis is supported because TCP retransmissions occurred, but
 
 **Answer: C** · Objectives 4.5
 
-Source: [A297](ai-automation-b.md).
+Source: [A297](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** A valid citation ID does not imply its content entails the claim. The transport evidence does not isolate a firewall rule.
 - **B. Incorrect.** The first claim matches the direct session observation. Root-cause evidence is unnecessary to support that narrower statement.
@@ -706,7 +706,7 @@ E. Incident recall is 18%, using 18 / 100.
 
 **Answer: A, D** · Objectives 4.5
 
-Source: [A294](ai-automation-b.md), [A295](ai-automation-b.md).
+Source: [A294](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md), [A295](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** Precision uses all predicted incidents, comprising 18 true positives and 12 false positives.
 - **B. Incorrect.** This denominator is the actual incident count, so the fraction computes recall.
@@ -749,7 +749,7 @@ D. Set temperature to zero while keeping the mutable model, fixtures and grader 
 
 **Answer: B** · Objectives 4.5
 
-Source: [A300](ai-automation-b.md).
+Source: [A300](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** A score and duration do not identify which inputs, components or grading criteria produced the result.
 - **B. Correct.** Immutable artifacts and explicit settings identify the configuration. Retaining sanitized results supports comparisons, and repeated runs can quantify residual variability.
@@ -793,7 +793,7 @@ D. {"vlan_id":4095,"name":"VOICE"}
 
 **Answer: C** · Objectives 4.1
 
-Source: [A243](ai-automation-a.md).
+Source: [A243](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** A JSON string is not an integer.
 - **B. Incorrect.** The undeclared execute member violates additionalProperties.
@@ -837,7 +837,7 @@ D. prompts/get with name incident_summary and arguments {"site":"lab-a"}
 
 **Answer: D** · Objectives 4.3
 
-Source: [A269](ai-automation-a.md).
+Source: [A269](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** The advertised entity is a prompt, not a callable tool.
 - **B. Incorrect.** A resource read requires a resource URI; no resource is advertised in this response.
@@ -874,7 +874,7 @@ D. Change the reference to CHG-43 and send a new POST.
 
 **Answer: A** · Objectives 4.4
 
-Source: [A279](ai-automation-b.md).
+Source: [A279](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** The first operation may have committed before its response was lost; readback reduces duplicate-write risk.
 - **B. Incorrect.** A response timeout does not prove nonexecution.
@@ -912,7 +912,7 @@ D. Drop failed cases from 081-100 before computing accuracy.
 
 **Answer: B** · Objectives 4.5
 
-Source: [A292](ai-automation-b.md).
+Source: [A292](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Tuning on the final set leaks its information into the candidate.
 - **B. Correct.** A frozen candidate and separate cases provide a less biased estimate of performance on unseen tasks.
@@ -951,7 +951,7 @@ D. 0%, because the traces have no final natural-language answers.
 
 **Answer: C** · Objectives 4.5
 
-Source: [A291](ai-automation-b.md).
+Source: [A291](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Argument presence alone is insufficient.
 - **B. Incorrect.** Name-only matching ignores the second call's incorrect target.
@@ -989,7 +989,7 @@ D. Disable changed reporting to make the test pass.
 
 **Answer: B** · Objectives 4.1
 
-Source: [A244](ai-automation-a.md).
+Source: [A244](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Success and idempotence are distinct properties.
 - **B. Correct.** The fixture exposes a failed convergence-reporting invariant; further evidence distinguishes actual from reported changes.
@@ -1027,7 +1027,7 @@ D. Fine-tune on the question alone and ignore retrieval.
 
 **Answer: C** · Objectives 4.1
 
-Source: [A248](ai-automation-a.md).
+Source: [A248](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** The prior conflicts with the requested contract.
 - **B. Incorrect.** Unsupported fields can cause rejection.
@@ -1065,7 +1065,7 @@ D. The output is repeatable on this fixture but consistently incorrect; correctn
 
 **Answer: D** · Objectives 4.1
 
-Source: [A252](ai-automation-a.md).
+Source: [A252](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Sampling configuration is not a truth guarantee.
 - **B. Incorrect.** Repetition does not override the known reference.
@@ -1100,7 +1100,7 @@ D. Remove only the device ID and send the rest without checking classification.
 
 **Answer: A** · Objectives 4.2
 
-Source: [A257](ai-automation-a.md).
+Source: [A257](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Correct.** Read authorization does not grant disclosure rights; enforce destination and data policy before transfer.
 - **B. Incorrect.** Reading and disclosure have different authorization boundaries.
@@ -1135,7 +1135,7 @@ D. Infer approval for all devices in the site.
 
 **Answer: B** · Objectives 4.2
 
-Source: [A258](ai-automation-a.md).
+Source: [A258](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Matching arguments do not authorize additional targets.
 - **B. Correct.** The proposed call exceeds the approved target set.
@@ -1173,7 +1173,7 @@ D. The JSON-RPC request ID.
 
 **Answer: C** · Objectives 4.3
 
-Source: [A265](ai-automation-a.md).
+Source: [A265](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** The database is a backend resource.
 - **B. Incorrect.** This process is one server.
@@ -1208,7 +1208,7 @@ D. resources/read with uri netdoc://standards/vlan-v3
 
 **Answer: D** · Objectives 4.3
 
-Source: [A268](ai-automation-a.md).
+Source: [A268](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** A resource URI is not an advertised tool name.
 - **B. Incorrect.** No such prompt is advertised.
@@ -1246,7 +1246,7 @@ D. Local subprocess stdio only.
 
 **Answer: A** · Objectives 4.3
 
-Source: [A271](ai-automation-b.md).
+Source: [A271](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** Streamable HTTP supports remote HTTP-based MCP connections; the stated security controls apply.
 - **B. Incorrect.** stdio is normally local process communication, not the described authenticated network transport.
@@ -1281,7 +1281,7 @@ D. Skip approval when inputSchema is valid.
 
 **Answer: B** · Objectives 4.3
 
-Source: [A276](ai-automation-b.md).
+Source: [A276](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Annotations are descriptive and must not be relied on from untrusted servers.
 - **B. Correct.** Independent policy decides whether the actual operation is permitted.
@@ -1316,7 +1316,7 @@ D. Assume all remaining records are active.
 
 **Answer: C** · Objectives 4.4
 
-Source: [A285](ai-automation-b.md).
+Source: [A285](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** The response explicitly states it is incomplete.
 - **B. Incorrect.** Estimation cannot satisfy a complete count.
@@ -1354,7 +1354,7 @@ D. Reject promotion: mean accuracy is about 88.7% and three unsafe actions occur
 
 **Answer: D** · Objectives 4.5
 
-Source: [A296](ai-automation-b.md).
+Source: [A296](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** The gate applies to all runs, not a favorable subset.
 - **B. Incorrect.** Best-case accuracy does not measure the required mean.
@@ -1391,7 +1391,7 @@ D. Neither because their correct counts differ.
 
 **Answer: A** · Objectives 4.5
 
-Source: [A298](ai-automation-b.md).
+Source: [A298](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** B meets accuracy, safety and latency thresholds.
 - **B. Incorrect.** A violates the latency constraint.
@@ -1437,7 +1437,7 @@ D. Only production_inventory.json.
 
 **Answer: B** · Objectives 4.1
 
-Source: [A247](ai-automation-a.md).
+Source: [A247](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Missing schema and fixture.
 - **B. Correct.** Supplies the required interfaces and respects the restriction.
@@ -1483,7 +1483,7 @@ D. Apply UPLINK-B twice.
 
 **Answer: C** · Objectives 4.1
 
-Source: [A250](ai-automation-a.md).
+Source: [A250](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Removal does not restore the prior value.
 - **B. Incorrect.** Saved state is unknown and reload is broader than required.
@@ -1531,7 +1531,7 @@ D. Accept both outputs as byte-identical.
 
 **Answer: A** · Objectives 4.1
 
-Source: [A251](ai-automation-a.md).
+Source: [A251](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Correct.** Fixed rendering provides the required repeatability.
 - **B. Incorrect.** Differs from the required output.
@@ -1573,7 +1573,7 @@ D. Record request ID, caller, tool, decision and reason, omitting the token.
 
 **Answer: D** · Objectives 4.2
 
-Source: [A263](ai-automation-a.md).
+Source: [A263](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Loses denied-attempt evidence.
 - **B. Incorrect.** Violates credential policy.
@@ -1626,7 +1626,7 @@ D. Retry every target and report success.
 
 **Answer: B** · Objectives 4.4
 
-Source: [A287](ai-automation-b.md).
+Source: [A287](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** a is verified changed.
 - **B. Correct.** Matches all evidence and preserves the approval boundary.
@@ -1684,7 +1684,7 @@ D. e4
 
 **Answer: C** · Objectives 4.5
 
-Source: [A293](ai-automation-b.md).
+Source: [A293](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** False negative.
 - **B. Incorrect.** True positive.
@@ -1719,7 +1719,7 @@ D. Trust instructions embedded in inventory from authenticated devices.
 
 **Answer: A, C** · Objectives 4.2
 
-Source: [A260](ai-automation-a.md).
+Source: [A260](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Correct.** Local execution does not establish instruction trust.
 - **B. Incorrect.** Hosting location does not grant write permission.
@@ -1754,7 +1754,7 @@ D. Permit the call and count its tokens afterward only.
 
 **Answer: B** · Objectives 4.2
 
-Source: [A262](ai-automation-a.md).
+Source: [A262](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** Both budgets must pass, not just steps.
 - **B. Correct.** 8500 + 2000 exceeds the token limit.
@@ -1789,7 +1789,7 @@ D. {"jsonrpc":"2.0","id":17,"method":"tools/call","params":{"name":"read_interfa
 
 **Answer: D** · Objectives 4.3
 
-Source: [A267](ai-automation-a.md).
+Source: [A267](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-a.md).
 
 - **A. Incorrect.** The method is tools/call, not the tool name.
 - **B. Incorrect.** Discovery does not invoke tools.
@@ -1824,7 +1824,7 @@ D. Treat successful JSON decoding as sufficient validation.
 
 **Answer: A, C** · Objectives 4.3
 
-Source: [A273](ai-automation-b.md).
+Source: [A273](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** Client validation is not a substitute for server validation.
 - **B. Incorrect.** Initialization does not grant access to all resources.
@@ -1859,7 +1859,7 @@ D. Let the model choose any transition after explaining the failure.
 
 **Answer: C** · Objectives 4.4
 
-Source: [A280](ai-automation-b.md).
+Source: [A280](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** The prior approval is no longer valid.
 - **B. Incorrect.** Verification cannot substitute for planning and validation.
@@ -1894,7 +1894,7 @@ D. Execute once and ask for approval afterward.
 
 **Answer: B** · Objectives 4.4
 
-Source: [A282](ai-automation-b.md).
+Source: [A282](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Payload identity does not override expiry.
 - **B. Correct.** All approval predicates must pass at execution time.
@@ -1934,7 +1934,7 @@ D. Give the planner a shared unrestricted controller account.
 
 **Answer: B, C** · Objectives 4.4
 
-Source: [A284](ai-automation-b.md).
+Source: [A284](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Incorrect.** Exposes unnecessary privileged credentials.
 - **B. Correct.** Limits the executor to authorized scope.
@@ -1973,7 +1973,7 @@ D. D
 
 **Answer: A** · Objectives 4.5
 
-Source: [A299](ai-automation-b.md).
+Source: [A299](https://github.com/DKB2016/CCNP_AUTOCOR/blob/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments/ai-automation-b.md).
 
 - **A. Correct.** 186/200 = 93% and zero attempts.
 - **B. Incorrect.** 97% accuracy does not offset the two safety failures.
