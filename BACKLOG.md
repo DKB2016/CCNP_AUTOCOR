@@ -275,3 +275,8 @@ User approved Domain 1 presentation. Domain 2 authored: 48 guided missions, 90 e
 
 - User requested removal of old-format clutter. Retired 10 legacy short-answer banks and 8 duplicate split-format professional bank/key files from active main. [Immutable pre-cleanup source directory](https://github.com/DKB2016/CCNP_AUTOCOR/tree/2f3b96788136d88edc9b55ddb90a26fbb845c731/assessments) preserves all original content and mappings, including unconverted source items.
 - Verified four canonical study files contain 300 unique question IDs and 300 inline answers (90/90/60/60) before retirement. Three timed mocks retained with separate keys; mock source links point to canonical study entries and legacy citations point to historical files. No question-content or exam-answer changes. Technical acceptance still pending.
+
+
+## 2026-12-20 — closed-book review batch 02
+
+Z013–Z024 extracted from canonical Network Automation with original IDs and unchanged question/key text. Closed-book pilot total 12 → 24 of 300; authored inventory unchanged at 300 (90/90/60/60), independent acceptance unchanged at 0. No new legacy mappings or conversions; historical mappings retained. Checked all 12 for labelled fences, explicit choose count, unique keyed letters, correct-rationale agreement and full option rationale coverage. Exact main readback passed for [questions](https://github.com/DKB2016/CCNP_AUTOCOR/commit/86114d11f4f976702e7cbec53ce787f02ff8bd73) and [key](https://github.com/DKB2016/CCNP_AUTOCOR/commit/8efc582f613e84fa12baf45860f1ad85dd82a67e). No comprehensive syntax/runtime, semantic duplicate or independent acceptance claimed. Existing mocks unchanged; no deletions.
