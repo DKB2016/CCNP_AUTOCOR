@@ -73,3 +73,7 @@ The four self-contained banks are the canonical 300-question inventory. Maintain
 - [Batch 05 questions](review-batch-05-questions.md) · [key](review-batch-05-key.md)
 
 43 existing items separated in total; no new inventory or independent acceptance.
+
+- [Batch 06 questions](review-batch-06-questions.md) · [key](review-batch-06-key.md)
+
+47 existing items separated in total; no new inventory or independent acceptance.
