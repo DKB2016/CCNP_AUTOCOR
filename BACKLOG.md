@@ -289,3 +289,8 @@ Z013–Z024 extracted from canonical Network Automation with original IDs and un
 
 
 2026-12-20 — Review batch 05: Z041/A003 (1.1), Z042/A009 and Z043/A010 (1.2), Z044/A012 and Z045/A014 (1.3), Z046/A018 (1.4), Z047/A024 (1.6). Seven existing canonical items separated; closed-book count 36 → 43, authored inventory unchanged 300. No new legacy conversions. Author inspection and automated exhibit/selection/rationale alignment checks passed 7/7; no independent, runtime or comprehensive semantic duplicate validation. Exact main readback verified: questions bf92af58c50680c71dbe9ea1e4f26d4d011c63ea; key deff853274f200965dc21dabf5e5b985a0071618. No deletions.
+
+
+## 2026-12-20 — Closed-book review batch 06
+
+43 → 47 separated existing items; authored inventory unchanged at 300. A025 → Z048 (1.6); A096 → Z051 (2.1.c); A100 → Z052 (2.1.e); A114 → Z053 (2.5). Existing mappings preserved, not new legacy conversions. Author review of answer uniqueness, labelled exhibits, selection counts and option/rationale alignment; no runtime or independent acceptance. Exact main readback: [{"path":"assessments/review-batch-06-questions.md","commit":"4b40e62a30ab54ee6f6db7781fcc10f2618f4abd","verified":true},{"path":"assessments/review-batch-06-key.md","commit":"b0c2773ef093e8c5b92696b783f020a969bf2e36","verified":true}]. Legacy sources and mocks unchanged.
