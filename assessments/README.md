@@ -53,3 +53,11 @@ The exhibit banks provide practice across the blueprint's numbered objectives. T
 ## Source maintenance
 
 The four self-contained banks are the canonical 300-question inventory. Maintain their IDs, source references and explanations; synchronize affected mock and interactive content when revising an item. Independent technical acceptance is still pending.
+
+
+## Closed-book review batches
+
+- [Z001–Z012 questions](review-pilot-questions.md) · [key](review-pilot-key.md)
+- [Z013–Z024 questions](review-batch-02-questions.md) · [key](review-batch-02-key.md)
+
+24 existing items separated; not additional inventory or independent acceptance.
