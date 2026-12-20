@@ -226,3 +226,6 @@ Z013–Z024 extracted from canonical Network Automation with original IDs and un
 
 
 2026-12-20: Review batch 03 Z025–Z030 (1.2: Z025/Z029/Z030; 1.3: Z026/A073 and Z027/A072; 1.1: Z028/A063; Z029/A066; Z030/A070). Existing canonical items separated, 24 → 30; authored inventory unchanged at 300, no new legacy mappings. Z027 HTTP Content-Length corrected in review copy; JSON parsed. Selection/key/rationale counts checked; author inspection only, no independent/live or HCL/YANG execution. Receipts: [{"p":"assessments/review-batch-03-questions.md","commit":"05d5f2a360eda96ff77b2fcaae99de5a54c22684","verified":true},{"p":"assessments/review-batch-03-key.md","commit":"c699f2202322701620bab76ec9ced972210c232f","verified":true}]
+
+
+2026-12-20: Review batch 04 Z031/A139, Z032/A147, Z033/A154, Z034/A133, Z049/A091, Z050/A094. Six existing IaC canonical items separated; closed-book total 30 → 36, authored inventory 300 unchanged; no new legacy mappings. Author inspection and structural selection/rationale checks only; no vendor execution or independent acceptance. Receipts: [{"p":"assessments/review-batch-04-questions.md","commit":"e811ff2df7b85db2e07f93cc33806f0dbb7d6d59","verified":true},{"p":"assessments/review-batch-04-key.md","commit":"3e9af88d09080f5b592297b7bc8359c930735b04","verified":true}]
