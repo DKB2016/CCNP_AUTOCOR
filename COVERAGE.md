@@ -229,3 +229,6 @@ Z013–Z024 extracted from canonical Network Automation with original IDs and un
 
 
 2026-12-20: Review batch 04 Z031/A139, Z032/A147, Z033/A154, Z034/A133, Z049/A091, Z050/A094. Six existing IaC canonical items separated; closed-book total 30 → 36, authored inventory 300 unchanged; no new legacy mappings. Author inspection and structural selection/rationale checks only; no vendor execution or independent acceptance. Receipts: [{"p":"assessments/review-batch-04-questions.md","commit":"e811ff2df7b85db2e07f93cc33806f0dbb7d6d59","verified":true},{"p":"assessments/review-batch-04-key.md","commit":"3e9af88d09080f5b592297b7bc8359c930735b04","verified":true}]
+
+
+2026-12-20 — Review batch 05: Z041/A003 (1.1), Z042/A009 and Z043/A010 (1.2), Z044/A012 and Z045/A014 (1.3), Z046/A018 (1.4), Z047/A024 (1.6). Seven existing canonical items separated; closed-book count 36 → 43, authored inventory unchanged 300. No new legacy conversions. Author inspection and automated exhibit/selection/rationale alignment checks passed 7/7; no independent, runtime or comprehensive semantic duplicate validation. Exact main readback verified: questions bf92af58c50680c71dbe9ea1e4f26d4d011c63ea; key deff853274f200965dc21dabf5e5b985a0071618. No deletions.
