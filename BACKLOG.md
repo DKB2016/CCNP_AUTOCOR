@@ -294,3 +294,7 @@ Z013–Z024 extracted from canonical Network Automation with original IDs and un
 ## 2026-12-20 — Closed-book review batch 06
 
 43 → 47 separated existing items; authored inventory unchanged at 300. A025 → Z048 (1.6); A096 → Z051 (2.1.c); A100 → Z052 (2.1.e); A114 → Z053 (2.5). Existing mappings preserved, not new legacy conversions. Author review of answer uniqueness, labelled exhibits, selection counts and option/rationale alignment; no runtime or independent acceptance. Exact main readback: [{"path":"assessments/review-batch-06-questions.md","commit":"4b40e62a30ab54ee6f6db7781fcc10f2618f4abd","verified":true},{"path":"assessments/review-batch-06-key.md","commit":"b0c2773ef093e8c5b92696b783f020a969bf2e36","verified":true}]. Legacy sources and mocks unchanged.
+
+## 2026-12-20 — Closed-book review batch 07
+
+47 → 55 separated canonical items; authored inventory unchanged at 300. Existing mappings: Z083/A121 (2.1.a), Z084/A123 (2.1.b), Z085/A140 (2.5), Z086/A141 (2.5), Z087/A142 (2.5), Z088/A149 (2.7), Z089/A153 (2.1.b), Z092/A179 (2.7). Screened against all six previous closed-book batches for ID overlap; author inspection of exhibits and rationale, programmatic labelled-fence, choose-one and single-correct-rationale checks. Exact main readback: questions bfbb72bf643ec887edcef76ca6359d39c3c6273f; key 68f5a9e25f100e528f0c90e71f36d606d8b0635c. No new legacy conversions, runtime syntax execution, independent acceptance or comprehensive semantic screening. Existing mocks retained.
