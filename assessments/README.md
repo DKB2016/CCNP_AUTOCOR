@@ -87,3 +87,10 @@ The four self-contained banks are the canonical 300-question inventory. Maintain
 - [Batch 10 questions](review-batch-10-questions.md) · [key](review-batch-10-key.md)
 
 75 existing items separated in total; no new inventory or independent acceptance.
+
+
+## 2026-12-22 — Closed-book batch 16
+
+121 → 132 published canonical items (11 additional, not new authored inventory). X013←A281 (4.4), X014←A286 (4.4), X015←A290 (4.5), X016←A297 (4.5), X017←A294/A295 (4.5), X018←A300 (4.5), X019←A243 (4.1), X020←A269 (4.3), X022←A292 (4.5), X023←A291 (4.5), X024←A244 (4.1). X021 deferred for uncertain POST overlap. Historical sources retained. Selection/key agreement and JSON/JSONL parsing checked; YAML/runtime and independent acceptance pending. Exact main readback verified: [questions](https://github.com/DKB2016/CCNP_AUTOCOR/commit/487954547e08ebb044c26e5b345e74c1b9e8e9f8), [key](https://github.com/DKB2016/CCNP_AUTOCOR/commit/1d97fd9192062b61b7243ff3bc5f93ad15867797). No objective promotion or deletions.
+
+[Batch 16 questions](review-batch-16-questions.md) · [key](review-batch-16-key.md)
