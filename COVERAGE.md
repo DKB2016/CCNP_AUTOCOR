@@ -257,3 +257,8 @@ Published key inventory: 75 → 121 unique IDs (46 additional since last ledger 
 - review-batch-13: O041, O043, O044, O045, O046, O047, O050, O054 ([key](assessments/review-batch-13-key.md))
 - review-batch-14: O011, O012, O031, O032, O033, O034, O036, O039, O040, O052, O053 ([key](assessments/review-batch-14-key.md))
 - review-batch-15: X004, X005, X006, X007, X008, X009, X010, X011, X012 ([key](assessments/review-batch-15-key.md))
+
+
+## 2026-12-22 — Closed-book batch 16
+
+121 → 132 published canonical items (11 additional, not new authored inventory). X013←A281 (4.4), X014←A286 (4.4), X015←A290 (4.5), X016←A297 (4.5), X017←A294/A295 (4.5), X018←A300 (4.5), X019←A243 (4.1), X020←A269 (4.3), X022←A292 (4.5), X023←A291 (4.5), X024←A244 (4.1). X021 deferred for uncertain POST overlap. Historical sources retained. Selection/key agreement and JSON/JSONL parsing checked; YAML/runtime and independent acceptance pending. Exact main readback verified: [questions](https://github.com/DKB2016/CCNP_AUTOCOR/commit/487954547e08ebb044c26e5b345e74c1b9e8e9f8), [key](https://github.com/DKB2016/CCNP_AUTOCOR/commit/1d97fd9192062b61b7243ff3bc5f93ad15867797). No objective promotion or deletions.
