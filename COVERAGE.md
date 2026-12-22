@@ -262,3 +262,8 @@ Published key inventory: 75 → 121 unique IDs (46 additional since last ledger 
 ## 2026-12-22 — Closed-book batch 16
 
 121 → 132 published canonical items (11 additional, not new authored inventory). X013←A281 (4.4), X014←A286 (4.4), X015←A290 (4.5), X016←A297 (4.5), X017←A294/A295 (4.5), X018←A300 (4.5), X019←A243 (4.1), X020←A269 (4.3), X022←A292 (4.5), X023←A291 (4.5), X024←A244 (4.1). X021 deferred for uncertain POST overlap. Historical sources retained. Selection/key agreement and JSON/JSONL parsing checked; YAML/runtime and independent acceptance pending. Exact main readback verified: [questions](https://github.com/DKB2016/CCNP_AUTOCOR/commit/487954547e08ebb044c26e5b345e74c1b9e8e9f8), [key](https://github.com/DKB2016/CCNP_AUTOCOR/commit/1d97fd9192062b61b7243ff3bc5f93ad15867797). No objective promotion or deletions.
+
+
+## 2026-12-22 — Closed-book batch 17
+
+132 → 140 published canonical items; authored inventory remains 300. Existing mappings: X026/A252, X027/A257, X028/A258, X029/A265, X030/A268, X031/A271, X032/A276, X034/A296. X025 and X033 deferred for potential version-contract and pagination overlap. All 16 earlier keys retrieved; 132 unique prior IDs. Legacy AI source files retrieved; source IDs checked. Eight labelled exhibits, choose-one and correct-rationale alignment checked; JSON parsed. Author review only; independent/live validation and comprehensive semantic screening pending. Exact main readback verified: [questions](https://github.com/DKB2016/CCNP_AUTOCOR/commit/e9aea0426cfdd8c986041c66d81c34f0b9a8d442), [key](https://github.com/DKB2016/CCNP_AUTOCOR/commit/06278b6069f7206619e0479a32d2917c7b1d1b84). No deletions or mock changes.
