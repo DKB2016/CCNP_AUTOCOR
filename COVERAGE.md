@@ -246,3 +246,14 @@ Z013–Z024 extracted from canonical Network Automation with original IDs and un
 ## 2026-12-21 — Closed-book review batches 08–10 reconciliation
 
 55 → 61 → 67 → 75 existing canonical items separated; authored inventory remains 300 (90/90/60/60), independent acceptance 0. Batch 08 IDs Z054/Z056/Z058/Z059/Z062/Z063; batch 09 Z035/A185, Z036/A222, Z037/A220, Z038/A195, Z039/A238, Z040/A181; batch 10 O001/A184, O002/A182, O003/A189, O004/A191, O005/A198, O006/A200, O007/A203, O008/A202. Existing mappings, not new legacy conversions. Batch 10 checked selection count, keyed letters, all option rationales, labelled exhibits, legacy source IDs and JSONL parsing; author inspection only, no vendor runtime or independent acceptance. Exact main readback passed: questions 5e343e62b56eb78d7704c5c76ced4f0bbc16929b; key 9f18799d152df3b3e3375fd0b65e8989f79ca1e5. No deletions or mock changes.
+
+
+## 2026-12-21 — Closed-book batches 11–15 reconciliation
+
+Published key inventory: 75 → 121 unique IDs (46 additional since last ledger entry; 112 → 121 in batch 15). Canonical inventory remains 300; independent acceptance remains 0/300. Batch 15 AI source mappings: X004/A253, X005/A261, X006/A264, X007/A266, X008/A270, X009/A274, X010/A275, X011/A272, X012/A278. Exact question/key readback verified: [questions](https://github.com/DKB2016/CCNP_AUTOCOR/commit/7e3697dae34575d9479bd21712ce3ad640c15370), [key](https://github.com/DKB2016/CCNP_AUTOCOR/commit/19a3bc8f03a92b8fbc2efae2174c1322f74c8dec). JSON/JSONL parsed, selection counts and rationale alignment checked; Python runtime and independent review pending. Existing canonical conversions, not new authored inventory. No deletions.
+
+- review-batch-11: O009, O010, O013, O014, O015, O016, O017, O018 ([key](assessments/review-batch-11-key.md))
+- review-batch-12: O019, O020, O021, O022, O023, O024, O025, O027, O028, O030 ([key](assessments/review-batch-12-key.md))
+- review-batch-13: O041, O043, O044, O045, O046, O047, O050, O054 ([key](assessments/review-batch-13-key.md))
+- review-batch-14: O011, O012, O031, O032, O033, O034, O036, O039, O040, O052, O053 ([key](assessments/review-batch-14-key.md))
+- review-batch-15: X004, X005, X006, X007, X008, X009, X010, X011, X012 ([key](assessments/review-batch-15-key.md))
